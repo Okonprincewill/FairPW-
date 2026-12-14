@@ -1,2 +1,2 @@
 # FairPW-
-An so that increases purchasing power during harsh economies
+An app that increases purchasing power during harsh economies
