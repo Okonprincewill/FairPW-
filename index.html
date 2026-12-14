@@ -1,1434 +1,1433 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FAIR PW - The Economic Vessel</title>
-<meta name="theme-color" content="#0f1115">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="FAIR PW">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<style>
-  :root {
-    --bg: #0f1115; --card: #171a21; --ink: #e9edf3; --muted: #9aa4b2;
-    --gold: #c9a227; --line: #262b35; --ok: #2ecc71; --no: #e74c3c; --blue: #3498db;
-  }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body {
-    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg); color: var(--ink); line-height: 1.6;
-  }
-  .wrap { max-width: 600px; margin: 0 auto; padding: 24px 18px 80px; }
-  
-  .app-heading { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0 auto 8px; text-align: left; }
-  .app-logo { width: 58px; height: 58px; flex: 0 0 58px; filter: drop-shadow(0 3px 8px rgba(201,162,39,.25)); }
-  .heading-copy { min-width: 0; }
-  .brand { font-size: clamp(29px, 7vw, 38px); line-height: 1.05; font-weight: 950; letter-spacing: -.035em; color: #fff; margin: 0 0 4px; text-align: left; text-shadow: 0 2px 14px rgba(201,162,39,.25); }
-  .heading-subtitle { font-size: clamp(14px, 3.8vw, 18px); line-height: 1.25; font-weight: 650; letter-spacing: .015em; color: var(--gold); margin: 0; text-align: left; }
-  p.sub { text-align: center; color: var(--muted); font-size: 14px; margin: 10px 0 24px; }
-  @media (max-width: 360px) { .app-heading { gap: 10px; } .app-logo { width: 50px; height: 50px; flex-basis: 50px; } .brand { font-size: 27px; } }
-  
-  #landing-page { text-align: center; padding-top: 40px; }
-  .landing-desc { font-size: 16px; line-height: 1.6; color: var(--ink); margin: 30px auto; max-width: 500px; }
-  .landing-motto { font-size: 17px; font-weight: 700; color: var(--gold); margin: 16px auto; max-width: 500px; letter-spacing: .01em; }
-  
-  .golden-rule {
-    background: linear-gradient(135deg, rgba(201, 162, 39, 0.15) 0%, rgba(201, 162, 39, 0.05) 100%);
-    border: 1px solid var(--gold); border-radius: 10px; padding: 18px; margin: 24px auto; max-width: 500px;
-    font-size: 15px; font-weight: 600; color: var(--gold); line-height: 1.6; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-  }
-  .golden-rule span { display: block; font-size: 13px; color: var(--muted); font-weight: normal; margin-top: 8px; }
-
-  .user-form {
-    background: #1a1d24; border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin: 20px auto; max-width: 400px; text-align: left;
-  }
-  .user-form label { display: block; font-size: 13px; font-weight: 600; color: #fff; margin: 12px 0 4px; }
-  .user-form input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ffffff; background: #ffffff; color: #000; font-size: 15px; font-weight: 600; }
-  .user-form input:focus { outline: none; border-color: var(--gold); }
-
-  .landing-buttons { display: flex; flex-direction: column; gap: 16px; max-width: 300px; margin: 0 auto; }
-  .btn-large { font-size: 16px; padding: 16px; border-radius: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; border: none; transition: 0.2s; }
-  .btn-primary { background: var(--gold); color: #111; }
-  .btn-primary:hover { background: #d4af37; }
-  .btn-secondary { background: transparent; color: var(--gold); border: 2px solid var(--gold); }
-  .btn-secondary:hover { background: rgba(201, 162, 39, 0.1); }
-  
-  .full-description { display: none; background: #1a1d24; border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-top: 24px; text-align: left; font-size: 14px; line-height: 1.6; }
-  .full-description.open { display: block; }
-  
-  #app-view { display: none; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin: 16px 0; }
-  h2 { font-size: 18px; margin: 0 0 16px; color: var(--gold); border-bottom: 1px solid var(--line); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-  
-  .btn-manual { background: transparent; color: var(--gold); border: 1px solid var(--gold); font-size: 11px; padding: 6px 10px; border-radius: 6px; margin: 0; width: auto; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; }
-  .btn-manual:hover { background: var(--gold); color: #111; }
-
-  label { display: block; font-size: 14px; font-weight: 600; color: #ffffff; margin: 16px 0 6px; }
-  input[type="number"], input[type="text"], input[type="tel"], input[type="month"], select { 
-    width: 100%; padding: 14px; border-radius: 8px; border: 2px solid #ffffff; background: #ffffff; color: #000000; font: inherit; font-size: 16px; font-weight: 600;
-  }
-  input:focus, select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 5px rgba(201, 162, 39, 0.5); }
-  input::placeholder { color: #666666; font-weight: normal; }
-
-  .date-wrapper { position: relative; width: 160px; }
-  .date-wrapper input[type="month"] { width: 100%; padding: 8px 10px; font-size: 14px; color: transparent; }
-  .date-wrapper input[type="month"]:focus, .date-wrapper input[type="month"].has-value { color: #000; }
-  .date-placeholder { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #666; pointer-events: none; font-size: 14px; font-weight: normal; display: block; }
-  .date-wrapper input[type="month"]:focus ~ .date-placeholder, .date-wrapper input[type="month"].has-value ~ .date-placeholder { display: none; }
-
-  .season-header { display: flex; justify-content: space-between; align-items: center; background: rgba(201, 162, 39, 0.1); padding: 10px; border-radius: 8px; margin-top: 20px; border-left: 4px solid var(--gold); }
-  .season-header h3 { color: var(--gold); font-size: 15px; margin: 0; }
-  
-  .result-box { background: #0d1711; border: 1px solid #52634f; border-radius: 10px; padding: 14px; margin-top: 16px; font-family: monospace; font-size: 14px; display: none; }
-  .result-box.active { display: block; }
-  .result-box strong { color: var(--gold); }
-  .result-box .val { color: var(--ok); font-size: 16px; font-weight: bold; }
-  .result-box .warn { color: var(--no); font-weight: bold; }
-  
-  .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-  .tabs button { margin-top: 0; flex: 1; font-size: 12px; padding: 10px; min-width: 60px; border-radius: 8px; border: 1px solid var(--line); background: #1f242e; color: var(--ink); font-weight: 600; cursor: pointer; transition: .15s; }
-  .tabs button:hover { border-color: var(--gold); }
-  .tabs button.active { background: var(--gold); color: #111; border-color: var(--gold); }
-  .tab-content { display: none; }
-  .tab-content.active { display: block; }
-  
-  .note { font-size: 12px; color: var(--muted); margin-top: 8px; font-style: italic; }
-  .divider { border-top: 1px dashed var(--line); margin: 20px 0 8px; }
-  
-  .btn-screenshot { background: var(--blue); color: #fff; border: none; margin-top: 12px; font-size: 13px; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; border-radius: 8px; cursor: pointer; }
-  .btn-screenshot:hover { background: #2980b9; }
-  
-  .manual-box { background: #1a1d24; border-left: 3px solid var(--gold); padding: 12px 16px; margin: 16px 0; font-size: 13px; display: none; }
-  .manual-box.open { display: block; }
-  .manual-box h4 { color: var(--gold); margin: 0 0 6px; font-size: 14px; }
-  .manual-box p { margin: 4px 0; color: var(--ink); }
-  .manual-box .label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; display: block; margin-top: 8px; }
-
-  .basket-row { display: flex; gap: 8px; margin-bottom: 10px; align-items: center; }
-  .basket-row .basket-item-name { width: 100%; min-width: 0; padding: 12px; border-radius: 8px; border: 2px solid #ffffff; background: #ffffff; color: #000; font: inherit; font-size: 14px; font-weight: 600; }
-  .basket-row .basket-item-price { width: 100%; min-width: 0; padding: 12px; border-radius: 8px; border: 2px solid #ffffff; background: #ffffff; color: #000; font: inherit; font-size: 14px; font-weight: 600; }
-  .basket-row .btn-remove { background: var(--no); color: #fff; border: none; border-radius: 8px; padding: 12px 14px; cursor: pointer; font-weight: 700; font-size: 14px; }
-  .btn-add-item { background: transparent; color: var(--gold); border: 1px dashed var(--gold); border-radius: 8px; padding: 12px; width: 100%; cursor: pointer; font-weight: 600; margin-top: 8px; }
-  .btn-add-item:hover { background: rgba(201, 162, 39, 0.1); }
-
-  #screenshot-template {
-    position: absolute; left: -9999px; top: 0; 
-    width: 480px; background: #0d1711; padding: 40px 30px; 
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
-    color: #e9edf3; border: 4px solid var(--gold); border-radius: 16px;
-  }
-  #screenshot-template h2 { color: var(--gold); border-bottom: 3px solid var(--gold); text-align: center; font-size: 28px; padding-bottom: 15px; margin-top: 0; letter-spacing: 1px; }
-  #screenshot-template .meta { font-size: 16px; color: var(--muted); text-align: center; margin-bottom: 30px; line-height: 1.8; background: #171a21; padding: 15px; border-radius: 10px; }
-  #screenshot-template .meta strong { color: #e9edf3; }
-  #screenshot-template .data-section { margin-bottom: 30px; }
-  #screenshot-template .data-row { display: flex; flex-direction: column; margin-bottom: 15px; border-bottom: 1px dashed #333; padding-bottom: 10px; }
-  #screenshot-template .data-label { color: var(--gold); font-size: 15px; font-weight: bold; margin-bottom: 5px; }
-  #screenshot-template .data-value { font-size: 18px; font-weight: 600; color: #fff; }
-  #screenshot-template .results { background: #171a21; padding: 20px; border-radius: 12px; border-left: 6px solid var(--blue); font-size: 18px; margin-top: 20px; }
-  #screenshot-template .results div { margin-bottom: 12px; }
-  #screenshot-template .results .val { color: var(--ok); font-weight: bold; font-size: 24px; }
-  #screenshot-template .results .warn { color: var(--no); font-weight: bold; font-size: 24px; }
-  #screenshot-template .results .dispro { font-size: 20px; color: var(--no); font-weight: bold; margin-top: 10px; display: block; }
-  #screenshot-template .footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 40px; border-top: 2px solid #333; padding-top: 20px; line-height: 1.6; }
-  #screenshot-template .footer em { color: var(--gold); display: block; margin-top: 10px; font-size: 15px; }
-
-  /* ================= GUIDED MODE ================= */
-  input:disabled, select:disabled { opacity: 1; -webkit-text-fill-color: currentColor; cursor: default; }
-
-  .step-box { border-radius: 12px; transition: opacity .2s, box-shadow .2s, outline-color .2s; }
-  .step-box:not(.season-header):not(.bk-cell) { padding: 1px 10px 10px; margin: 0 -10px; }
-  .step-box > label:first-child { margin-top: 8px; }
-  .bk-cell { min-width: 0; }
-
-  .step-pending { opacity: .3; pointer-events: none; }
-  .step-done { opacity: .85; cursor: pointer; outline: 2px solid rgba(46, 204, 113, .55); outline-offset: 2px; }
-  .step-done input, .step-done select { pointer-events: none; }
-  .step-active { outline: 2px solid var(--gold); outline-offset: 2px; box-shadow: 0 0 18px rgba(201, 162, 39, .4); }
-
-  .guide-bar { margin: 0 0 14px; }
-  .gb-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .gb-step { font-size: 13px; font-weight: 700; color: var(--gold); flex: 1; min-width: 100px; }
-  .gb-btn { background: transparent; border: 1px solid var(--gold); color: var(--gold); border-radius: 8px; font-size: 12px; font-weight: 600; padding: 8px 10px; cursor: pointer; }
-  .gb-btn:hover { background: rgba(201, 162, 39, .12); }
-  .gb-track { height: 6px; background: var(--line); border-radius: 4px; margin-top: 8px; overflow: hidden; }
-  .gb-fill { height: 100%; width: 0; background: var(--gold); transition: width .3s; }
-
-  .guide-panel { display: none; background: rgba(201, 162, 39, .12); border: 1px solid var(--gold); border-radius: 12px; padding: 14px; margin: 12px 0 8px; animation: gpIn .25s ease; }
-  .gp-text { font-size: 15px; font-weight: 600; line-height: 1.5; color: #fff; }
-  .gp-err { display: none; color: #ff8a80; font-size: 14px; font-weight: 700; margin-top: 8px; }
-  .gp-btns { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
-  .gp-btn { flex: 1; min-width: 130px; min-height: 50px; padding: 12px; font-size: 16px; font-weight: 800; border-radius: 10px; border: none; cursor: pointer; }
-  .gp-repeat { background: transparent; border: 2px solid var(--gold); color: var(--gold); }
-  .gp-next { background: var(--ok); color: #06210f; }
-  .gp-add { background: var(--blue); color: #fff; }
-  .gp-dim { opacity: .45; }
-  .guide-panel.shake { animation: gpShake .35s; }
-  @keyframes gpIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-  @keyframes gpShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-  /* ===== TEMPORARY INSTALL BUTTON (remove this block, the #install-bar / #ios-install HTML and the INSTALL script when no longer needed) ===== */
-  #install-bar { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 9999; display: none; align-items: center; gap: 4px; background: #171a21; border: 1px solid var(--gold); border-radius: 999px; padding: 4px 4px 4px 4px; box-shadow: 0 6px 24px rgba(0,0,0,.55); }
-  #install-bar.show { display: flex; }
-  #install-btn { background: var(--gold); color: #111; border: 0; border-radius: 999px; padding: 11px 20px; font-size: 15px; font-weight: 800; cursor: pointer; }
-  #install-close { background: none; border: 0; color: var(--muted); font-size: 20px; line-height: 1; padding: 8px 12px; cursor: pointer; }
-  #ios-install { position: fixed; inset: 0; z-index: 10000; display: none; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.6); }
-  #ios-install.show { display: flex; }
-  #ios-install .sheet { width: 100%; max-width: 480px; background: #171a21; border-top: 2px solid var(--gold); border-radius: 18px 18px 0 0; padding: 22px 20px calc(24px + env(safe-area-inset-bottom, 0px)); }
-  #ios-install h3 { margin: 0 0 12px; color: var(--gold); font-size: 17px; }
-  #ios-install ol { margin: 0 0 16px; padding-left: 20px; font-size: 15px; line-height: 1.7; }
-  #ios-install button { width: 100%; background: var(--gold); color: #111; border: 0; border-radius: 10px; padding: 12px; font-size: 15px; font-weight: 800; }
-  /* ===== END TEMPORARY INSTALL BUTTON CSS ===== */
-</style>
-</head>
-<body>
-<div class="wrap">
-
-  <!-- ================= LANDING PAGE ================= -->
-  <div id="landing-page">
-    <div class="app-heading">
-      <svg class="app-logo" viewBox="0 0 100 100" role="img" aria-label="FAIR PW logo" xmlns="http://www.w3.org/2000/svg">
-        <defs><linearGradient id="fairGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8df83"/><stop offset="1" stop-color="#b88712"/></linearGradient></defs>
-        <circle cx="50" cy="50" r="46" fill="#171a21" stroke="url(#fairGold)" stroke-width="5"/>
-        <circle cx="50" cy="50" r="37" fill="none" stroke="#c9a227" stroke-width="1.5" opacity=".7"/>
-        <path d="M25 31h31v8H34v8h19v8H34v15h-9z" fill="url(#fairGold)"/>
-        <path d="M62 31h13v8H62zM62 45h13v8H62zM62 59h13v11H62z" fill="#e9edf3"/>
-        <path d="M57 27v47" stroke="#c9a227" stroke-width="2" opacity=".7"/>
-      </svg>
-      <div class="heading-copy">
-        <h1 class="brand">FAIR PW</h1>
-        <div class="heading-subtitle">The Economic Vessel</div>
-      </div>
-    </div>
-    <p class="sub">Profit & Wage Proportionality Calculator</p>
-
-    <div class="landing-motto">An app that increases purchasing power during harsh economy.</div>
-
-    <div class="golden-rule">
-      "If the workers do well, the buyers will do well. If the buyers do well, the businesses will do well."
-      <span>The Proportionality Constant ensures everyone wins.</span>
-    </div>
-
-    <div class="landing-desc">
-      <strong>The FAIR PW app</strong> is a free, offline calculator that protects workers and businesses. It instantly calculates fair wages, fair profits, and shopping basket ratios. With voice-activated results and screenshot tools, it provides undeniable mathematical proof to end wage disproportion.
-    </div>
-
-    <div class="user-form">
-      <h3 style="color:var(--gold); margin:0 0 10px; font-size:16px;">Personalize Your Report</h3>
-      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">This will appear on your screenshots as proof.</p>
-      <label>Full Name</label>
-      <input type="text" id="user-name" placeholder="e.g. Princewill Okon">
-      <label>Phone Number</label>
-      <input type="tel" id="user-phone" placeholder="e.g. 08012345678">
-    </div>
-
-    <div class="landing-buttons">
-      <button class="btn-large btn-primary" onclick="openApp()">Use App</button>
-      <button class="btn-large btn-secondary" id="learn-more-btn" onclick="toggleFullDescription()">Learn More</button>
-    </div>
-
-    <div class="full-description" id="full-desc">
-      When the economy raises the cost of production, logistics, and distribution, every business faces a dilemma. If prices are raised to compensate for profits, sales reduce due to the absence of purchasing power. If prices are dropped, profit margins shrink and wages are adversely affected. Either way, the business loses, and the worker loses with it.
-      <br><br>
-      The FAIR PW app breaks this dilemma. It is a free, offline calculator that protects workers and businesses from economic shocks. It applies Princewill's Law of Profit and Wage Proportionality: profit must follow cost, and wage must follow price, so that neither party is crushed by the change.
-      <br><br>
-      The app features four screens. The <strong>Worker's Calculator</strong> helps a worker diagnose their wages—showing the fair wage based on current prices and telling them exactly how much they are underpaid or overpaid. The <strong>Profiteer's Calculator</strong> helps a profiteer diagnose their profits—showing the fair profit based on current costs and telling them exactly how much they are underprofiting or overprofiting. The <strong>Surplus Test</strong> compares two seasons and automatically generates the <strong>Surplus Constant</strong>—the ratio of Season 2 surplus to Season 1 surplus—revealing whether the business captured more of the economic gain than the worker, and whether there is capacity to raise wages further. The <strong>Shopping Basket Tracker</strong> measures a worker's real purchasing power against the cost of basic staples.
-      <br><br>
-      <strong>Disproportion</strong> means the actual wage or profit is above or below the fair constant. <strong>Proportional</strong> means the actual wage or profit exactly matches the fair constant.
-      <br><br>
-      The only solution is to scale profit using the app, scale the wage afterwards to create purchasing power relative to scaled prices, and run the surplus check to determine whether to further increase wages. Fairly paid workers become buyers with purchasing power, while buyers with purchasing power increase sales and profits for business owners.
-      <br><br>
-      Built for accessibility, the app requires no login or backend. It speaks the fair wage, fair profit, disproportion, and surplus constant out loud, so anyone can use it regardless of literacy. Every screen includes a built-in manual and a screenshot button to save personalized results as proof for negotiations. It is the world's first economic vessel.
-    </div>
-  </div>
-
-  <!-- ================= APP VIEW ================= -->
-  <div id="app-view">
-    <div class="app-heading">
-      <svg class="app-logo" viewBox="0 0 100 100" role="img" aria-label="FAIR PW logo" xmlns="http://www.w3.org/2000/svg">
-        <defs><linearGradient id="fairGoldApp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8df83"/><stop offset="1" stop-color="#b88712"/></linearGradient></defs>
-        <circle cx="50" cy="50" r="46" fill="#171a21" stroke="url(#fairGoldApp)" stroke-width="5"/>
-        <circle cx="50" cy="50" r="37" fill="none" stroke="#c9a227" stroke-width="1.5" opacity=".7"/>
-        <path d="M25 31h31v8H34v8h19v8H34v15h-9z" fill="url(#fairGoldApp)"/>
-        <path d="M62 31h13v8H62zM62 45h13v8H62zM62 59h13v11H62z" fill="#e9edf3"/>
-        <path d="M57 27v47" stroke="#c9a227" stroke-width="2" opacity=".7"/>
-      </svg>
-      <div class="heading-copy">
-        <h1 class="brand">FAIR PW</h1>
-        <div class="heading-subtitle">The Economic Vessel</div>
-      </div>
-    </div>
-    
-    <div class="tabs">
-      <button class="active" onclick="switchTab('tab-worker', this)">Worker</button>
-      <button onclick="switchTab('tab-profiteer', this)">Profiteer</button>
-      <button onclick="switchTab('tab-surplus', this)">Surplus</button>
-      <button onclick="switchTab('tab-basket', this)">Basket</button>
-    </div>
-
-    <!-- WORKER CALCULATOR -->
-    <div id="tab-worker" class="tab-content active">
-      <div class="card">
-        <h2>
-          Worker's Calculator
-          <button class="btn-manual" onclick="toggleManual('w-manual')">📖 Manual</button>
-        </h2>
-        
-        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">This tab helps a worker diagnose their wages. Calculate your fair wage, then compare it to your actual wage to measure the disproportion.</p>
-        
-        <div class="season-header">
-          <h3>Season 1 (The Fair Season)</h3>
-          <div class="date-wrapper">
-            <input type="month" id="w-date1" onchange="this.classList.add('has-value')">
-            <span class="date-placeholder">Select Month</span>
-          </div>
-        </div>
-        <label>Wage Type</label>
-        <select id="w-type1">
-          <option value="per-unit">Per Unit (piece-rate)</option>
-          <option value="monthly">Monthly Salary</option>
-        </select>
-        <label>Reference Item Description</label>
-        <input type="text" id="w-item1" placeholder="e.g. 50kg bag of fertilizer">
-        <label>Fair Season Wage (₦)</label>
-        <input type="number" id="w-wage1" placeholder="e.g. 30000" oninput="calcWorker()">
-        <label>Fair Season Price (₦)</label>
-        <input type="number" id="w-price1" placeholder="e.g. 5000" oninput="calcWorker()">
-
-        <div class="season-header">
-          <h3>Season 2 (Current Season)</h3>
-          <div class="date-wrapper">
-            <input type="month" id="w-date2" onchange="this.classList.add('has-value')">
-            <span class="date-placeholder">Select Month</span>
-          </div>
-        </div>
-        <label>Current Price (₦)</label>
-        <input type="number" id="w-price2" placeholder="e.g. 8250" oninput="calcWorker()">
-        
-        <div class="divider"></div>
-        
-        <label style="color:var(--gold); font-weight:bold;">Actual Current Wage (₦)</label>
-        <input type="number" id="w-actual" placeholder="e.g. 45000" oninput="calcWorker()">
-
-        <div class="result-box" id="w-result">
-          <div>Wage Constant (K<sub>wp</sub>): <strong id="w-constant">0</strong></div>
-          <div>Fair Current Wage: <span class="val" id="w-fair">₦0</span></div>
-          <div style="margin-top:8px; border-top:1px solid #333; padding-top:8px;">Diagnosis: <span id="w-disprop" class="val">-</span></div>
-          <div class="note" id="w-note" style="margin-top:8px;">Enter your actual wage to see the diagnosis.</div>
-          <button class="btn-screenshot" id="w-btn" onclick="generateScreenshot('worker')">📸 Save Screenshot</button>
-        </div>
-
-        <div class="manual-box" id="w-manual">
-          <h4>Worker's Guide</h4>
-          <span class="label">1. What are you looking for?</span><p>Your fair wage and the diagnosis of your actual wage. This tab helps a worker diagnose their wages.</p>
-          <span class="label">2. What should you do?</span><p>Select the wage type (per unit or monthly). Describe the reference item. Select the dates for two time frames and enter the numbers when prices changed.</p>
-          <span class="label">3. What should you expect?</span><p>The app speaks your fair wage and tells you whether your actual wage is underpaid (disproportion), overpaid (disproportion), or exactly proportional.</p>
-          <span class="label">4. What do you see?</span><p>The Wage Constant, the Fair Wage, and the Diagnosis.</p>
-          <span class="label">5. What do you do with it?</span><p>Screenshot it and use it as mathematical proof to demand fairness. <strong>Disproportion</strong> means your actual wage is above or below the fair constant. <strong>Proportional</strong> means your actual wage exactly matches the fair constant. Remember: if workers do well, buyers do well, and businesses do well.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- PROFITEER CALCULATOR -->
-    <div id="tab-profiteer" class="tab-content">
-      <div class="card">
-        <h2>
-          Profiteer's Calculator
-          <button class="btn-manual" onclick="toggleManual('p-manual')">📖 Manual</button>
-        </h2>
-        
-        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">This tab helps a profiteer diagnose their profits. Calculate your fair profit, then compare it to your actual profit to measure the disproportion.</p>
-        
-        <div class="season-header">
-          <h3>Season 1 (The Fair Season)</h3>
-          <div class="date-wrapper">
-            <input type="month" id="p-date1" onchange="this.classList.add('has-value')">
-            <span class="date-placeholder">Select Month</span>
-          </div>
-        </div>
-        <label>Profit Type</label>
-        <select id="p-type1">
-          <option value="per-unit">Per Unit Profit</option>
-          <option value="monthly">Monthly Profit</option>
-        </select>
-        <label>Reference Item Description</label>
-        <input type="text" id="p-item1" placeholder="e.g. 50kg bag of fertilizer">
-        <label>Fair Season Profit (₦)</label>
-        <input type="number" id="p-profit1" placeholder="e.g. 20000" oninput="calcProfiteer()">
-        <label>Fair Season Cost (₦)</label>
-        <input type="number" id="p-cost1" placeholder="e.g. 100000" oninput="calcProfiteer()">
-
-        <div class="season-header">
-          <h3>Season 2 (Current Season)</h3>
-          <div class="date-wrapper">
-            <input type="month" id="p-date2" onchange="this.classList.add('has-value')">
-            <span class="date-placeholder">Select Month</span>
-          </div>
-        </div>
-        <label>Current Cost (₦)</label>
-        <input type="number" id="p-cost2" placeholder="e.g. 160000" oninput="calcProfiteer()">
-        
-        <div class="divider"></div>
-        
-        <label style="color:var(--gold); font-weight:bold;">Actual Current Profit (₦)</label>
-        <input type="number" id="p-actual" placeholder="e.g. 40000" oninput="calcProfiteer()">
-
-        <div class="result-box" id="p-result">
-          <div>Profit Constant (K<sub>cp</sub>): <strong id="p-constant">0</strong></div>
-          <div>Fair Current Profit: <span class="val" id="p-fair">₦0</span></div>
-          <div style="margin-top:8px; border-top:1px solid #333; padding-top:8px;">Diagnosis: <span id="p-disprop" class="val">-</span></div>
-          <div class="note" id="p-note" style="margin-top:8px;">Enter your actual profit to see the diagnosis.</div>
-          <button class="btn-screenshot" id="p-btn" onclick="generateScreenshot('profiteer')">📸 Save Screenshot</button>
-        </div>
-
-        <div class="manual-box" id="p-manual">
-          <h4>Profiteer's Guide</h4>
-          <span class="label">1. What are you looking for?</span><p>Your fair profit and the diagnosis of your actual profit. This tab helps a profiteer diagnose their profits.</p>
-          <span class="label">2. What should you do?</span><p>Select the profit type (per unit or monthly). Describe the reference item. Select the dates for two time frames and enter cost/profit data when your costs changed.</p>
-          <span class="label">3. What should you expect?</span><p>The app speaks your fair profit and tells you whether your actual profit is underprofit (disproportion), overprofit (disproportion), or exactly proportional.</p>
-          <span class="label">4. What do you see?</span><p>The Profit Constant, the Fair Profit, and the Diagnosis.</p>
-          <span class="label">5. What do you do with it?</span><p>Use it to adjust prices fairly. <strong>Disproportion</strong> means your actual profit is above or below the fair constant. <strong>Proportional</strong> means your actual profit exactly matches the fair constant. If overprofiting, increase worker wages. Remember: when workers and buyers do well, businesses do well.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- SURPLUS TEST -->
-    <div id="tab-surplus" class="tab-content">
-      <div class="card">
-        <h2>
-          Two-Season Surplus Test
-          <button class="btn-manual" onclick="toggleManual('s-manual')">📖 Manual</button>
-        </h2>
-        
-        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">Compare the profit-wage surplus between two seasons. The app generates the Surplus Constant automatically.</p>
-        
-        <div class="season-header">
-          <h3>Season 1 (The Fair Season)</h3>
-          <div class="date-wrapper">
-            <input type="month" id="s-date1" onchange="this.classList.add('has-value')">
-            <span class="date-placeholder">Select Month</span>
-          </div>
-        </div>
-        <label>Total Profit (₦)</label>
-        <input type="number" id="s-profit1" placeholder="e.g. 30000" oninput="calcSurplus()">
-        <label>Total Wage Bill (₦)</label>
-        <input type="number" id="s-wage1" placeholder="e.g. 20000" oninput="calcSurplus()">
-
-        <div class="season-header">
-          <h3>Season 2 (Current Season)</h3>
-          <div class="date-wrapper">
-            <input type="month" id="s-date2" onchange="this.classList.add('has-value')">
-            <span class="date-placeholder">Select Month</span>
-          </div>
-        </div>
-        <label>Total Profit (₦)</label>
-        <input type="number" id="s-profit2" placeholder="e.g. 45000" oninput="calcSurplus()">
-        <label>Total Wage Bill (₦)</label>
-        <input type="number" id="s-wage2" placeholder="e.g. 20000" oninput="calcSurplus()">
-
-        <div class="result-box" id="s-result">
-          <div>Surplus 1 (Profit - Wage): <strong id="s-surplus1">₦0</strong></div>
-          <div>Surplus 2 (Profit - Wage): <strong id="s-surplus2">₦0</strong></div>
-          <div style="margin-top:8px; border-top:1px solid #333; padding-top:8px;">Surplus Constant (S2 / S1): <strong id="s-constant" style="color:var(--blue); font-size:16px;">0</strong></div>
-          <div style="margin-top:8px;">Diagnosis: <span id="s-diagnosis" class="val">-</span></div>
-          <div class="note" id="s-note" style="margin-top:8px;"></div>
-          <button class="btn-screenshot" id="s-btn" onclick="generateScreenshot('surplus')">📸 Save Screenshot</button>
-        </div>
-
-        <div class="manual-box" id="s-manual">
-          <h4>Surplus Test Guide</h4>
-          <span class="label">1. What are you looking for?</span><p>Proof of surplus or deficit, and the Surplus Constant that measures the ratio of growth.</p>
-          <span class="label">2. What should you do?</span><p>Select the dates and enter the Total Profit and Total Wage Bill for both seasons.</p>
-          <span class="label">3. What should you expect?</span><p>The app subtracts Wage from Profit, then divides the two surpluses to get the Surplus Constant.</p>
-          <span class="label">4. What do you see?</span><p>The raw surplus for both seasons, the Surplus Constant, and a color-coded diagnosis.</p>
-          <span class="label">5. What do you do with it?</span><p>If the Surplus Constant is greater than 1, the business has the capacity to raise wages. Use it to negotiate fairness.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- SHOPPING BASKET (FLEXIBLE) -->
-    <div id="tab-basket" class="tab-content">
-      <div class="card">
-        <h2>
-          Shopping Basket Tracker
-          <button class="btn-manual" onclick="toggleManual('b-manual')">📖 Manual</button>
-        </h2>
-        
-        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">Track the cost of your monthly staples against your wage to measure your real purchasing power. Add as many items as you need.</p>
-        
-        <div class="season-header">
-          <h3>Time Frame</h3>
-          <div class="date-wrapper">
-            <input type="month" id="b-date1" onchange="this.classList.add('has-value')">
-            <span class="date-placeholder">Select Month</span>
-          </div>
-        </div>
-        
-        <label>Basket Items (add as many as you need)</label>
-        <div id="basket-items-container"></div>
-        <button class="btn-add-item" onclick="onAddItemClick()">+ Add Another Item</button>
-        
-        <h3 style="color:var(--gold); font-size:15px; margin-top:20px;">Your Wage</h3>
-        <label>Current Monthly Wage (₦)</label>
-        <input type="number" id="b-wage" placeholder="e.g. 70000" oninput="calcBasket()">
-
-        <div class="result-box" id="b-result">
-          <div>Total Basket Cost: <strong id="b-total">₦0</strong></div>
-          <div>Basket Ratio (Wage / Basket): <span class="val" id="b-ratio">0</span></div>
-          <div class="note" id="b-note" style="margin-top:8px;"></div>
-          <button class="btn-screenshot" id="b-btn" onclick="generateScreenshot('basket')">📸 Save Screenshot</button>
-        </div>
-
-        <div class="manual-box" id="b-manual">
-          <h4>Shopping Basket Guide</h4>
-          <span class="label">1. What are you looking for?</span><p>Your real purchasing power. Can you afford your basic staples?</p>
-          <span class="label">2. What should you do?</span><p>Select the time frame, add every item in your monthly basket with its price, and enter your wage.</p>
-          <span class="label">3. What should you expect?</span><p>The app sums your basket, divides your wage by the total, and speaks a warning if the ratio is too low.</p>
-          <span class="label">4. What do you see?</span><p>The total basket cost, the ratio, and a color-coded message.</p>
-          <span class="label">5. What do you do with it?</span><p>If the ratio is low, use the Worker Calculator to demand fairness. When buyers do well, businesses do well.</p>
-        </div>
-      </div>
-    </div>
-
-  </div> <!-- End App View -->
-</div>
-
-<!-- HIDDEN TEMPLATE FOR SCREENSHOT GENERATION -->
-<div id="screenshot-template">
-  <h2>FAIR PW REPORT</h2>
-  <div class="meta" id="ss-meta"></div>
-  
-  <div class="data-section" id="ss-data"></div>
-  
-  <div class="results" id="ss-results"></div>
-  
-  <div class="footer">
-    Generated securely via FAIR PW (The Economic Vessel).<br>
-    This mathematical proof confirms the Proportionality Constant.<br>
-    <em>"If workers do well, buyers do well, and businesses do well."</em>
-  </div>
-</div>
-
-<!-- ===== TEMPORARY INSTALL BUTTON ===== -->
-<div id="install-bar" role="region" aria-label="Install app">
-  <button id="install-btn" type="button">&#128241; Install App</button>
-  <button id="install-close" type="button" aria-label="Hide install button">&times;</button>
-</div>
-<div id="ios-install" role="dialog" aria-modal="true" aria-labelledby="ios-install-title">
-  <div class="sheet">
-    <h3 id="ios-install-title">Install FAIR PW on your iPhone</h3>
-    <ol>
-      <li>Open this page in <strong>Safari</strong>.</li>
-      <li>Tap the <strong>Share</strong> button (square with an arrow).</li>
-      <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
-      <li>Tap <strong>Add</strong>.</li>
-    </ol>
-    <button id="ios-install-ok" type="button">Got it</button>
-  </div>
-</div>
-<!-- ===== END TEMPORARY INSTALL BUTTON ===== -->
-<script>
-  function openApp() {
-    const name = document.getElementById('user-name').value.trim();
-    const phone = document.getElementById('user-phone').value.trim();
-    
-    if (!name || !phone) {
-      alert("Please enter your name and phone number so we can personalize your reports.");
-      return;
-    }
-
-    document.getElementById('landing-page').style.display = 'none';
-    document.getElementById('app-view').style.display = 'block';
-    window.scrollTo(0, 0);
-    enterTab('tab-worker', 'Welcome to FAIR PW. ');
-  }
-
-  function toggleFullDescription() {
-    const desc = document.getElementById('full-desc');
-    const btn = document.getElementById('learn-more-btn');
-    desc.classList.toggle('open');
-    if (desc.classList.contains('open')) {
-      btn.innerText = "Close Description";
-      setTimeout(() => { desc.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
-    } else {
-      btn.innerText = "Learn More";
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }
-
-  function toggleManual(manualId) {
-    const manual = document.getElementById(manualId);
-    manual.classList.toggle('open');
-    if (manual.classList.contains('open')) {
-      manual.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  }
-
-  function switchTab(tabId, btn) {
-    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-    document.querySelectorAll('.tabs button').forEach(el => el.classList.remove('active'));
-    document.getElementById(tabId).classList.add('active');
-    btn.classList.add('active');
-    clearPendingResult();
-    enterTab(tabId);
-  }
-
-  function naira(val) {
-    return "₦" + Number(val).toLocaleString('en-NG', { maximumFractionDigits: 2 });
-  }
-
-  function speak(text) {
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.rate = 0.9; utterance.pitch = 1; utterance.volume = 1;
-      const voices = window.speechSynthesis.getVoices();
-      const englishVoice = voices.find(voice => voice.lang.includes('en'));
-      if (englishVoice) utterance.voice = englishVoice;
-      window.speechSynthesis.speak(utterance);
-    }
-  }
-
-  let basketSeq = 0;
-  function addBasketItem() {
-    const container = document.getElementById('basket-items-container');
-    const n = ++basketSeq;
-    const row = document.createElement('div');
-    row.className = 'basket-row';
-    row.innerHTML = `
-      <div class="bk-cell step-box" style="flex:2"><input type="text" id="bk${n}-name" class="basket-item-name" enterkeyhint="next" placeholder="Item name (e.g. Rice)"></div>
-      <div class="bk-cell step-box" style="flex:1"><input type="number" id="bk${n}-price" class="basket-item-price" enterkeyhint="next" placeholder="Price (₦)" oninput="calcBasket()"></div>
-      <button class="btn-remove" onclick="removeBasketItem(this)">✕</button>
-    `;
-    container.appendChild(row);
-  }
-
-  function removeBasketItem(btn) {
-    const container = document.getElementById('basket-items-container');
-    if (container.children.length > 1) {
-      btn.parentElement.remove();
-      calcBasket();
-      onBasketRowRemoved();
-    } else {
-      alert("You need at least one item in the basket.");
-    }
-  }
-
-  function getBasketItems() {
-    const items = [];
-    document.querySelectorAll('#basket-items-container .basket-row').forEach(row => {
-      const name = row.querySelector('.basket-item-name').value.trim();
-      const price = parseFloat(row.querySelector('.basket-item-price').value) || 0;
-      if (name || price > 0) {
-        items.push({ name: name || "Unnamed item", price: price });
-      }
-    });
-    return items;
-  }
-
-  window.addEventListener('DOMContentLoaded', () => {
-    addBasketItem();
-    initGuide();
-  });
-
-  function calcWorker() {
-    const w1 = parseFloat(document.getElementById('w-wage1').value);
-    const p1 = parseFloat(document.getElementById('w-price1').value);
-    const p2 = parseFloat(document.getElementById('w-price2').value);
-    const actual = parseFloat(document.getElementById('w-actual').value);
-
-    if (w1 && p1 && p2) {
-      const kwp = w1 / p1;
-      const fairWage = kwp * p2;
-      document.getElementById('w-constant').innerText = kwp.toFixed(4);
-      document.getElementById('w-fair').innerText = naira(fairWage);
-      
-      const diagEl = document.getElementById('w-disprop');
-      const noteEl = document.getElementById('w-note');
-      
-      if (!isNaN(actual)) {
-        const gap = fairWage - actual;
-        if (gap > 0) {
-          diagEl.innerText = "UNDERPAID — DISPROPORTION (" + naira(gap) + ")";
-          diagEl.className = "warn";
-          noteEl.innerText = "Your actual wage is below the fair constant. This is wage disproportion. Your employer is underpaying you.";
-          noteEl.style.color = "var(--no)";
-          speakResult(`Fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: underpaid. This is disproportion. Your actual wage is below the fair constant by ${gap.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
-        } else if (gap < 0) {
-          diagEl.innerText = "OVERPAID — DISPROPORTION (" + naira(Math.abs(gap)) + ")";
-          diagEl.className = "warn";
-          noteEl.innerText = "Your actual wage is above the fair constant. This is wage disproportion. Your employer is overpaying you.";
-          noteEl.style.color = "var(--no)";
-          speakResult(`Fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: overpaid. This is disproportion. Your actual wage is above the fair constant by ${Math.abs(gap).toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
-        } else {
-          diagEl.innerText = "PROPORTIONAL (Exact Match)";
-          diagEl.className = "val";
-          noteEl.innerText = "Your actual wage exactly matches the fair constant. No disproportion.";
-          noteEl.style.color = "var(--ok)";
-          speakResult(`Fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: proportional. Your actual wage exactly matches the fair constant.`);
-        }
-      } else {
-        diagEl.innerText = "-";
-        diagEl.className = "val";
-        noteEl.innerText = "Enter your actual wage to see the diagnosis.";
-        noteEl.style.color = "var(--muted)";
-      }
-      document.getElementById('w-result').classList.add('active');
-    } else {
-      document.getElementById('w-result').classList.remove('active');
-    }
-  }
-
-  function calcProfiteer() {
-    const pr1 = parseFloat(document.getElementById('p-profit1').value);
-    const c1 = parseFloat(document.getElementById('p-cost1').value);
-    const c2 = parseFloat(document.getElementById('p-cost2').value);
-    const actual = parseFloat(document.getElementById('p-actual').value);
-
-    if (pr1 && c1 && c2) {
-      const kcp = pr1 / c1;
-      const fairProfit = kcp * c2;
-      document.getElementById('p-constant').innerText = kcp.toFixed(4);
-      document.getElementById('p-fair').innerText = naira(fairProfit);
-      
-      const diagEl = document.getElementById('p-disprop');
-      const noteEl = document.getElementById('p-note');
-      
-      if (!isNaN(actual)) {
-        const gap = actual - fairProfit;
-        if (gap > 0) {
-          diagEl.innerText = "OVERPROFIT — DISPROPORTION (" + naira(gap) + ")";
-          diagEl.className = "warn";
-          noteEl.innerText = "Your actual profit is above the fair constant. This is profit disproportion. You are taking more than the fair share.";
-          noteEl.style.color = "var(--no)";
-          speakResult(`Fair profit is ${fairProfit.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: overprofit. This is disproportion. Your actual profit is above the fair constant by ${gap.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
-        } else if (gap < 0) {
-          diagEl.innerText = "UNDERPROFIT — DISPROPORTION (" + naira(Math.abs(gap)) + ")";
-          diagEl.className = "warn";
-          noteEl.innerText = "Your actual profit is below the fair constant. This is profit disproportion. You are taking less than the fair share.";
-          noteEl.style.color = "var(--no)";
-          speakResult(`Fair profit is ${fairProfit.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: underprofit. This is disproportion. Your actual profit is below the fair constant by ${Math.abs(gap).toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
-        } else {
-          diagEl.innerText = "PROPORTIONAL (Exact Match)";
-          diagEl.className = "val";
-          noteEl.innerText = "Your actual profit exactly matches the fair constant. No disproportion.";
-          noteEl.style.color = "var(--ok)";
-          speakResult(`Fair profit is ${fairProfit.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: proportional. Your actual profit exactly matches the fair constant.`);
-        }
-      } else {
-        diagEl.innerText = "-";
-        diagEl.className = "val";
-        noteEl.innerText = "Enter your actual profit to see the diagnosis.";
-        noteEl.style.color = "var(--muted)";
-      }
-      document.getElementById('p-result').classList.add('active');
-    } else {
-      document.getElementById('p-result').classList.remove('active');
-    }
-  }
-
-  function calcSurplus() {
-    const pr1 = parseFloat(document.getElementById('s-profit1').value);
-    const w1 = parseFloat(document.getElementById('s-wage1').value);
-    const pr2 = parseFloat(document.getElementById('s-profit2').value);
-    const w2 = parseFloat(document.getElementById('s-wage2').value);
-
-    if (pr1 && w1 && pr2 && w2) {
-      const surplus1 = pr1 - w1;
-      const surplus2 = pr2 - w2;
-      
-      document.getElementById('s-surplus1').innerText = naira(surplus1);
-      document.getElementById('s-surplus2').innerText = naira(surplus2);
-      
-      const constant = surplus2 / surplus1;
-      document.getElementById('s-constant').innerText = constant.toFixed(2);
-
-      const diagEl = document.getElementById('s-diagnosis');
-      const noteEl = document.getElementById('s-note');
-      let speechText = "";
-      
-      if (surplus2 > surplus1) {
-        diagEl.innerText = "SURPLUS DETECTED (Season 2 > Season 1)"; 
-        diagEl.className = "val";
-        noteEl.innerText = `The Surplus Constant is ${constant.toFixed(2)}. The business captured more. You have the capacity to increase worker wages.`; 
-        noteEl.style.color = "var(--ok)";
-        speechText = `Surplus detected. The Surplus Constant is ${constant.toFixed(2)}. The business has the capacity to increase worker wages.`;
-      } else {
-        diagEl.innerText = "DEFICIT DETECTED (Season 2 <= Season 1)"; 
-        diagEl.className = "warn";
-        noteEl.innerText = `The Surplus Constant is ${constant.toFixed(2)}. There is no surplus. Check the wage constant to ensure fairness.`; 
-        noteEl.style.color = "var(--no)";
-        speechText = `Deficit detected. The Surplus Constant is ${constant.toFixed(2)}. There is no surplus. Check the wage constant.`;
-      }
-      
-      document.getElementById('s-result').classList.add('active');
-      speakResult(speechText);
-    } else {
-      document.getElementById('s-result').classList.remove('active');
-    }
-  }
-
-  function calcBasket() {
-    const items = getBasketItems();
-    const total = items.reduce((sum, item) => sum + item.price, 0);
-    const wage = parseFloat(document.getElementById('b-wage').value);
-
-    if (total > 0 && wage) {
-      const ratio = wage / total;
-      document.getElementById('b-total').innerText = naira(total);
-      document.getElementById('b-ratio').innerText = ratio.toFixed(2);
-      
-      const noteEl = document.getElementById('b-note');
-      let speechText = "";
-      
-      if (ratio < 1) {
-        noteEl.innerText = "CRITICAL: Your wage cannot cover your basic basket. Take action now. Demand the constant."; noteEl.style.color = "var(--no)";
-        speechText = `Basket cost is ${total.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Critical alert. Your wage cannot cover your basic basket. Take action now. Use the Worker Calculator to demand the fair wage constant from your employer.`;
-      } else if (ratio < 1.5) {
-        noteEl.innerText = "WARNING: You are surviving, but with very little margin. You need to take action to increase your wage."; noteEl.style.color = "#f39c12";
-        speechText = `Basket cost is ${total.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Warning. You are surviving, but with very little margin. Take action now. Use the Worker Calculator to demand the fair wage constant.`;
-      } else {
-        noteEl.innerText = "STABLE: Your wage covers your basket with a healthy margin. Your constant is safe."; noteEl.style.color = "var(--ok)";
-        speechText = `Basket cost is ${total.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Stable. Your wage covers your basket with a healthy margin. Your constant is safe.`;
-      }
-      document.getElementById('b-result').classList.add('active');
-      speakResult(speechText);
-    } else {
-      document.getElementById('b-result').classList.remove('active');
-    }
-  }
-
-  function generateScreenshot(type) {
-    const name = document.getElementById('user-name').value.trim();
-    const phone = document.getElementById('user-phone').value.trim();
-    const timestamp = new Date().toLocaleString('en-NG', { dateStyle: 'medium', timeStyle: 'short' });
-    
-    document.getElementById('ss-meta').innerHTML = `
-      <strong>Name:</strong> ${name}<br>
-      <strong>Phone:</strong> ${phone}<br>
-      <strong>Generated:</strong> ${timestamp}
-    `;
-
-    const dataContainer = document.getElementById('ss-data');
-    const resultsBox = document.getElementById('ss-results');
-    let filename = "FAIR_Report";
-
-    dataContainer.innerHTML = "";
-    resultsBox.innerHTML = "";
-
-    const formatDate = (val) => {
-      if (!val) return "Not specified";
-      const [year, month] = val.split('-');
-      const date = new Date(year, month - 1);
-      return date.toLocaleString('en-NG', { month: 'short', year: 'numeric' });
-    };
-
-    if (type === 'worker') {
-      filename = `FAIR_Worker_${name.replace(/\s+/g, '')}`;
-      const w1 = document.getElementById('w-wage1').value;
-      const p1 = document.getElementById('w-price1').value;
-      const p2 = document.getElementById('w-price2').value;
-      const actual = document.getElementById('w-actual').value;
-      const date1 = formatDate(document.getElementById('w-date1').value);
-      const date2 = formatDate(document.getElementById('w-date2').value);
-      const wageType = document.getElementById('w-type1').options[document.getElementById('w-type1').selectedIndex].text;
-      const refItem = document.getElementById('w-item1').value.trim() || "Not specified";
-      
-      dataContainer.innerHTML = `
-        <div class="data-row">
-          <span class="data-label">Wage Type:</span>
-          <span class="data-value">${wageType}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Reference Item:</span>
-          <span class="data-value">${refItem}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Season 1 (${date1}) Wage:</span>
-          <span class="data-value">₦${Number(w1).toLocaleString()}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Season 1 (${date1}) Price:</span>
-          <span class="data-value">₦${Number(p1).toLocaleString()}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Season 2 (${date2}) Price:</span>
-          <span class="data-value">₦${Number(p2).toLocaleString()}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Actual Current Wage:</span>
-          <span class="data-value">₦${Number(actual || 0).toLocaleString()}</span>
-        </div>
-      `;
-      
-      resultsBox.innerHTML = `
-        <div>Wage Constant (K<sub>wp</sub>): ${document.getElementById('w-constant').innerText}</div>
-        <div>Fair Current Wage: ${document.getElementById('w-fair').innerText}</div>
-        <div class="dispro">Diagnosis: <span class="${document.getElementById('w-disprop').className}">${document.getElementById('w-disprop').innerText}</span></div>
-        <div style="font-size:14px; margin-top:12px; color:#9aa4b2; font-weight:normal;">${document.getElementById('w-note').innerText}</div>
-      `;
-    } 
-    else if (type === 'profiteer') {
-      filename = `FAIR_Profiteer_${name.replace(/\s+/g, '')}`;
-      const pr1 = document.getElementById('p-profit1').value;
-      const c1 = document.getElementById('p-cost1').value;
-      const c2 = document.getElementById('p-cost2').value;
-      const actual = document.getElementById('p-actual').value;
-      const date1 = formatDate(document.getElementById('p-date1').value);
-      const date2 = formatDate(document.getElementById('p-date2').value);
-      const profitType = document.getElementById('p-type1').options[document.getElementById('p-type1').selectedIndex].text;
-      const refItem = document.getElementById('p-item1').value.trim() || "Not specified";
-      
-      dataContainer.innerHTML = `
-        <div class="data-row">
-          <span class="data-label">Profit Type:</span>
-          <span class="data-value">${profitType}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Reference Item:</span>
-          <span class="data-value">${refItem}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Season 1 (${date1}) Profit:</span>
-          <span class="data-value">₦${Number(pr1).toLocaleString()}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Season 1 (${date1}) Cost:</span>
-          <span class="data-value">₦${Number(c1).toLocaleString()}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Season 2 (${date2}) Cost:</span>
-          <span class="data-value">₦${Number(c2).toLocaleString()}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Actual Current Profit:</span>
-          <span class="data-value">₦${Number(actual || 0).toLocaleString()}</span>
-        </div>
-      `;
-      
-      resultsBox.innerHTML = `
-        <div>Profit Constant (K<sub>cp</sub>): ${document.getElementById('p-constant').innerText}</div>
-        <div>Fair Current Profit: ${document.getElementById('p-fair').innerText}</div>
-        <div class="dispro">Diagnosis: <span class="${document.getElementById('p-disprop').className}">${document.getElementById('p-disprop').innerText}</span></div>
-        <div style="font-size:14px; margin-top:12px; color:#9aa4b2; font-weight:normal;">${document.getElementById('p-note').innerText}</div>
-      `;
-    }
-    else if (type === 'surplus') {
-      filename = `FAIR_Surplus_${name.replace(/\s+/g, '')}`;
-      const date1 = formatDate(document.getElementById('s-date1').value);
-      const date2 = formatDate(document.getElementById('s-date2').value);
-      
-      dataContainer.innerHTML = `
-        <div class="data-row">
-          <span class="data-label">Season 1 (${date1}) Profit:</span>
-          <span class="data-value">₦${Number(document.getElementById('s-profit1').value).toLocaleString()}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Season 1 (${date1}) Wage:</span>
-          <span class="data-value">₦${Number(document.getElementById('s-wage1').value).toLocaleString()}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Season 2 (${date2}) Profit:</span>
-          <span class="data-value">₦${Number(document.getElementById('s-profit2').value).toLocaleString()}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Season 2 (${date2}) Wage:</span>
-          <span class="data-value">₦${Number(document.getElementById('s-wage2').value).toLocaleString()}</span>
-        </div>
-      `;
-      
-      resultsBox.innerHTML = `
-        <div>Surplus 1: ${document.getElementById('s-surplus1').innerText}</div>
-        <div>Surplus 2: ${document.getElementById('s-surplus2').innerText}</div>
-        <div>Surplus Constant (S2 / S1): <span style="color:var(--blue); font-weight:bold;">${document.getElementById('s-constant').innerText}</span></div>
-        <div style="margin-top:12px; border-top:1px solid #333; padding-top:12px;">Diagnosis: <span class="${document.getElementById('s-diagnosis').className}">${document.getElementById('s-diagnosis').innerText}</span></div>
-        <div style="font-size:14px; margin-top:12px; color:#9aa4b2; font-weight:normal;">${document.getElementById('s-note').innerText}</div>
-      `;
-    }
-    else if (type === 'basket') {
-      filename = `FAIR_Basket_${name.replace(/\s+/g, '')}`;
-      const items = getBasketItems();
-      const wage = document.getElementById('b-wage').value || 0;
-      const date1 = formatDate(document.getElementById('b-date1').value);
-      
-      let itemsHtml = `<div class="data-row"><span class="data-label">Time Frame:</span><span class="data-value">${date1}</span></div>`;
-      items.forEach(item => {
-        itemsHtml += `<div class="data-row"><span class="data-label">${item.name}:</span><span class="data-value">₦${Number(item.price).toLocaleString()}</span></div>`;
-      });
-      itemsHtml += `<div class="data-row"><span class="data-label">Current Wage:</span><span class="data-value">₦${Number(wage).toLocaleString()}</span></div>`;
-      
-      dataContainer.innerHTML = itemsHtml;
-      
-      resultsBox.innerHTML = `
-        <div>Total Basket Cost: ${document.getElementById('b-total').innerText}</div>
-        <div>Basket Ratio: <span class="${document.getElementById('b-ratio').className}">${document.getElementById('b-ratio').innerText}</span></div>
-        <div style="font-size:14px; margin-top:12px; color:#9aa4b2; font-weight:normal;">${document.getElementById('b-note').innerText}</div>
-      `;
-    }
-
-    const element = document.getElementById('screenshot-template');
-    html2canvas(element, {
-      backgroundColor: "#0d1711",
-      scale: 2
-    }).then(canvas => {
-      const link = document.createElement('a');
-      const date = new Date().toISOString().slice(0,10);
-      link.download = `${filename}_${date}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-    }).catch(err => {
-      console.error("Screenshot failed:", err);
-      alert("Screenshot failed. Please try again.");
-    });
-  }
-  
-
-  /* ================= GUIDED MODE: one active field at a time + spoken instructions ================= */
-  const $ = id => document.getElementById(id);
-  const flows = {};
-  let panel = null;
-  let guideOn = true;
-  try { if (localStorage.getItem('fairGuide') === 'off') guideOn = false; } catch (e) {}
-
-  const curTab = () => { const t = document.querySelector('.tab-content.active'); return t ? t.id : 'tab-worker'; };
-
-  /* Result speech: wait until the person is finished typing (or has tapped Next on the last box) */
-  let resultTimer = null, pendingResult = null;
-  function speakResult(text) {
-    pendingResult = text;
-    clearTimeout(resultTimer);
-    const f = flows[curTab()];
-    if (!guideOn || !f || f.done) resultTimer = setTimeout(flushResult, 1500);
-  }
-  function flushResult() {
-    clearTimeout(resultTimer);
-    if (pendingResult) { const t = pendingResult; pendingResult = null; speak(t); }
-  }
-  function clearPendingResult() { clearTimeout(resultTimer); pendingResult = null; }
-
-  /* ---------- What the voice says for each box ---------- */
-  const GUIDE_DEFS = {
-    'tab-worker': { name: "Worker's Calculator", result: 'w-result', calc: 'calcWorker', steps: [
-      { id: 'w-date1', say: "Pick the month and year of your fair season. That is the time when your wage and the prices were fair. Then tap Next." },
-      { id: 'w-type1', say: "Choose how you are paid. Per unit means you are paid for each piece of work. Monthly salary means you are paid once a month. Then tap Next." },
-      { id: 'w-item1', optional: true, say: "Type the name of one item you use to measure prices, for example, a fifty kilogram bag of fertilizer. You can skip this one." },
-      { id: 'w-wage1', say: "Type the wage you were paid in the fair season, in Naira. Then tap Next." },
-      { id: 'w-price1', say: "Type the price of that item in the fair season, in Naira. Then tap Next." },
-      { id: 'w-date2', say: "Now pick the month and year of the current season. That is today's season. Then tap Next." },
-      { id: 'w-price2', say: "Type the price of that item today, in Naira. Then tap Next." },
-      { id: 'w-actual', zeroOk: true, say: "Type the wage you are being paid now, in Naira. Then tap the green button to see your result." }
-    ]},
-    'tab-profiteer': { name: "Profiteer's Calculator", result: 'p-result', calc: 'calcProfiteer', steps: [
-      { id: 'p-date1', say: "Pick the month and year of your fair season. That is the time when your profit and your costs were fair. Then tap Next." },
-      { id: 'p-type1', say: "Choose how you count your profit. Per unit profit means the profit on each item you sell. Monthly profit means your profit for the whole month. Then tap Next." },
-      { id: 'p-item1', optional: true, say: "Type the name of one item you sell, for example, a fifty kilogram bag of fertilizer. You can skip this one." },
-      { id: 'p-profit1', say: "Type the profit you made in the fair season, in Naira. Then tap Next." },
-      { id: 'p-cost1', say: "Type what it cost you in the fair season, in Naira. Then tap Next." },
-      { id: 'p-date2', say: "Now pick the month and year of the current season. That is today's season. Then tap Next." },
-      { id: 'p-cost2', say: "Type what it costs you today, in Naira. Then tap Next." },
-      { id: 'p-actual', zeroOk: true, say: "Type the profit you are making now, in Naira. Then tap the green button to see your result." }
-    ]},
-    'tab-surplus': { name: "Surplus Test", result: 's-result', calc: 'calcSurplus', steps: [
-      { id: 's-date1', say: "Pick the month and year of Season 1, the fair season. Then tap Next." },
-      { id: 's-profit1', say: "Type the total profit the business made in Season 1, in Naira. Then tap Next." },
-      { id: 's-wage1', say: "Type the total money paid to workers in Season 1, in Naira. Then tap Next." },
-      { id: 's-date2', say: "Now pick the month and year of Season 2, the current season. Then tap Next." },
-      { id: 's-profit2', say: "Type the total profit the business made in Season 2, in Naira. Then tap Next." },
-      { id: 's-wage2', say: "Type the total money paid to workers in Season 2, in Naira. Then tap the green button to see your result." }
-    ]},
-    'tab-basket': { name: "Shopping Basket Tracker", result: 'b-result', calc: 'calcBasket', build: basketSteps }
-  };
-
-  /* The basket has a changing number of item rows, so its steps are rebuilt from the page */
-  function basketSteps() {
-    const steps = [{ el: $('b-date1'), say: "Pick the month and year you are checking. Then tap Next." }];
-    document.querySelectorAll('#basket-items-container .basket-row').forEach((row, i) => {
-      steps.push({ el: row.querySelector('.basket-item-name'), optional: true,
-        say: i === 0 ? "Type the name of one food or item you buy every month, for example, rice. You can skip this one."
-                     : "Type the name of the next item. You can skip this one." });
-      steps.push({ el: row.querySelector('.basket-item-price'),
-        say: "Type how much you pay for it each month, in Naira. Then tap Next." });
-    });
-    steps.push({ kind: 'choice', say: "Do you have another item to add? Tap Add another item, or tap No more items." });
-    steps.push({ el: $('b-wage'), say: "Type your wage for this month, in Naira. Then tap the green button to see your result." });
-    return steps;
-  }
-
-  /* ---------- helpers ---------- */
-  function boxOf(el) { return el.closest('.bk-cell') || el.closest('.season-header') || el.closest('.step-box'); }
-  function anchorOf(el) { return el.closest('.basket-row') || boxOf(el); }
-
-  function prepareBox(el) {
-    if (el.tagName === 'INPUT' && el.type !== 'month') el.setAttribute('enterkeyhint', 'next');
-    if (el.type === 'month') { el.closest('.season-header').classList.add('step-box'); return; }
-    if (el.closest('.step-box')) return;
-    const label = el.previousElementSibling;
-    if (label && label.tagName === 'LABEL') {
-      const box = document.createElement('div');
-      box.className = 'step-box';
-      label.before(box);
-      box.append(label, el);
-    }
-  }
-
-  function validate(s) {
-    if (s.kind === 'choice' || !s.el) return { ok: true };
-    const el = s.el, v = (el.value || '').trim();
-    if (el.tagName === 'SELECT' || s.optional) return { ok: true };
-    if (el.type === 'month') return v ? { ok: true } : { ok: false, msg: 'Please pick a month first.' };
-    if (el.type === 'number') {
-      const n = parseFloat(v);
-      if (isNaN(n)) return { ok: false, msg: 'Please type a number first.' };
-      if (n < 0) return { ok: false, msg: 'The number cannot be less than zero.' };
-      if (n === 0 && !s.zeroOk) return { ok: false, msg: 'The number must be bigger than zero.' };
-      return { ok: true };
-    }
-    return v ? { ok: true } : { ok: false, msg: 'Please fill this box first.' };
-  }
-
-  function currentSay(f) {
-    if (f.done) return "All done. Your result is below. To change something, tap a box above, or tap Start over.";
-    return f.steps[f.idx].say;
-  }
-
-  /* ---------- drawing ---------- */
-  function updateBar(f) {
-    const t = f.bar.querySelector('.gb-step'), fill = f.bar.querySelector('.gb-fill'), tg = f.bar.querySelector('.gb-toggle');
-    tg.textContent = guideOn ? '🔊 Guide: ON' : '🔇 Guide: OFF';
-    if (!guideOn) { t.textContent = 'Guide is off'; fill.style.width = '0'; return; }
-    const n = f.steps.length;
-    t.textContent = f.done ? 'All steps done ✓' : 'Step ' + (f.idx + 1) + ' of ' + n;
-    fill.style.width = (f.done ? 100 : (f.idx / n) * 100) + '%';
-  }
-
-  function placePanel(f) {
-    let anchor;
-    if (f.done) {
-      const last = f.steps.slice().reverse().find(s => s.el);
-      anchor = anchorOf(last.el);
-    } else {
-      const s = f.steps[f.idx];
-      anchor = s.el ? anchorOf(s.el) : $('basket-items-container');
-    }
-    panel.dataset.tab = f.tab;
-    if (anchor.nextElementSibling !== panel) anchor.after(panel);
-  }
-
-  function paintPanel(f) {
-    if (f.done) {
-      panel.innerHTML =
-        '<div class="gp-text">✅ All done! Your result is shown below. To change something, tap any box above.</div>' +
-        '<div class="gp-btns"><button class="gp-btn gp-repeat" data-act="restart">↺ Start over</button></div>';
-      return;
-    }
-    const s = f.steps[f.idx];
-    if (s.kind === 'choice') {
-      panel.innerHTML =
-        '<div class="gp-text">' + s.say + '</div>' +
-        '<div class="gp-btns"><button class="gp-btn gp-repeat" data-act="repeat">🔊 Hear again</button></div>' +
-        '<div class="gp-btns"><button class="gp-btn gp-add" data-act="add">＋ Add another item</button>' +
-        '<button class="gp-btn gp-next" data-act="nomore">No more items ➜</button></div>';
-      return;
-    }
-    panel.innerHTML =
-      '<div class="gp-text">' + s.say + '</div><div class="gp-err"></div>' +
-      '<div class="gp-btns"><button class="gp-btn gp-repeat" data-act="repeat">?? Hear again</button>' +
-      '<button class="gp-btn gp-next" data-act="next">Next ➜</button></div>';
-    refreshNext();
-  }
-
-  function refreshNext() {
-    if (!guideOn || !panel) return;
-    const f = flows[panel.dataset.tab];
-    if (!f || f.done) return;
-    const s = f.steps[f.idx];
-    const btn = panel.querySelector('[data-act="next"]');
-    if (!s || !s.el || !btn) return;
-    const ready = validate(s).ok;
-    btn.classList.toggle('gp-dim', !ready);
-    if (s.optional && !s.el.value.trim()) btn.textContent = 'Skip ➜';
-    else btn.textContent = (f.idx === f.steps.length - 1) ? 'See result ✓' : 'Next ➜';
-    const err = panel.querySelector('.gp-err');
-    if (err && ready) err.style.display = 'none';
-  }
-
-  function render(tabId, opts) {
-    opts = opts || {};
-    const f = flows[tabId];
-    if (!f) return;
-    f.steps.forEach((s, i) => {
-      if (!s.el) return;
-      const box = boxOf(s.el);
-      if (!box) return;
-      box.classList.remove('step-pending', 'step-active', 'step-done');
-      if (!guideOn) { s.el.disabled = false; return; }
-      let state;
-      if (f.done) state = 'done';
-      else if (i === f.idx) state = 'active';
-      else if (i < f.idx || (f.resume !== null && i < f.resume)) state = 'done';
-      else state = 'pending';
-      box.classList.add('step-' + state);
-      s.el.disabled = state !== 'active';
-    });
-    updateBar(f);
-
-    if (tabId === 'tab-basket') {
-      const addBtn = document.querySelector('#tab-basket .btn-add-item');
-      const ci = f.steps.findIndex(s => s.kind === 'choice');
-      const showAdd = !guideOn || f.done || f.idx > ci || (f.resume !== null && f.resume > ci);
-      if (addBtn) addBtn.style.display = showAdd ? 'block' : 'none';
-    }
-
-    if (!guideOn) { if (panel) panel.style.display = 'none'; return; }
-    placePanel(f);
-    panel.style.display = 'block';
-    paintPanel(f);
-
-    if ($('app-view').style.display !== 'block') return;
-    if (!f.done) {
-      const s = f.steps[f.idx];
-      if (s.el) { try { s.el.focus({ preventScroll: true }); } catch (e) {} }
-    }
-    setTimeout(() => {
-      let target = panel;
-      if (!f.done) { const s = f.steps[f.idx]; if (s.el) target = boxOf(s.el); }
-      else { const r = $(f.def.result); if (r && r.classList.contains('active')) target = r; }
-      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 150);
-    if (opts.speak) speak((opts.prefix || '') + currentSay(f));
-  }
-
-  /* ---------- moving between boxes ---------- */
-  function showError(msg) {
-    const err = panel.querySelector('.gp-err');
-    if (err) { err.textContent = msg; err.style.display = 'block'; }
-    panel.classList.remove('shake'); void panel.offsetWidth; panel.classList.add('shake');
-    speak(msg);
-  }
-
-  function advance(tabId) {
-    const f = flows[tabId];
-    if (!f || f.done) return;
-    const v = validate(f.steps[f.idx]);
-    if (!v.ok) { showError(v.msg); return; }
-    if (f.resume !== null) { f.idx = f.resume; f.resume = null; } else { f.idx++; }
-    if (f.idx >= f.steps.length) { finish(tabId); return; }
-    clearPendingResult();
-    render(tabId, { speak: true });
-  }
-
-  function finish(tabId) {
-    const f = flows[tabId];
-    f.done = true; f.idx = f.steps.length; f.resume = null;
-    render(tabId);
-    flushResult();
-  }
-
-  function goTo(tabId, i) {
-    const f = flows[tabId];
-    if (f.resume === null) f.resume = f.done ? f.steps.length : f.idx;
-    f.done = false; f.idx = i;
-    clearPendingResult();
-    render(tabId, { speak: true });
-  }
-
-  function resync(f) {
-    if (f.def.build) f.steps = f.def.build();
-    const i = f.steps.findIndex(s => s.el && !validate(s).ok);
-    f.resume = null;
-    if (i === -1) { f.done = true; f.idx = f.steps.length; } else { f.done = false; f.idx = i; }
-  }
-
-  function restartFlow(tabId) {
-    const f = flows[tabId];
-    clearPendingResult();
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    if (tabId === 'tab-basket') {
-      const c = $('basket-items-container');
-      while (c.children.length > 1) c.lastElementChild.remove();
-    }
-    document.querySelectorAll('#' + tabId + ' input, #' + tabId + ' select').forEach(el => {
-      if (el.tagName === 'SELECT') el.selectedIndex = 0;
-      else { el.value = ''; el.classList.remove('has-value'); }
-    });
-    window[f.def.calc]();
-    if (f.def.build) f.steps = f.def.build();
-    f.idx = 0; f.done = false; f.resume = null;
-    render(tabId, { speak: true, prefix: 'Starting again. ' });
-  }
-
-  function toggleGuide() {
-    guideOn = !guideOn;
-    try { localStorage.setItem('fairGuide', guideOn ? 'on' : 'off'); } catch (e) {}
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    clearPendingResult();
-    const cur = curTab();
-    Object.values(flows).filter(f => f.tab !== cur).forEach(f => { if (guideOn) resync(f); render(f.tab); });
-    if (guideOn) resync(flows[cur]);
-    render(cur, { speak: guideOn, prefix: 'Voice guide is on. ' });
-  }
-
-  function enterTab(tabId, welcome) {
-    const f = flows[tabId];
-    if (!f) return;
-    if (!guideOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-    render(tabId, { speak: true, prefix: (welcome || '') + f.def.name + '. ' });
-  }
-
-  /* ---------- basket rows ---------- */
-  function basketAdd() {
-    const f = flows['tab-basket'];
-    addBasketItem();
-    f.steps = basketSteps();
-    const rows = document.querySelectorAll('#basket-items-container .basket-row');
-    const nameEl = rows[rows.length - 1].querySelector('.basket-item-name');
-    f.idx = f.steps.findIndex(s => s.el === nameEl);
-    f.done = false; f.resume = null;
-    clearPendingResult();
-    render('tab-basket', { speak: true });
-  }
-
-  function onAddItemClick() {
-    if (guideOn && flows['tab-basket']) basketAdd(); else addBasketItem();
-  }
-
-  function onBasketRowRemoved() {
-    const f = flows['tab-basket'];
-    if (!f) return;
-    f.steps = basketSteps();
-    f.idx = f.steps.findIndex(s => s.kind === 'choice');
-    f.done = false; f.resume = null;
-    clearPendingResult();
-    render('tab-basket', { speak: guideOn });
-  }
-
-  /* ---------- events ---------- */
-  function onPanelClick(e) {
-    const b = e.target.closest('[data-act]');
-    if (!b) return;
-    const tabId = panel.dataset.tab, f = flows[tabId];
-    if (!f) return;
-    const act = b.dataset.act;
-    if (act === 'repeat') speak(currentSay(f));
-    else if (act === 'next') advance(tabId);
-    else if (act === 'add') basketAdd();
-    else if (act === 'nomore') { f.idx++; f.resume = null; clearPendingResult(); render(tabId, { speak: true }); }
-    else if (act === 'restart') restartFlow(tabId);
-  }
-
-  function initGuide() {
-    panel = document.createElement('div');
-    panel.id = 'guide-panel';
-    panel.className = 'guide-panel';
-    panel.addEventListener('click', onPanelClick);
-    // keep the keyboard open when tapping panel buttons
-    panel.addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });
-
-    Object.keys(GUIDE_DEFS).forEach(tabId => {
-      const def = GUIDE_DEFS[tabId];
-      const f = { tab: tabId, def: def, idx: 0, done: false, resume: null, steps: [], bar: null };
-      f.steps = def.build ? def.build() : def.steps.map(s => Object.assign({}, s, { el: $(s.id) }));
-      f.steps.forEach(s => { if (s.el) prepareBox(s.el); });
-
-      const card = $(tabId).querySelector('.card');
-      const bar = document.createElement('div');
-      bar.className = 'guide-bar';
-      bar.innerHTML =
-        '<div class="gb-top"><span class="gb-step"></span>' +
-        '<button class="gb-btn gb-toggle" type="button"></button>' +
-        '<button class="gb-btn gb-restart" type="button">↺ Start over</button></div>' +
-        '<div class="gb-track"><div class="gb-fill"></div></div>';
-      card.querySelector(':scope > p').after(bar);
-      bar.querySelector('.gb-toggle').addEventListener('click', toggleGuide);
-      bar.querySelector('.gb-restart').addEventListener('click', () => restartFlow(tabId));
-      f.bar = bar;
-      flows[tabId] = f;
-    });
-    Object.keys(flows).forEach(t => render(t));
-    render('tab-worker');
-
-    document.addEventListener('input', refreshNext);
-    document.addEventListener('change', refreshNext);
-
-    document.addEventListener('keydown', e => {
-      if (e.key !== 'Enter' || !guideOn) return;
-      const tabId = curTab(), f = flows[tabId];
-      if (!f || f.done) return;
-      const s = f.steps[f.idx];
-      if (s && s.el && e.target === s.el) { e.preventDefault(); advance(tabId); }
-    });
-
-    // tap a finished box to go back and change it
-    document.addEventListener('click', e => {
-      if (!guideOn) return;
-      const box = e.target.closest('.step-box.step-done');
-      if (!box) return;
-      const tabId = curTab(), f = flows[tabId];
-      const ctrl = box.querySelector('input, select');
-      const i = f.steps.findIndex(s => s.el === ctrl);
-      if (i >= 0 && !(i === f.idx && !f.done)) goTo(tabId, i);
-    });
-  }
-
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.onvoiceschanged = () => {};
-  }
-
-  // ===== INSTALL (temporary install button + service worker) =====
-  (function () {
-    const bar = document.getElementById('install-bar');
-    const btn = document.getElementById('install-btn');
-    const closeBtn = document.getElementById('install-close');
-    const iosSheet = document.getElementById('ios-install');
-    const iosOk = document.getElementById('ios-install-ok');
-    let deferred = null;
-
-    const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    const ua = navigator.userAgent;
-    const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
-    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
-    }
-    if (!bar || !btn) return;
-    if (standalone) return; // already installed: no button
-
-    const show = () => bar.classList.add('show');
-    const hide = () => bar.classList.remove('show');
-
-    // Android / Chrome / Edge: real install prompt
-    window.addEventListener('beforeinstallprompt', e => {
-      e.preventDefault();
-      deferred = e;
-      show();
-    });
-    window.addEventListener('appinstalled', () => { deferred = null; hide(); });
-
-    // iPhone / iPad: no prompt API, so show the Add to Home Screen steps
-    if (isIOS) show();
-
-    btn.addEventListener('click', async () => {
-      if (deferred) {
-        deferred.prompt();
-        try { await deferred.userChoice; } catch (_) {}
-        deferred = null;
-        hide();
-      } else if (isIOS) {
-        iosSheet.classList.add('show');
-      } else {
-        alert('To install: open your browser menu and choose "Install app" or "Add to Home screen".');
-      }
-    });
-    closeBtn.addEventListener('click', hide);
-    iosOk.addEventListener('click', () => iosSheet.classList.remove('show'));
-    iosSheet.addEventListener('click', e => { if (e.target === iosSheet) iosSheet.classList.remove('show'); });
-
-    // Browsers that never fire the event (e.g. Firefox/Samsung variants): offer the manual hint on touch devices
-    setTimeout(() => { if (!deferred && !isIOS && navigator.maxTouchPoints > 0) show(); }, 3000);
-  })();
-</script>
-</body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAIR PW - The Economic Vessel</title>
+<meta name="theme-color" content="#0f1115">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FAIR PW">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root {
+    --bg: #0f1115; --card: #171a21; --ink: #e9edf3; --muted: #9aa4b2;
+    --gold: #c9a227; --line: #262b35; --ok: #2ecc71; --no: #e74c3c; --blue: #3498db;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.6;
+  }
+  .wrap { max-width: 600px; margin: 0 auto; padding: 24px 18px 80px; }
+  
+  .app-heading { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0 auto 8px; text-align: left; }
+  .app-logo { width: 58px; height: 58px; flex: 0 0 58px; filter: drop-shadow(0 3px 8px rgba(201,162,39,.25)); }
+  .heading-copy { min-width: 0; }
+  .brand { font-size: clamp(29px, 7vw, 38px); line-height: 1.05; font-weight: 950; letter-spacing: -.035em; color: #fff; margin: 0 0 4px; text-align: left; text-shadow: 0 2px 14px rgba(201,162,39,.25); }
+  .heading-subtitle { font-size: clamp(14px, 3.8vw, 18px); line-height: 1.25; font-weight: 650; letter-spacing: .015em; color: var(--gold); margin: 0; text-align: left; }
+  p.sub { text-align: center; color: var(--muted); font-size: 14px; margin: 10px 0 24px; }
+  @media (max-width: 360px) { .app-heading { gap: 10px; } .app-logo { width: 50px; height: 50px; flex-basis: 50px; } .brand { font-size: 27px; } }
+  
+  #landing-page { text-align: center; padding-top: 40px; }
+  .landing-desc { font-size: 16px; line-height: 1.6; color: var(--ink); margin: 30px auto; max-width: 500px; }
+  .landing-motto { font-size: 17px; font-weight: 700; color: var(--gold); margin: 16px auto; max-width: 500px; letter-spacing: .01em; }
+  
+  .golden-rule {
+    background: linear-gradient(135deg, rgba(201, 162, 39, 0.15) 0%, rgba(201, 162, 39, 0.05) 100%);
+    border: 1px solid var(--gold); border-radius: 10px; padding: 18px; margin: 24px auto; max-width: 500px;
+    font-size: 15px; font-weight: 600; color: var(--gold); line-height: 1.6; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+  .golden-rule span { display: block; font-size: 13px; color: var(--muted); font-weight: normal; margin-top: 8px; }
+
+  .user-form {
+    background: #1a1d24; border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin: 20px auto; max-width: 400px; text-align: left;
+  }
+  .user-form label { display: block; font-size: 13px; font-weight: 600; color: #fff; margin: 12px 0 4px; }
+  .user-form input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ffffff; background: #ffffff; color: #000; font-size: 15px; font-weight: 600; }
+  .user-form input:focus { outline: none; border-color: var(--gold); }
+
+  .landing-buttons { display: flex; flex-direction: column; gap: 16px; max-width: 300px; margin: 0 auto; }
+  .btn-large { font-size: 16px; padding: 16px; border-radius: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; border: none; transition: 0.2s; }
+  .btn-primary { background: var(--gold); color: #111; }
+  .btn-primary:hover { background: #d4af37; }
+  .btn-secondary { background: transparent; color: var(--gold); border: 2px solid var(--gold); }
+  .btn-secondary:hover { background: rgba(201, 162, 39, 0.1); }
+  
+  .full-description { display: none; background: #1a1d24; border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-top: 24px; text-align: left; font-size: 14px; line-height: 1.6; }
+  .full-description.open { display: block; }
+  
+  #app-view { display: none; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin: 16px 0; }
+  h2 { font-size: 18px; margin: 0 0 16px; color: var(--gold); border-bottom: 1px solid var(--line); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+  
+  .btn-manual { background: transparent; color: var(--gold); border: 1px solid var(--gold); font-size: 11px; padding: 6px 10px; border-radius: 6px; margin: 0; width: auto; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; }
+  .btn-manual:hover { background: var(--gold); color: #111; }
+
+  label { display: block; font-size: 14px; font-weight: 600; color: #ffffff; margin: 16px 0 6px; }
+  input[type="number"], input[type="text"], input[type="tel"], input[type="month"], select { 
+    width: 100%; padding: 14px; border-radius: 8px; border: 2px solid #ffffff; background: #ffffff; color: #000000; font: inherit; font-size: 16px; font-weight: 600;
+  }
+  input:focus, select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 5px rgba(201, 162, 39, 0.5); }
+  input::placeholder { color: #666666; font-weight: normal; }
+
+  .date-wrapper { position: relative; width: 160px; }
+  .date-wrapper input[type="month"] { width: 100%; padding: 8px 10px; font-size: 14px; color: transparent; }
+  .date-wrapper input[type="month"]:focus, .date-wrapper input[type="month"].has-value { color: #000; }
+  .date-placeholder { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #666; pointer-events: none; font-size: 14px; font-weight: normal; display: block; }
+  .date-wrapper input[type="month"]:focus ~ .date-placeholder, .date-wrapper input[type="month"].has-value ~ .date-placeholder { display: none; }
+
+  .season-header { display: flex; justify-content: space-between; align-items: center; background: rgba(201, 162, 39, 0.1); padding: 10px; border-radius: 8px; margin-top: 20px; border-left: 4px solid var(--gold); }
+  .season-header h3 { color: var(--gold); font-size: 15px; margin: 0; }
+  
+  .result-box { background: #0d1711; border: 1px solid #52634f; border-radius: 10px; padding: 14px; margin-top: 16px; font-family: monospace; font-size: 14px; display: none; }
+  .result-box.active { display: block; }
+  .result-box strong { color: var(--gold); }
+  .result-box .val { color: var(--ok); font-size: 16px; font-weight: bold; }
+  .result-box .warn { color: var(--no); font-weight: bold; }
+  
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tabs button { margin-top: 0; flex: 1; font-size: 12px; padding: 10px; min-width: 60px; border-radius: 8px; border: 1px solid var(--line); background: #1f242e; color: var(--ink); font-weight: 600; cursor: pointer; transition: .15s; }
+  .tabs button:hover { border-color: var(--gold); }
+  .tabs button.active { background: var(--gold); color: #111; border-color: var(--gold); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  
+  .note { font-size: 12px; color: var(--muted); margin-top: 8px; font-style: italic; }
+  .divider { border-top: 1px dashed var(--line); margin: 20px 0 8px; }
+  
+  .btn-screenshot { background: var(--blue); color: #fff; border: none; margin-top: 12px; font-size: 13px; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; border-radius: 8px; cursor: pointer; }
+  .btn-screenshot:hover { background: #2980b9; }
+  
+  .manual-box { background: #1a1d24; border-left: 3px solid var(--gold); padding: 12px 16px; margin: 16px 0; font-size: 13px; display: none; }
+  .manual-box.open { display: block; }
+  .manual-box h4 { color: var(--gold); margin: 0 0 6px; font-size: 14px; }
+  .manual-box p { margin: 4px 0; color: var(--ink); }
+  .manual-box .label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; display: block; margin-top: 8px; }
+
+  .basket-row { display: flex; gap: 8px; margin-bottom: 10px; align-items: center; }
+  .basket-row .basket-item-name { width: 100%; min-width: 0; padding: 12px; border-radius: 8px; border: 2px solid #ffffff; background: #ffffff; color: #000; font: inherit; font-size: 14px; font-weight: 600; }
+  .basket-row .basket-item-price { width: 100%; min-width: 0; padding: 12px; border-radius: 8px; border: 2px solid #ffffff; background: #ffffff; color: #000; font: inherit; font-size: 14px; font-weight: 600; }
+  .basket-row .btn-remove { background: var(--no); color: #fff; border: none; border-radius: 8px; padding: 12px 14px; cursor: pointer; font-weight: 700; font-size: 14px; }
+  .btn-add-item { background: transparent; color: var(--gold); border: 1px dashed var(--gold); border-radius: 8px; padding: 12px; width: 100%; cursor: pointer; font-weight: 600; margin-top: 8px; }
+  .btn-add-item:hover { background: rgba(201, 162, 39, 0.1); }
+
+  #screenshot-template {
+    position: absolute; left: -9999px; top: 0; 
+    width: 480px; background: #0d1711; padding: 40px 30px; 
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+    color: #e9edf3; border: 4px solid var(--gold); border-radius: 16px;
+  }
+  #screenshot-template h2 { color: var(--gold); border-bottom: 3px solid var(--gold); text-align: center; font-size: 28px; padding-bottom: 15px; margin-top: 0; letter-spacing: 1px; }
+  #screenshot-template .meta { font-size: 16px; color: var(--muted); text-align: center; margin-bottom: 30px; line-height: 1.8; background: #171a21; padding: 15px; border-radius: 10px; }
+  #screenshot-template .meta strong { color: #e9edf3; }
+  #screenshot-template .data-section { margin-bottom: 30px; }
+  #screenshot-template .data-row { display: flex; flex-direction: column; margin-bottom: 15px; border-bottom: 1px dashed #333; padding-bottom: 10px; }
+  #screenshot-template .data-label { color: var(--gold); font-size: 15px; font-weight: bold; margin-bottom: 5px; }
+  #screenshot-template .data-value { font-size: 18px; font-weight: 600; color: #fff; }
+  #screenshot-template .results { background: #171a21; padding: 20px; border-radius: 12px; border-left: 6px solid var(--blue); font-size: 18px; margin-top: 20px; }
+  #screenshot-template .results div { margin-bottom: 12px; }
+  #screenshot-template .results .val { color: var(--ok); font-weight: bold; font-size: 24px; }
+  #screenshot-template .results .warn { color: var(--no); font-weight: bold; font-size: 24px; }
+  #screenshot-template .results .dispro { font-size: 20px; color: var(--no); font-weight: bold; margin-top: 10px; display: block; }
+  #screenshot-template .footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 40px; border-top: 2px solid #333; padding-top: 20px; line-height: 1.6; }
+  #screenshot-template .footer em { color: var(--gold); display: block; margin-top: 10px; font-size: 15px; }
+
+  /* ================= GUIDED MODE ================= */
+  input:disabled, select:disabled { opacity: 1; -webkit-text-fill-color: currentColor; cursor: default; }
+
+  .step-box { border-radius: 12px; transition: opacity .2s, box-shadow .2s, outline-color .2s; }
+  .step-box:not(.season-header):not(.bk-cell) { padding: 1px 10px 10px; margin: 0 -10px; }
+  .step-box > label:first-child { margin-top: 8px; }
+  .bk-cell { min-width: 0; }
+
+  .step-pending { opacity: .3; pointer-events: none; }
+  .step-done { opacity: .85; cursor: pointer; outline: 2px solid rgba(46, 204, 113, .55); outline-offset: 2px; }
+  .step-done input, .step-done select { pointer-events: none; }
+  .step-active { outline: 2px solid var(--gold); outline-offset: 2px; box-shadow: 0 0 18px rgba(201, 162, 39, .4); }
+
+  .guide-bar { margin: 0 0 14px; }
+  .gb-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .gb-step { font-size: 13px; font-weight: 700; color: var(--gold); flex: 1; min-width: 100px; }
+  .gb-btn { background: transparent; border: 1px solid var(--gold); color: var(--gold); border-radius: 8px; font-size: 12px; font-weight: 600; padding: 8px 10px; cursor: pointer; }
+  .gb-btn:hover { background: rgba(201, 162, 39, .12); }
+  .gb-track { height: 6px; background: var(--line); border-radius: 4px; margin-top: 8px; overflow: hidden; }
+  .gb-fill { height: 100%; width: 0; background: var(--gold); transition: width .3s; }
+
+  .guide-panel { display: none; background: rgba(201, 162, 39, .12); border: 1px solid var(--gold); border-radius: 12px; padding: 14px; margin: 12px 0 8px; animation: gpIn .25s ease; }
+  .gp-text { font-size: 15px; font-weight: 600; line-height: 1.5; color: #fff; }
+  .gp-err { display: none; color: #ff8a80; font-size: 14px; font-weight: 700; margin-top: 8px; }
+  .gp-btns { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .gp-btn { flex: 1; min-width: 130px; min-height: 50px; padding: 12px; font-size: 16px; font-weight: 800; border-radius: 10px; border: none; cursor: pointer; }
+  .gp-repeat { background: transparent; border: 2px solid var(--gold); color: var(--gold); }
+  .gp-next { background: var(--ok); color: #06210f; }
+  .gp-add { background: var(--blue); color: #fff; }
+  .gp-dim { opacity: .45; }
+  .guide-panel.shake { animation: gpShake .35s; }
+  @keyframes gpIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  @keyframes gpShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  /* ===== TEMPORARY INSTALL BUTTON (remove this block, the #install-bar / #ios-install HTML and the INSTALL script when no longer needed) ===== */
+  #install-bar { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 9999; display: none; align-items: center; gap: 4px; background: #171a21; border: 1px solid var(--gold); border-radius: 999px; padding: 4px 4px 4px 4px; box-shadow: 0 6px 24px rgba(0,0,0,.55); }
+  #install-bar.show { display: flex; }
+  #install-btn { background: var(--gold); color: #111; border: 0; border-radius: 999px; padding: 11px 20px; font-size: 15px; font-weight: 800; cursor: pointer; }
+  #install-close { background: none; border: 0; color: var(--muted); font-size: 20px; line-height: 1; padding: 8px 12px; cursor: pointer; }
+  #ios-install { position: fixed; inset: 0; z-index: 10000; display: none; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.6); }
+  #ios-install.show { display: flex; }
+  #ios-install .sheet { width: 100%; max-width: 480px; background: #171a21; border-top: 2px solid var(--gold); border-radius: 18px 18px 0 0; padding: 22px 20px calc(24px + env(safe-area-inset-bottom, 0px)); }
+  #ios-install h3 { margin: 0 0 12px; color: var(--gold); font-size: 17px; }
+  #ios-install ol { margin: 0 0 16px; padding-left: 20px; font-size: 15px; line-height: 1.7; }
+  #ios-install button { width: 100%; background: var(--gold); color: #111; border: 0; border-radius: 10px; padding: 12px; font-size: 15px; font-weight: 800; }
+  /* ===== END TEMPORARY INSTALL BUTTON CSS ===== */
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= LANDING PAGE ================= -->
+  <div id="landing-page">
+    <div class="app-heading">
+      <svg class="app-logo" viewBox="0 0 100 100" role="img" aria-label="FAIR PW logo" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="fairGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8df83"/><stop offset="1" stop-color="#b88712"/></linearGradient></defs>
+        <circle cx="50" cy="50" r="46" fill="#171a21" stroke="url(#fairGold)" stroke-width="5"/>
+        <circle cx="50" cy="50" r="37" fill="none" stroke="#c9a227" stroke-width="1.5" opacity=".7"/>
+        <path d="M25 31h31v8H34v8h19v8H34v15h-9z" fill="url(#fairGold)"/>
+        <path d="M62 31h13v8H62zM62 45h13v8H62zM62 59h13v11H62z" fill="#e9edf3"/>
+        <path d="M57 27v47" stroke="#c9a227" stroke-width="2" opacity=".7"/>
+      </svg>
+      <div class="heading-copy">
+        <h1 class="brand">FAIR PW</h1>
+        <div class="heading-subtitle">The Economic Vessel</div>
+      </div>
+    </div>
+    <p class="sub">Profit & Wage Proportionality Calculator</p>
+
+    <div class="landing-motto">An app that increases purchasing power during harsh economy.</div>
+
+    <div class="golden-rule">
+      "If the workers do well, the buyers will do well. If the buyers do well, the businesses will do well."
+      <span>The Proportionality Constant ensures everyone wins.</span>
+    </div>
+
+    <div class="landing-desc">
+      <strong>The FAIR PW app</strong> is a free, offline calculator that protects workers and businesses. It instantly calculates fair wages, fair profits, and shopping basket ratios. With voice-activated results and screenshot tools, it provides undeniable mathematical proof to end wage disproportion.
+    </div>
+
+    <div class="user-form">
+      <h3 style="color:var(--gold); margin:0 0 10px; font-size:16px;">Personalize Your Report</h3>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">This will appear on your screenshots as proof.</p>
+      <label>Full Name</label>
+      <input type="text" id="user-name" placeholder="e.g. Princewill Okon">
+      <label>Phone Number</label>
+      <input type="tel" id="user-phone" placeholder="e.g. 08012345678">
+    </div>
+
+    <div class="landing-buttons">
+      <button class="btn-large btn-primary" onclick="openApp()">Use App</button>
+      <button class="btn-large btn-secondary" id="learn-more-btn" onclick="toggleFullDescription()">Learn More</button>
+    </div>
+
+    <div class="full-description" id="full-desc">
+      When the economy raises the cost of production, logistics, and distribution, every business faces a dilemma. If prices are raised to compensate for profits, sales reduce due to the absence of purchasing power. If prices are dropped, profit margins shrink and wages are adversely affected. Either way, the business loses, and the worker loses with it.
+      <br><br>
+      The FAIR PW app breaks this dilemma. It is a free, offline calculator that protects workers and businesses from economic shocks. It applies Princewill's Law of Profit and Wage Proportionality: profit must follow cost, and wage must follow price, so that neither party is crushed by the change.
+      <br><br>
+      The app features four screens. The <strong>Worker's Calculator</strong> helps a worker diagnose their wages—showing the fair wage based on current prices and telling them exactly how much they are underpaid or overpaid. The <strong>Profiteer's Calculator</strong> helps a profiteer diagnose their profits—showing the fair profit based on current costs and telling them exactly how much they are underprofiting or overprofiting. The <strong>Surplus Test</strong> compares two seasons and automatically generates the <strong>Surplus Constant</strong>—the ratio of Season 2 surplus to Season 1 surplus—revealing whether the business captured more of the economic gain than the worker, and whether there is capacity to raise wages further. The <strong>Shopping Basket Tracker</strong> measures a worker's real purchasing power against the cost of basic staples.
+      <br><br>
+      <strong>Disproportion</strong> means the actual wage or profit is above or below the fair constant. <strong>Proportional</strong> means the actual wage or profit exactly matches the fair constant.
+      <br><br>
+      The only solution is to scale profit using the app, scale the wage afterwards to create purchasing power relative to scaled prices, and run the surplus check to determine whether to further increase wages. Fairly paid workers become buyers with purchasing power, while buyers with purchasing power increase sales and profits for business owners.
+      <br><br>
+      Built for accessibility, the app requires no login or backend. It speaks the fair wage, fair profit, disproportion, and surplus constant out loud, so anyone can use it regardless of literacy. Every screen includes a built-in manual and a screenshot button to save personalized results as proof for negotiations. It is the world's first economic vessel.
+    </div>
+  </div>
+
+  <!-- ================= APP VIEW ================= -->
+  <div id="app-view">
+    <div class="app-heading">
+      <svg class="app-logo" viewBox="0 0 100 100" role="img" aria-label="FAIR PW logo" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="fairGoldApp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8df83"/><stop offset="1" stop-color="#b88712"/></linearGradient></defs>
+        <circle cx="50" cy="50" r="46" fill="#171a21" stroke="url(#fairGoldApp)" stroke-width="5"/>
+        <circle cx="50" cy="50" r="37" fill="none" stroke="#c9a227" stroke-width="1.5" opacity=".7"/>
+        <path d="M25 31h31v8H34v8h19v8H34v15h-9z" fill="url(#fairGoldApp)"/>
+        <path d="M62 31h13v8H62zM62 45h13v8H62zM62 59h13v11H62z" fill="#e9edf3"/>
+        <path d="M57 27v47" stroke="#c9a227" stroke-width="2" opacity=".7"/>
+      </svg>
+      <div class="heading-copy">
+        <h1 class="brand">FAIR PW</h1>
+        <div class="heading-subtitle">The Economic Vessel</div>
+      </div>
+    </div>
+    
+    <div class="tabs">
+      <button class="active" onclick="switchTab('tab-worker', this)">Worker</button>
+      <button onclick="switchTab('tab-profiteer', this)">Profiteer</button>
+      <button onclick="switchTab('tab-surplus', this)">Surplus</button>
+      <button onclick="switchTab('tab-basket', this)">Basket</button>
+    </div>
+
+    <!-- WORKER CALCULATOR -->
+    <div id="tab-worker" class="tab-content active">
+      <div class="card">
+        <h2>
+          Worker's Calculator
+          <button class="btn-manual" onclick="toggleManual('w-manual')">📖 Manual</button>
+        </h2>
+        
+        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">This tab helps a worker diagnose their wages. Calculate your fair wage, then compare it to your actual wage to measure the disproportion.</p>
+        
+        <div class="season-header">
+          <h3>Season 1 (The Fair Season)</h3>
+          <div class="date-wrapper">
+            <input type="month" id="w-date1" onchange="this.classList.add('has-value')">
+            <span class="date-placeholder">Select Month</span>
+          </div>
+        </div>
+        <label>Wage Type</label>
+        <select id="w-type1">
+          <option value="per-unit">Per Unit (piece-rate)</option>
+          <option value="monthly">Monthly Salary</option>
+        </select>
+        <label>Reference Item Description</label>
+        <input type="text" id="w-item1" placeholder="e.g. 50kg bag of fertilizer">
+        <label>Fair Season Wage (₦)</label>
+        <input type="number" id="w-wage1" placeholder="e.g. 30000" oninput="calcWorker()">
+        <label>Fair Season Price (₦)</label>
+        <input type="number" id="w-price1" placeholder="e.g. 5000" oninput="calcWorker()">
+
+        <div class="season-header">
+          <h3>Season 2 (Current Season)</h3>
+          <div class="date-wrapper">
+            <input type="month" id="w-date2" onchange="this.classList.add('has-value')">
+            <span class="date-placeholder">Select Month</span>
+          </div>
+        </div>
+        <label>Current Price (₦)</label>
+        <input type="number" id="w-price2" placeholder="e.g. 8250" oninput="calcWorker()">
+        
+        <div class="divider"></div>
+        
+        <label style="color:var(--gold); font-weight:bold;">Actual Current Wage (₦)</label>
+        <input type="number" id="w-actual" placeholder="e.g. 45000" oninput="calcWorker()">
+
+        <div class="result-box" id="w-result">
+          <div>Wage Constant (K<sub>wp</sub>): <strong id="w-constant">0</strong></div>
+          <div>Fair Current Wage: <span class="val" id="w-fair">₦0</span></div>
+          <div style="margin-top:8px; border-top:1px solid #333; padding-top:8px;">Diagnosis: <span id="w-disprop" class="val">-</span></div>
+          <div class="note" id="w-note" style="margin-top:8px;">Enter your actual wage to see the diagnosis.</div>
+          <button class="btn-screenshot" id="w-btn" onclick="generateScreenshot('worker')">📸 Save Screenshot</button>
+        </div>
+
+        <div class="manual-box" id="w-manual">
+          <h4>Worker's Guide</h4>
+          <span class="label">1. What are you looking for?</span><p>Your fair wage and the diagnosis of your actual wage. This tab helps a worker diagnose their wages.</p>
+          <span class="label">2. What should you do?</span><p>Select the wage type (per unit or monthly). Describe the reference item. Select the dates for two time frames and enter the numbers when prices changed.</p>
+          <span class="label">3. What should you expect?</span><p>The app speaks your fair wage and tells you whether your actual wage is underpaid (disproportion), overpaid (disproportion), or exactly proportional.</p>
+          <span class="label">4. What do you see?</span><p>The Wage Constant, the Fair Wage, and the Diagnosis.</p>
+          <span class="label">5. What do you do with it?</span><p>Screenshot it and use it as mathematical proof to demand fairness. <strong>Disproportion</strong> means your actual wage is above or below the fair constant. <strong>Proportional</strong> means your actual wage exactly matches the fair constant. Remember: if workers do well, buyers do well, and businesses do well.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFITEER CALCULATOR -->
+    <div id="tab-profiteer" class="tab-content">
+      <div class="card">
+        <h2>
+          Profiteer's Calculator
+          <button class="btn-manual" onclick="toggleManual('p-manual')">📖 Manual</button>
+        </h2>
+        
+        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">This tab helps a profiteer diagnose their profits. Calculate your fair profit, then compare it to your actual profit to measure the disproportion.</p>
+        
+        <div class="season-header">
+          <h3>Season 1 (The Fair Season)</h3>
+          <div class="date-wrapper">
+            <input type="month" id="p-date1" onchange="this.classList.add('has-value')">
+            <span class="date-placeholder">Select Month</span>
+          </div>
+        </div>
+        <label>Profit Type</label>
+        <select id="p-type1">
+          <option value="per-unit">Per Unit Profit</option>
+          <option value="monthly">Monthly Profit</option>
+        </select>
+        <label>Reference Item Description</label>
+        <input type="text" id="p-item1" placeholder="e.g. 50kg bag of fertilizer">
+        <label>Fair Season Profit (₦)</label>
+        <input type="number" id="p-profit1" placeholder="e.g. 20000" oninput="calcProfiteer()">
+        <label>Fair Season Cost (₦)</label>
+        <input type="number" id="p-cost1" placeholder="e.g. 100000" oninput="calcProfiteer()">
+
+        <div class="season-header">
+          <h3>Season 2 (Current Season)</h3>
+          <div class="date-wrapper">
+            <input type="month" id="p-date2" onchange="this.classList.add('has-value')">
+            <span class="date-placeholder">Select Month</span>
+          </div>
+        </div>
+        <label>Current Cost (₦)</label>
+        <input type="number" id="p-cost2" placeholder="e.g. 160000" oninput="calcProfiteer()">
+        
+        <div class="divider"></div>
+        
+        <label style="color:var(--gold); font-weight:bold;">Actual Current Profit (₦)</label>
+        <input type="number" id="p-actual" placeholder="e.g. 40000" oninput="calcProfiteer()">
+
+        <div class="result-box" id="p-result">
+          <div>Profit Constant (K<sub>cp</sub>): <strong id="p-constant">0</strong></div>
+          <div>Fair Current Profit: <span class="val" id="p-fair">₦0</span></div>
+          <div style="margin-top:8px; border-top:1px solid #333; padding-top:8px;">Diagnosis: <span id="p-disprop" class="val">-</span></div>
+          <div class="note" id="p-note" style="margin-top:8px;">Enter your actual profit to see the diagnosis.</div>
+          <button class="btn-screenshot" id="p-btn" onclick="generateScreenshot('profiteer')">📸 Save Screenshot</button>
+        </div>
+
+        <div class="manual-box" id="p-manual">
+          <h4>Profiteer's Guide</h4>
+          <span class="label">1. What are you looking for?</span><p>Your fair profit and the diagnosis of your actual profit. This tab helps a profiteer diagnose their profits.</p>
+          <span class="label">2. What should you do?</span><p>Select the profit type (per unit or monthly). Describe the reference item. Select the dates for two time frames and enter cost/profit data when your costs changed.</p>
+          <span class="label">3. What should you expect?</span><p>The app speaks your fair profit and tells you whether your actual profit is underprofit (disproportion), overprofit (disproportion), or exactly proportional.</p>
+          <span class="label">4. What do you see?</span><p>The Profit Constant, the Fair Profit, and the Diagnosis.</p>
+          <span class="label">5. What do you do with it?</span><p>Use it to adjust prices fairly. <strong>Disproportion</strong> means your actual profit is above or below the fair constant. <strong>Proportional</strong> means your actual profit exactly matches the fair constant. If overprofiting, increase worker wages. Remember: when workers and buyers do well, businesses do well.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SURPLUS TEST -->
+    <div id="tab-surplus" class="tab-content">
+      <div class="card">
+        <h2>
+          Two-Season Surplus Test
+          <button class="btn-manual" onclick="toggleManual('s-manual')">📖 Manual</button>
+        </h2>
+        
+        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">Compare the profit-wage surplus between two seasons. The app generates the Surplus Constant automatically.</p>
+        
+        <div class="season-header">
+          <h3>Season 1 (The Fair Season)</h3>
+          <div class="date-wrapper">
+            <input type="month" id="s-date1" onchange="this.classList.add('has-value')">
+            <span class="date-placeholder">Select Month</span>
+          </div>
+        </div>
+        <label>Total Profit (₦)</label>
+        <input type="number" id="s-profit1" placeholder="e.g. 30000" oninput="calcSurplus()">
+        <label>Total Wage Bill (₦)</label>
+        <input type="number" id="s-wage1" placeholder="e.g. 20000" oninput="calcSurplus()">
+
+        <div class="season-header">
+          <h3>Season 2 (Current Season)</h3>
+          <div class="date-wrapper">
+            <input type="month" id="s-date2" onchange="this.classList.add('has-value')">
+            <span class="date-placeholder">Select Month</span>
+          </div>
+        </div>
+        <label>Total Profit (₦)</label>
+        <input type="number" id="s-profit2" placeholder="e.g. 45000" oninput="calcSurplus()">
+        <label>Total Wage Bill (₦)</label>
+        <input type="number" id="s-wage2" placeholder="e.g. 20000" oninput="calcSurplus()">
+
+        <div class="result-box" id="s-result">
+          <div>Surplus 1 (Profit - Wage): <strong id="s-surplus1">₦0</strong></div>
+          <div>Surplus 2 (Profit - Wage): <strong id="s-surplus2">₦0</strong></div>
+          <div style="margin-top:8px; border-top:1px solid #333; padding-top:8px;">Surplus Constant (S2 / S1): <strong id="s-constant" style="color:var(--blue); font-size:16px;">0</strong></div>
+          <div style="margin-top:8px;">Diagnosis: <span id="s-diagnosis" class="val">-</span></div>
+          <div class="note" id="s-note" style="margin-top:8px;"></div>
+          <button class="btn-screenshot" id="s-btn" onclick="generateScreenshot('surplus')">📸 Save Screenshot</button>
+        </div>
+
+        <div class="manual-box" id="s-manual">
+          <h4>Surplus Test Guide</h4>
+          <span class="label">1. What are you looking for?</span><p>Proof of surplus or deficit, and the Surplus Constant that measures the ratio of growth.</p>
+          <span class="label">2. What should you do?</span><p>Select the dates and enter the Total Profit and Total Wage Bill for both seasons.</p>
+          <span class="label">3. What should you expect?</span><p>The app subtracts Wage from Profit, then divides the two surpluses to get the Surplus Constant.</p>
+          <span class="label">4. What do you see?</span><p>The raw surplus for both seasons, the Surplus Constant, and a color-coded diagnosis.</p>
+          <span class="label">5. What do you do with it?</span><p>If the Surplus Constant is greater than 1, the business has the capacity to raise wages. Use it to negotiate fairness.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHOPPING BASKET (FLEXIBLE) -->
+    <div id="tab-basket" class="tab-content">
+      <div class="card">
+        <h2>
+          Shopping Basket Tracker
+          <button class="btn-manual" onclick="toggleManual('b-manual')">📖 Manual</button>
+        </h2>
+        
+        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">Track the cost of your monthly staples against your wage to measure your real purchasing power. Add as many items as you need.</p>
+        
+        <div class="season-header">
+          <h3>Time Frame</h3>
+          <div class="date-wrapper">
+            <input type="month" id="b-date1" onchange="this.classList.add('has-value')">
+            <span class="date-placeholder">Select Month</span>
+          </div>
+        </div>
+        
+        <label>Basket Items (add as many as you need)</label>
+        <div id="basket-items-container"></div>
+        <button class="btn-add-item" onclick="onAddItemClick()">+ Add Another Item</button>
+        
+        <h3 style="color:var(--gold); font-size:15px; margin-top:20px;">Your Wage</h3>
+        <label>Current Monthly Wage (₦)</label>
+        <input type="number" id="b-wage" placeholder="e.g. 70000" oninput="calcBasket()">
+
+        <div class="result-box" id="b-result">
+          <div>Total Basket Cost: <strong id="b-total">₦0</strong></div>
+          <div>Basket Ratio (Wage / Basket): <span class="val" id="b-ratio">0</span></div>
+          <div class="note" id="b-note" style="margin-top:8px;"></div>
+          <button class="btn-screenshot" id="b-btn" onclick="generateScreenshot('basket')">📸 Save Screenshot</button>
+        </div>
+
+        <div class="manual-box" id="b-manual">
+          <h4>Shopping Basket Guide</h4>
+          <span class="label">1. What are you looking for?</span><p>Your real purchasing power. Can you afford your basic staples?</p>
+          <span class="label">2. What should you do?</span><p>Select the time frame, add every item in your monthly basket with its price, and enter your wage.</p>
+          <span class="label">3. What should you expect?</span><p>The app sums your basket, divides your wage by the total, and speaks a warning if the ratio is too low.</p>
+          <span class="label">4. What do you see?</span><p>The total basket cost, the ratio, and a color-coded message.</p>
+          <span class="label">5. What do you do with it?</span><p>If the ratio is low, use the Worker Calculator to demand fairness. When buyers do well, businesses do well.</p>
+        </div>
+      </div>
+    </div>
+
+  </div> <!-- End App View -->
+</div>
+
+<!-- HIDDEN TEMPLATE FOR SCREENSHOT GENERATION -->
+<div id="screenshot-template">
+  <h2>FAIR PW REPORT</h2>
+  <div class="meta" id="ss-meta"></div>
+  
+  <div class="data-section" id="ss-data"></div>
+  
+  <div class="results" id="ss-results"></div>
+  
+  <div class="footer">
+    Generated securely via FAIR PW (The Economic Vessel).<br>
+    This mathematical proof confirms the Proportionality Constant.<br>
+    <em>"If workers do well, buyers do well, and businesses do well."</em>
+  </div>
+</div>
+
+<script>
+  function openApp() {
+    const name = document.getElementById('user-name').value.trim();
+    const phone = document.getElementById('user-phone').value.trim();
+    
+    if (!name || !phone) {
+      alert("Please enter your name and phone number so we can personalize your reports.");
+      return;
+    }
+
+    document.getElementById('landing-page').style.display = 'none';
+    document.getElementById('app-view').style.display = 'block';
+    window.scrollTo(0, 0);
+    enterTab('tab-worker', 'Welcome to FAIR PW. ');
+  }
+
+  function toggleFullDescription() {
+    const desc = document.getElementById('full-desc');
+    const btn = document.getElementById('learn-more-btn');
+    desc.classList.toggle('open');
+    if (desc.classList.contains('open')) {
+      btn.innerText = "Close Description";
+      setTimeout(() => { desc.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
+    } else {
+      btn.innerText = "Learn More";
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function toggleManual(manualId) {
+    const manual = document.getElementById(manualId);
+    manual.classList.toggle('open');
+    if (manual.classList.contains('open')) {
+      manual.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tabs button').forEach(el => el.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+    clearPendingResult();
+    enterTab(tabId);
+  }
+
+  function naira(val) {
+    return "₦" + Number(val).toLocaleString('en-NG', { maximumFractionDigits: 2 });
+  }
+
+  function speak(text) {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.9; utterance.pitch = 1; utterance.volume = 1;
+      const voices = window.speechSynthesis.getVoices();
+      const englishVoice = voices.find(voice => voice.lang.includes('en'));
+      if (englishVoice) utterance.voice = englishVoice;
+      window.speechSynthesis.speak(utterance);
+    }
+  }
+
+  let basketSeq = 0;
+  function addBasketItem() {
+    const container = document.getElementById('basket-items-container');
+    const n = ++basketSeq;
+    const row = document.createElement('div');
+    row.className = 'basket-row';
+    row.innerHTML = `
+      <div class="bk-cell step-box" style="flex:2"><input type="text" id="bk${n}-name" class="basket-item-name" enterkeyhint="next" placeholder="Item name (e.g. Rice)"></div>
+      <div class="bk-cell step-box" style="flex:1"><input type="number" id="bk${n}-price" class="basket-item-price" enterkeyhint="next" placeholder="Price (₦)" oninput="calcBasket()"></div>
+      <button class="btn-remove" onclick="removeBasketItem(this)">✕</button>
+    `;
+    container.appendChild(row);
+  }
+
+  function removeBasketItem(btn) {
+    const container = document.getElementById('basket-items-container');
+    if (container.children.length > 1) {
+      btn.parentElement.remove();
+      calcBasket();
+      onBasketRowRemoved();
+    } else {
+      alert("You need at least one item in the basket.");
+    }
+  }
+
+  function getBasketItems() {
+    const items = [];
+    document.querySelectorAll('#basket-items-container .basket-row').forEach(row => {
+      const name = row.querySelector('.basket-item-name').value.trim();
+      const price = parseFloat(row.querySelector('.basket-item-price').value) || 0;
+      if (name || price > 0) {
+        items.push({ name: name || "Unnamed item", price: price });
+      }
+    });
+    return items;
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    addBasketItem();
+    initGuide();
+  });
+
+  function calcWorker() {
+    const w1 = parseFloat(document.getElementById('w-wage1').value);
+    const p1 = parseFloat(document.getElementById('w-price1').value);
+    const p2 = parseFloat(document.getElementById('w-price2').value);
+    const actual = parseFloat(document.getElementById('w-actual').value);
+
+    if (w1 && p1 && p2) {
+      const kwp = w1 / p1;
+      const fairWage = kwp * p2;
+      document.getElementById('w-constant').innerText = kwp.toFixed(4);
+      document.getElementById('w-fair').innerText = naira(fairWage);
+      
+      const diagEl = document.getElementById('w-disprop');
+      const noteEl = document.getElementById('w-note');
+      
+      if (!isNaN(actual)) {
+        const gap = fairWage - actual;
+        if (gap > 0) {
+          diagEl.innerText = "UNDERPAID — DISPROPORTION (" + naira(gap) + ")";
+          diagEl.className = "warn";
+          noteEl.innerText = "Your actual wage is below the fair constant. This is wage disproportion. Your employer is underpaying you.";
+          noteEl.style.color = "var(--no)";
+          speakResult(`Fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: underpaid. This is disproportion. Your actual wage is below the fair constant by ${gap.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
+        } else if (gap < 0) {
+          diagEl.innerText = "OVERPAID — DISPROPORTION (" + naira(Math.abs(gap)) + ")";
+          diagEl.className = "warn";
+          noteEl.innerText = "Your actual wage is above the fair constant. This is wage disproportion. Your employer is overpaying you.";
+          noteEl.style.color = "var(--no)";
+          speakResult(`Fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: overpaid. This is disproportion. Your actual wage is above the fair constant by ${Math.abs(gap).toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
+        } else {
+          diagEl.innerText = "PROPORTIONAL (Exact Match)";
+          diagEl.className = "val";
+          noteEl.innerText = "Your actual wage exactly matches the fair constant. No disproportion.";
+          noteEl.style.color = "var(--ok)";
+          speakResult(`Fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: proportional. Your actual wage exactly matches the fair constant.`);
+        }
+      } else {
+        diagEl.innerText = "-";
+        diagEl.className = "val";
+        noteEl.innerText = "Enter your actual wage to see the diagnosis.";
+        noteEl.style.color = "var(--muted)";
+      }
+      document.getElementById('w-result').classList.add('active');
+    } else {
+      document.getElementById('w-result').classList.remove('active');
+    }
+  }
+
+  function calcProfiteer() {
+    const pr1 = parseFloat(document.getElementById('p-profit1').value);
+    const c1 = parseFloat(document.getElementById('p-cost1').value);
+    const c2 = parseFloat(document.getElementById('p-cost2').value);
+    const actual = parseFloat(document.getElementById('p-actual').value);
+
+    if (pr1 && c1 && c2) {
+      const kcp = pr1 / c1;
+      const fairProfit = kcp * c2;
+      document.getElementById('p-constant').innerText = kcp.toFixed(4);
+      document.getElementById('p-fair').innerText = naira(fairProfit);
+      
+      const diagEl = document.getElementById('p-disprop');
+      const noteEl = document.getElementById('p-note');
+      
+      if (!isNaN(actual)) {
+        const gap = actual - fairProfit;
+        if (gap > 0) {
+          diagEl.innerText = "OVERPROFIT — DISPROPORTION (" + naira(gap) + ")";
+          diagEl.className = "warn";
+          noteEl.innerText = "Your actual profit is above the fair constant. This is profit disproportion. You are taking more than the fair share.";
+          noteEl.style.color = "var(--no)";
+          speakResult(`Fair profit is ${fairProfit.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: overprofit. This is disproportion. Your actual profit is above the fair constant by ${gap.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
+        } else if (gap < 0) {
+          diagEl.innerText = "UNDERPROFIT — DISPROPORTION (" + naira(Math.abs(gap)) + ")";
+          diagEl.className = "warn";
+          noteEl.innerText = "Your actual profit is below the fair constant. This is profit disproportion. You are taking less than the fair share.";
+          noteEl.style.color = "var(--no)";
+          speakResult(`Fair profit is ${fairProfit.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: underprofit. This is disproportion. Your actual profit is below the fair constant by ${Math.abs(gap).toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
+        } else {
+          diagEl.innerText = "PROPORTIONAL (Exact Match)";
+          diagEl.className = "val";
+          noteEl.innerText = "Your actual profit exactly matches the fair constant. No disproportion.";
+          noteEl.style.color = "var(--ok)";
+          speakResult(`Fair profit is ${fairProfit.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: proportional. Your actual profit exactly matches the fair constant.`);
+        }
+      } else {
+        diagEl.innerText = "-";
+        diagEl.className = "val";
+        noteEl.innerText = "Enter your actual profit to see the diagnosis.";
+        noteEl.style.color = "var(--muted)";
+      }
+      document.getElementById('p-result').classList.add('active');
+    } else {
+      document.getElementById('p-result').classList.remove('active');
+    }
+  }
+
+  function calcSurplus() {
+    const pr1 = parseFloat(document.getElementById('s-profit1').value);
+    const w1 = parseFloat(document.getElementById('s-wage1').value);
+    const pr2 = parseFloat(document.getElementById('s-profit2').value);
+    const w2 = parseFloat(document.getElementById('s-wage2').value);
+
+    if (pr1 && w1 && pr2 && w2) {
+      const surplus1 = pr1 - w1;
+      const surplus2 = pr2 - w2;
+      
+      document.getElementById('s-surplus1').innerText = naira(surplus1);
+      document.getElementById('s-surplus2').innerText = naira(surplus2);
+      
+      const constant = surplus2 / surplus1;
+      document.getElementById('s-constant').innerText = constant.toFixed(2);
+
+      const diagEl = document.getElementById('s-diagnosis');
+      const noteEl = document.getElementById('s-note');
+      let speechText = "";
+      
+      if (surplus2 > surplus1) {
+        diagEl.innerText = "SURPLUS DETECTED (Season 2 > Season 1)"; 
+        diagEl.className = "val";
+        noteEl.innerText = `The Surplus Constant is ${constant.toFixed(2)}. The business captured more. You have the capacity to increase worker wages.`; 
+        noteEl.style.color = "var(--ok)";
+        speechText = `Surplus detected. The Surplus Constant is ${constant.toFixed(2)}. The business has the capacity to increase worker wages.`;
+      } else {
+        diagEl.innerText = "DEFICIT DETECTED (Season 2 <= Season 1)"; 
+        diagEl.className = "warn";
+        noteEl.innerText = `The Surplus Constant is ${constant.toFixed(2)}. There is no surplus. Check the wage constant to ensure fairness.`; 
+        noteEl.style.color = "var(--no)";
+        speechText = `Deficit detected. The Surplus Constant is ${constant.toFixed(2)}. There is no surplus. Check the wage constant.`;
+      }
+      
+      document.getElementById('s-result').classList.add('active');
+      speakResult(speechText);
+    } else {
+      document.getElementById('s-result').classList.remove('active');
+    }
+  }
+
+  function calcBasket() {
+    const items = getBasketItems();
+    const total = items.reduce((sum, item) => sum + item.price, 0);
+    const wage = parseFloat(document.getElementById('b-wage').value);
+
+    if (total > 0 && wage) {
+      const ratio = wage / total;
+      document.getElementById('b-total').innerText = naira(total);
+      document.getElementById('b-ratio').innerText = ratio.toFixed(2);
+      
+      const noteEl = document.getElementById('b-note');
+      let speechText = "";
+      
+      if (ratio < 1) {
+        noteEl.innerText = "CRITICAL: Your wage cannot cover your basic basket. Take action now. Demand the constant."; noteEl.style.color = "var(--no)";
+        speechText = `Basket cost is ${total.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Critical alert. Your wage cannot cover your basic basket. Take action now. Use the Worker Calculator to demand the fair wage constant from your employer.`;
+      } else if (ratio < 1.5) {
+        noteEl.innerText = "WARNING: You are surviving, but with very little margin. You need to take action to increase your wage."; noteEl.style.color = "#f39c12";
+        speechText = `Basket cost is ${total.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Warning. You are surviving, but with very little margin. Take action now. Use the Worker Calculator to demand the fair wage constant.`;
+      } else {
+        noteEl.innerText = "STABLE: Your wage covers your basket with a healthy margin. Your constant is safe."; noteEl.style.color = "var(--ok)";
+        speechText = `Basket cost is ${total.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Stable. Your wage covers your basket with a healthy margin. Your constant is safe.`;
+      }
+      document.getElementById('b-result').classList.add('active');
+      speakResult(speechText);
+    } else {
+      document.getElementById('b-result').classList.remove('active');
+    }
+  }
+
+  function generateScreenshot(type) {
+    const name = document.getElementById('user-name').value.trim();
+    const phone = document.getElementById('user-phone').value.trim();
+    const timestamp = new Date().toLocaleString('en-NG', { dateStyle: 'medium', timeStyle: 'short' });
+    
+    document.getElementById('ss-meta').innerHTML = `
+      <strong>Name:</strong> ${name}<br>
+      <strong>Phone:</strong> ${phone}<br>
+      <strong>Generated:</strong> ${timestamp}
+    `;
+
+    const dataContainer = document.getElementById('ss-data');
+    const resultsBox = document.getElementById('ss-results');
+    let filename = "FAIR_Report";
+
+    dataContainer.innerHTML = "";
+    resultsBox.innerHTML = "";
+
+    const formatDate = (val) => {
+      if (!val) return "Not specified";
+      const [year, month] = val.split('-');
+      const date = new Date(year, month - 1);
+      return date.toLocaleString('en-NG', { month: 'short', year: 'numeric' });
+    };
+
+    if (type === 'worker') {
+      filename = `FAIR_Worker_${name.replace(/\s+/g, '')}`;
+      const w1 = document.getElementById('w-wage1').value;
+      const p1 = document.getElementById('w-price1').value;
+      const p2 = document.getElementById('w-price2').value;
+      const actual = document.getElementById('w-actual').value;
+      const date1 = formatDate(document.getElementById('w-date1').value);
+      const date2 = formatDate(document.getElementById('w-date2').value);
+      const wageType = document.getElementById('w-type1').options[document.getElementById('w-type1').selectedIndex].text;
+      const refItem = document.getElementById('w-item1').value.trim() || "Not specified";
+      
+      dataContainer.innerHTML = `
+        <div class="data-row">
+          <span class="data-label">Wage Type:</span>
+          <span class="data-value">${wageType}</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Reference Item:</span>
+          <span class="data-value">${refItem}</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Season 1 (${date1}) Wage:</span>
+          <span class="data-value">₦${Number(w1).toLocaleString()}</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Season 1 (${date1}) Price:</span>
+          <span class="data-value">₦${Number(p1).toLocaleString()}</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Season 2 (${date2}) Price:</span>
+          <span class="data-value">₦${Number(p2).toLocaleString()}</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Actual Current Wage:</span>
+          <span class="data-value">₦${Number(actual || 0).toLocaleString()}</span>
+        </div>
+      `;
+      
+      resultsBox.innerHTML = `
+        <div>Wage Constant (K<sub>wp</sub>): ${document.getElementById('w-constant').innerText}</div>
+        <div>Fair Current Wage: ${document.getElementById('w-fair').innerText}</div>
+        <div class="dispro">Diagnosis: <span class="${document.getElementById('w-disprop').className}">${document.getElementById('w-disprop').innerText}</span></div>
+        <div style="font-size:14px; margin-top:12px; color:#9aa4b2; font-weight:normal;">${document.getElementById('w-note').innerText}</div>
+      `;
+    } 
+    else if (type === 'profiteer') {
+      filename = `FAIR_Profiteer_${name.replace(/\s+/g, '')}`;
+      const pr1 = document.getElementById('p-profit1').value;
+      const c1 = document.getElementById('p-cost1').value;
+      const c2 = document.getElementById('p-cost2').value;
+      const actual = document.getElementById('p-actual').value;
+      const date1 = formatDate(document.getElementById('p-date1').value);
+      const date2 = formatDate(document.getElementById('p-date2').value);
+      const profitType = document.getElementById('p-type1').options[document.getElementById('p-type1').selectedIndex].text;
+      const refItem = document.getElementById('p-item1').value.trim() || "Not specified";
+      
+      dataContainer.innerHTML = `
+        <div class="data-row">
+          <span class="data-label">Profit Type:</span>
+          <span class="data-value">${profitType}</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Reference Item:</span>
+          <span class="data-value">${refItem}</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Season 1 (${date1}) Profit:</span>
+          <span class="data-value">₦${Number(pr1).toLocaleString()}</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Season 1 (${date1}) Cost:</span>
+          <span class="data-value">₦${Number(c1).toLocaleString()}</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Season 2 (${date2}) Cost:</span>
+          <span class="data-value">₦${Number(c2).toLocaleString()}</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Actual Current Profit:</span>
+          <span class="data-value">₦${Number(actual || 0).toLocaleString()}</span>
+        </div>
+      `;
+      
+      resultsBox.innerHTML = `
+        <div>Profit Constant (K<sub>cp</sub>): ${document.getElementById('p-constant').innerText}</div>
+        <div>Fair Current Profit: ${document.getElementById('p-fair').innerText}</div>
+        <div class="dispro">Diagnosis: <span class="${document.getElementById('p-disprop').className}">${document.getElementById('p-disprop').innerText}</span></div>
+        <div style="font-size:14px; margin-top:12px; color:#9aa4b2; font-weight:normal;">${document.getElementById('p-note').innerText}</div>
+      `;
+    }
+    else if (type === 'surplus') {
+      filename = `FAIR_Surplus_${name.replace(/\s+/g, '')}`;
+      const date1 = formatDate(document.getElementById('s-date1').value);
+      const date2 = formatDate(document.getElementById('s-date2').value);
+      
+      dataContainer.innerHTML = `
+        <div class="data-row">
+          <span class="data-label">Season 1 (${date1}) Profit:</span>
+          <span class="data-value">₦${Number(document.getElementById('s-profit1').value).toLocaleString()}</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Season 1 (${date1}) Wage:</span>
+          <span class="data-value">₦${Number(document.getElementById('s-wage1').value).toLocaleString()}</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Season 2 (${date2}) Profit:</span>
+          <span class="data-value">₦${Number(document.getElementById('s-profit2').value).toLocaleString()}</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Season 2 (${date2}) Wage:</span>
+          <span class="data-value">₦${Number(document.getElementById('s-wage2').value).toLocaleString()}</span>
+        </div>
+      `;
+      
+      resultsBox.innerHTML = `
+        <div>Surplus 1: ${document.getElementById('s-surplus1').innerText}</div>
+        <div>Surplus 2: ${document.getElementById('s-surplus2').innerText}</div>
+        <div>Surplus Constant (S2 / S1): <span style="color:var(--blue); font-weight:bold;">${document.getElementById('s-constant').innerText}</span></div>
+        <div style="margin-top:12px; border-top:1px solid #333; padding-top:12px;">Diagnosis: <span class="${document.getElementById('s-diagnosis').className}">${document.getElementById('s-diagnosis').innerText}</span></div>
+        <div style="font-size:14px; margin-top:12px; color:#9aa4b2; font-weight:normal;">${document.getElementById('s-note').innerText}</div>
+      `;
+    }
+    else if (type === 'basket') {
+      filename = `FAIR_Basket_${name.replace(/\s+/g, '')}`;
+      const items = getBasketItems();
+      const wage = document.getElementById('b-wage').value || 0;
+      const date1 = formatDate(document.getElementById('b-date1').value);
+      
+      let itemsHtml = `<div class="data-row"><span class="data-label">Time Frame:</span><span class="data-value">${date1}</span></div>`;
+      items.forEach(item => {
+        itemsHtml += `<div class="data-row"><span class="data-label">${item.name}:</span><span class="data-value">₦${Number(item.price).toLocaleString()}</span></div>`;
+      });
+      itemsHtml += `<div class="data-row"><span class="data-label">Current Wage:</span><span class="data-value">₦${Number(wage).toLocaleString()}</span></div>`;
+      
+      dataContainer.innerHTML = itemsHtml;
+      
+      resultsBox.innerHTML = `
+        <div>Total Basket Cost: ${document.getElementById('b-total').innerText}</div>
+        <div>Basket Ratio: <span class="${document.getElementById('b-ratio').className}">${document.getElementById('b-ratio').innerText}</span></div>
+        <div style="font-size:14px; margin-top:12px; color:#9aa4b2; font-weight:normal;">${document.getElementById('b-note').innerText}</div>
+      `;
+    }
+
+    const element = document.getElementById('screenshot-template');
+    html2canvas(element, {
+      backgroundColor: "#0d1711",
+      scale: 2
+    }).then(canvas => {
+      const link = document.createElement('a');
+      const date = new Date().toISOString().slice(0,10);
+      link.download = `${filename}_${date}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }).catch(err => {
+      console.error("Screenshot failed:", err);
+      alert("Screenshot failed. Please try again.");
+    });
+  }
+  
+
+  /* ================= GUIDED MODE: one active field at a time + spoken instructions ================= */
+  const $ = id => document.getElementById(id);
+  const flows = {};
+  let panel = null;
+  let guideOn = true;
+  try { if (localStorage.getItem('fairGuide') === 'off') guideOn = false; } catch (e) {}
+
+  const curTab = () => { const t = document.querySelector('.tab-content.active'); return t ? t.id : 'tab-worker'; };
+
+  /* Result speech: wait until the person is finished typing (or has tapped Next on the last box) */
+  let resultTimer = null, pendingResult = null;
+  function speakResult(text) {
+    pendingResult = text;
+    clearTimeout(resultTimer);
+    const f = flows[curTab()];
+    if (!guideOn || !f || f.done) resultTimer = setTimeout(flushResult, 1500);
+  }
+  function flushResult() {
+    clearTimeout(resultTimer);
+    if (pendingResult) { const t = pendingResult; pendingResult = null; speak(t); }
+  }
+  function clearPendingResult() { clearTimeout(resultTimer); pendingResult = null; }
+
+  /* ---------- What the voice says for each box ---------- */
+  const GUIDE_DEFS = {
+    'tab-worker': { name: "Worker's Calculator", result: 'w-result', calc: 'calcWorker', steps: [
+      { id: 'w-date1', say: "Pick the month and year of your fair season. That is the time when your wage and the prices were fair. Then tap Next." },
+      { id: 'w-type1', say: "Choose how you are paid. Per unit means you are paid for each piece of work. Monthly salary means you are paid once a month. Then tap Next." },
+      { id: 'w-item1', optional: true, say: "Type the name of one item you use to measure prices, for example, a fifty kilogram bag of fertilizer. You can skip this one." },
+      { id: 'w-wage1', say: "Type the wage you were paid in the fair season, in Naira. Then tap Next." },
+      { id: 'w-price1', say: "Type the price of that item in the fair season, in Naira. Then tap Next." },
+      { id: 'w-date2', say: "Now pick the month and year of the current season. That is today's season. Then tap Next." },
+      { id: 'w-price2', say: "Type the price of that item today, in Naira. Then tap Next." },
+      { id: 'w-actual', zeroOk: true, say: "Type the wage you are being paid now, in Naira. Then tap the green button to see your result." }
+    ]},
+    'tab-profiteer': { name: "Profiteer's Calculator", result: 'p-result', calc: 'calcProfiteer', steps: [
+      { id: 'p-date1', say: "Pick the month and year of your fair season. That is the time when your profit and your costs were fair. Then tap Next." },
+      { id: 'p-type1', say: "Choose how you count your profit. Per unit profit means the profit on each item you sell. Monthly profit means your profit for the whole month. Then tap Next." },
+      { id: 'p-item1', optional: true, say: "Type the name of one item you sell, for example, a fifty kilogram bag of fertilizer. You can skip this one." },
+      { id: 'p-profit1', say: "Type the profit you made in the fair season, in Naira. Then tap Next." },
+      { id: 'p-cost1', say: "Type what it cost you in the fair season, in Naira. Then tap Next." },
+      { id: 'p-date2', say: "Now pick the month and year of the current season. That is today's season. Then tap Next." },
+      { id: 'p-cost2', say: "Type what it costs you today, in Naira. Then tap Next." },
+      { id: 'p-actual', zeroOk: true, say: "Type the profit you are making now, in Naira. Then tap the green button to see your result." }
+    ]},
+    'tab-surplus': { name: "Surplus Test", result: 's-result', calc: 'calcSurplus', steps: [
+      { id: 's-date1', say: "Pick the month and year of Season 1, the fair season. Then tap Next." },
+      { id: 's-profit1', say: "Type the total profit the business made in Season 1, in Naira. Then tap Next." },
+      { id: 's-wage1', say: "Type the total money paid to workers in Season 1, in Naira. Then tap Next." },
+      { id: 's-date2', say: "Now pick the month and year of Season 2, the current season. Then tap Next." },
+      { id: 's-profit2', say: "Type the total profit the business made in Season 2, in Naira. Then tap Next." },
+      { id: 's-wage2', say: "Type the total money paid to workers in Season 2, in Naira. Then tap the green button to see your result." }
+    ]},
+    'tab-basket': { name: "Shopping Basket Tracker", result: 'b-result', calc: 'calcBasket', build: basketSteps }
+  };
+
+  /* The basket has a changing number of item rows, so its steps are rebuilt from the page */
+  function basketSteps() {
+    const steps = [{ el: $('b-date1'), say: "Pick the month and year you are checking. Then tap Next." }];
+    document.querySelectorAll('#basket-items-container .basket-row').forEach((row, i) => {
+      steps.push({ el: row.querySelector('.basket-item-name'), optional: true,
+        say: i === 0 ? "Type the name of one food or item you buy every month, for example, rice. You can skip this one."
+                     : "Type the name of the next item. You can skip this one." });
+      steps.push({ el: row.querySelector('.basket-item-price'),
+        say: "Type how much you pay for it each month, in Naira. Then tap Next." });
+    });
+    steps.push({ kind: 'choice', say: "Do you have another item to add? Tap Add another item, or tap No more items." });
+    steps.push({ el: $('b-wage'), say: "Type your wage for this month, in Naira. Then tap the green button to see your result." });
+    return steps;
+  }
+
+  /* ---------- helpers ---------- */
+  function boxOf(el) { return el.closest('.bk-cell') || el.closest('.season-header') || el.closest('.step-box'); }
+  function anchorOf(el) { return el.closest('.basket-row') || boxOf(el); }
+
+  function prepareBox(el) {
+    if (el.tagName === 'INPUT' && el.type !== 'month') el.setAttribute('enterkeyhint', 'next');
+    if (el.type === 'month') { el.closest('.season-header').classList.add('step-box'); return; }
+    if (el.closest('.step-box')) return;
+    const label = el.previousElementSibling;
+    if (label && label.tagName === 'LABEL') {
+      const box = document.createElement('div');
+      box.className = 'step-box';
+      label.before(box);
+      box.append(label, el);
+    }
+  }
+
+  function validate(s) {
+    if (s.kind === 'choice' || !s.el) return { ok: true };
+    const el = s.el, v = (el.value || '').trim();
+    if (el.tagName === 'SELECT' || s.optional) return { ok: true };
+    if (el.type === 'month') return v ? { ok: true } : { ok: false, msg: 'Please pick a month first.' };
+    if (el.type === 'number') {
+      const n = parseFloat(v);
+      if (isNaN(n)) return { ok: false, msg: 'Please type a number first.' };
+      if (n < 0) return { ok: false, msg: 'The number cannot be less than zero.' };
+      if (n === 0 && !s.zeroOk) return { ok: false, msg: 'The number must be bigger than zero.' };
+      return { ok: true };
+    }
+    return v ? { ok: true } : { ok: false, msg: 'Please fill this box first.' };
+  }
+
+  function currentSay(f) {
+    if (f.done) return "All done. Your result is below. To change something, tap a box above, or tap Start over.";
+    return f.steps[f.idx].say;
+  }
+
+  /* ---------- drawing ---------- */
+  function updateBar(f) {
+    const t = f.bar.querySelector('.gb-step'), fill = f.bar.querySelector('.gb-fill'), tg = f.bar.querySelector('.gb-toggle');
+    tg.textContent = guideOn ? '🔊 Guide: ON' : '🔇 Guide: OFF';
+    if (!guideOn) { t.textContent = 'Guide is off'; fill.style.width = '0'; return; }
+    const n = f.steps.length;
+    t.textContent = f.done ? 'All steps done ✓' : 'Step ' + (f.idx + 1) + ' of ' + n;
+    fill.style.width = (f.done ? 100 : (f.idx / n) * 100) + '%';
+  }
+
+  function placePanel(f) {
+    let anchor;
+    if (f.done) {
+      const last = f.steps.slice().reverse().find(s => s.el);
+      anchor = anchorOf(last.el);
+    } else {
+      const s = f.steps[f.idx];
+      anchor = s.el ? anchorOf(s.el) : $('basket-items-container');
+    }
+    panel.dataset.tab = f.tab;
+    if (anchor.nextElementSibling !== panel) anchor.after(panel);
+  }
+
+  function paintPanel(f) {
+    if (f.done) {
+      panel.innerHTML =
+        '<div class="gp-text">✅ All done! Your result is shown below. To change something, tap any box above.</div>' +
+        '<div class="gp-btns"><button class="gp-btn gp-repeat" data-act="restart">↺ Start over</button></div>';
+      return;
+    }
+    const s = f.steps[f.idx];
+    if (s.kind === 'choice') {
+      panel.innerHTML =
+        '<div class="gp-text">' + s.say + '</div>' +
+        '<div class="gp-btns"><button class="gp-btn gp-repeat" data-act="repeat">🔊 Hear again</button></div>' +
+        '<div class="gp-btns"><button class="gp-btn gp-add" data-act="add">＋ Add another item</button>' +
+        '<button class="gp-btn gp-next" data-act="nomore">No more items ➜</button></div>';
+      return;
+    }
+    panel.innerHTML =
+      '<div class="gp-text">' + s.say + '</div><div class="gp-err"></div>' +
+      '<div class="gp-btns"><button class="gp-btn gp-repeat" data-act="repeat">?? Hear again</button>' +
+      '<button class="gp-btn gp-next" data-act="next">Next ➜</button></div>';
+    refreshNext();
+  }
+
+  function refreshNext() {
+    if (!guideOn || !panel) return;
+    const f = flows[panel.dataset.tab];
+    if (!f || f.done) return;
+    const s = f.steps[f.idx];
+    const btn = panel.querySelector('[data-act="next"]');
+    if (!s || !s.el || !btn) return;
+    const ready = validate(s).ok;
+    btn.classList.toggle('gp-dim', !ready);
+    if (s.optional && !s.el.value.trim()) btn.textContent = 'Skip ➜';
+    else btn.textContent = (f.idx === f.steps.length - 1) ? 'See result ✓' : 'Next ➜';
+    const err = panel.querySelector('.gp-err');
+    if (err && ready) err.style.display = 'none';
+  }
+
+  function render(tabId, opts) {
+    opts = opts || {};
+    const f = flows[tabId];
+    if (!f) return;
+    f.steps.forEach((s, i) => {
+      if (!s.el) return;
+      const box = boxOf(s.el);
+      if (!box) return;
+      box.classList.remove('step-pending', 'step-active', 'step-done');
+      if (!guideOn) { s.el.disabled = false; return; }
+      let state;
+      if (f.done) state = 'done';
+      else if (i === f.idx) state = 'active';
+      else if (i < f.idx || (f.resume !== null && i < f.resume)) state = 'done';
+      else state = 'pending';
+      box.classList.add('step-' + state);
+      s.el.disabled = state !== 'active';
+    });
+    updateBar(f);
+
+    if (tabId === 'tab-basket') {
+      const addBtn = document.querySelector('#tab-basket .btn-add-item');
+      const ci = f.steps.findIndex(s => s.kind === 'choice');
+      const showAdd = !guideOn || f.done || f.idx > ci || (f.resume !== null && f.resume > ci);
+      if (addBtn) addBtn.style.display = showAdd ? 'block' : 'none';
+    }
+
+    if (!guideOn) { if (panel) panel.style.display = 'none'; return; }
+    placePanel(f);
+    panel.style.display = 'block';
+    paintPanel(f);
+
+    if ($('app-view').style.display !== 'block') return;
+    if (!f.done) {
+      const s = f.steps[f.idx];
+      if (s.el) { try { s.el.focus({ preventScroll: true }); } catch (e) {} }
+    }
+    setTimeout(() => {
+      let target = panel;
+      if (!f.done) { const s = f.steps[f.idx]; if (s.el) target = boxOf(s.el); }
+      else { const r = $(f.def.result); if (r && r.classList.contains('active')) target = r; }
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 150);
+    if (opts.speak) speak((opts.prefix || '') + currentSay(f));
+  }
+
+  /* ---------- moving between boxes ---------- */
+  function showError(msg) {
+    const err = panel.querySelector('.gp-err');
+    if (err) { err.textContent = msg; err.style.display = 'block'; }
+    panel.classList.remove('shake'); void panel.offsetWidth; panel.classList.add('shake');
+    speak(msg);
+  }
+
+  function advance(tabId) {
+    const f = flows[tabId];
+    if (!f || f.done) return;
+    const v = validate(f.steps[f.idx]);
+    if (!v.ok) { showError(v.msg); return; }
+    if (f.resume !== null) { f.idx = f.resume; f.resume = null; } else { f.idx++; }
+    if (f.idx >= f.steps.length) { finish(tabId); return; }
+    clearPendingResult();
+    render(tabId, { speak: true });
+  }
+
+  function finish(tabId) {
+    const f = flows[tabId];
+    f.done = true; f.idx = f.steps.length; f.resume = null;
+    render(tabId);
+    flushResult();
+  }
+
+  function goTo(tabId, i) {
+    const f = flows[tabId];
+    if (f.resume === null) f.resume = f.done ? f.steps.length : f.idx;
+    f.done = false; f.idx = i;
+    clearPendingResult();
+    render(tabId, { speak: true });
+  }
+
+  function resync(f) {
+    if (f.def.build) f.steps = f.def.build();
+    const i = f.steps.findIndex(s => s.el && !validate(s).ok);
+    f.resume = null;
+    if (i === -1) { f.done = true; f.idx = f.steps.length; } else { f.done = false; f.idx = i; }
+  }
+
+  function restartFlow(tabId) {
+    const f = flows[tabId];
+    clearPendingResult();
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    if (tabId === 'tab-basket') {
+      const c = $('basket-items-container');
+      while (c.children.length > 1) c.lastElementChild.remove();
+    }
+    document.querySelectorAll('#' + tabId + ' input, #' + tabId + ' select').forEach(el => {
+      if (el.tagName === 'SELECT') el.selectedIndex = 0;
+      else { el.value = ''; el.classList.remove('has-value'); }
+    });
+    window[f.def.calc]();
+    if (f.def.build) f.steps = f.def.build();
+    f.idx = 0; f.done = false; f.resume = null;
+    render(tabId, { speak: true, prefix: 'Starting again. ' });
+  }
+
+  function toggleGuide() {
+    guideOn = !guideOn;
+    try { localStorage.setItem('fairGuide', guideOn ? 'on' : 'off'); } catch (e) {}
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    clearPendingResult();
+    const cur = curTab();
+    Object.values(flows).filter(f => f.tab !== cur).forEach(f => { if (guideOn) resync(f); render(f.tab); });
+    if (guideOn) resync(flows[cur]);
+    render(cur, { speak: guideOn, prefix: 'Voice guide is on. ' });
+  }
+
+  function enterTab(tabId, welcome) {
+    const f = flows[tabId];
+    if (!f) return;
+    if (!guideOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+    render(tabId, { speak: true, prefix: (welcome || '') + f.def.name + '. ' });
+  }
+
+  /* ---------- basket rows ---------- */
+  function basketAdd() {
+    const f = flows['tab-basket'];
+    addBasketItem();
+    f.steps = basketSteps();
+    const rows = document.querySelectorAll('#basket-items-container .basket-row');
+    const nameEl = rows[rows.length - 1].querySelector('.basket-item-name');
+    f.idx = f.steps.findIndex(s => s.el === nameEl);
+    f.done = false; f.resume = null;
+    clearPendingResult();
+    render('tab-basket', { speak: true });
+  }
+
+  function onAddItemClick() {
+    if (guideOn && flows['tab-basket']) basketAdd(); else addBasketItem();
+  }
+
+  function onBasketRowRemoved() {
+    const f = flows['tab-basket'];
+    if (!f) return;
+    f.steps = basketSteps();
+    f.idx = f.steps.findIndex(s => s.kind === 'choice');
+    f.done = false; f.resume = null;
+    clearPendingResult();
+    render('tab-basket', { speak: guideOn });
+  }
+
+  /* ---------- events ---------- */
+  function onPanelClick(e) {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    const tabId = panel.dataset.tab, f = flows[tabId];
+    if (!f) return;
+    const act = b.dataset.act;
+    if (act === 'repeat') speak(currentSay(f));
+    else if (act === 'next') advance(tabId);
+    else if (act === 'add') basketAdd();
+    else if (act === 'nomore') { f.idx++; f.resume = null; clearPendingResult(); render(tabId, { speak: true }); }
+    else if (act === 'restart') restartFlow(tabId);
+  }
+
+  function initGuide() {
+    panel = document.createElement('div');
+    panel.id = 'guide-panel';
+    panel.className = 'guide-panel';
+    panel.addEventListener('click', onPanelClick);
+    // keep the keyboard open when tapping panel buttons
+    panel.addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });
+
+    Object.keys(GUIDE_DEFS).forEach(tabId => {
+      const def = GUIDE_DEFS[tabId];
+      const f = { tab: tabId, def: def, idx: 0, done: false, resume: null, steps: [], bar: null };
+      f.steps = def.build ? def.build() : def.steps.map(s => Object.assign({}, s, { el: $(s.id) }));
+      f.steps.forEach(s => { if (s.el) prepareBox(s.el); });
+
+      const card = $(tabId).querySelector('.card');
+      const bar = document.createElement('div');
+      bar.className = 'guide-bar';
+      bar.innerHTML =
+        '<div class="gb-top"><span class="gb-step"></span>' +
+        '<button class="gb-btn gb-toggle" type="button"></button>' +
+        '<button class="gb-btn gb-restart" type="button">↺ Start over</button></div>' +
+        '<div class="gb-track"><div class="gb-fill"></div></div>';
+      card.querySelector(':scope > p').after(bar);
+      bar.querySelector('.gb-toggle').addEventListener('click', toggleGuide);
+      bar.querySelector('.gb-restart').addEventListener('click', () => restartFlow(tabId));
+      f.bar = bar;
+      flows[tabId] = f;
+    });
+    Object.keys(flows).forEach(t => render(t));
+    render('tab-worker');
+
+    document.addEventListener('input', refreshNext);
+    document.addEventListener('change', refreshNext);
+
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' || !guideOn) return;
+      const tabId = curTab(), f = flows[tabId];
+      if (!f || f.done) return;
+      const s = f.steps[f.idx];
+      if (s && s.el && e.target === s.el) { e.preventDefault(); advance(tabId); }
+    });
+
+    // tap a finished box to go back and change it
+    document.addEventListener('click', e => {
+      if (!guideOn) return;
+      const box = e.target.closest('.step-box.step-done');
+      if (!box) return;
+      const tabId = curTab(), f = flows[tabId];
+      const ctrl = box.querySelector('input, select');
+      const i = f.steps.findIndex(s => s.el === ctrl);
+      if (i >= 0 && !(i === f.idx && !f.done)) goTo(tabId, i);
+    });
+  }
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = () => {};
+  }
+
+  // ===== INSTALL (temporary install button + service worker) =====
+  (function () {
+    const bar = document.getElementById('install-bar');
+    const btn = document.getElementById('install-btn');
+    const closeBtn = document.getElementById('install-close');
+    const iosSheet = document.getElementById('ios-install');
+    const iosOk = document.getElementById('ios-install-ok');
+    let deferred = null;
+
+    const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const ua = navigator.userAgent;
+    const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+    if (standalone) return; // already installed: no button
+
+    const show = () => bar.classList.add('show');
+    const hide = () => bar.classList.remove('show');
+
+    // Android / Chrome / Edge: real install prompt
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferred = e;
+      show();
+    });
+    window.addEventListener('appinstalled', () => { deferred = null; hide(); });
+
+    // iPhone / iPad: no prompt API, so show the Add to Home Screen steps
+    if (isIOS) show();
+
+    btn.addEventListener('click', async () => {
+      if (deferred) {
+        deferred.prompt();
+        try { await deferred.userChoice; } catch (_) {}
+        deferred = null;
+        hide();
+      } else if (isIOS) {
+        iosSheet.classList.add('show');
+      } else {
+        alert('To install: open your browser menu and choose "Install app" or "Add to Home screen".');
+      }
+    });
+    closeBtn.addEventListener('click', hide);
+    iosOk.addEventListener('click', () => iosSheet.classList.remove('show'));
+    iosSheet.addEventListener('click', e => { if (e.target === iosSheet) iosSheet.classList.remove('show'); });
+
+    // Browsers that never fire the event (e.g. Firefox/Samsung variants): offer the manual hint on touch devices
+    setTimeout(() => { if (!deferred && !isIOS && navigator.maxTouchPoints > 0) show(); }, 3000);
+  })();
+</script>
+<!-- ===== TEMPORARY INSTALL BUTTON ===== -->
+<div id="install-bar" role="region" aria-label="Install app">
+  <button id="install-btn" type="button">&#128241; Install App</button>
+  <button id="install-close" type="button" aria-label="Hide install button">&times;</button>
+</div>
+<div id="ios-install" role="dialog" aria-modal="true" aria-labelledby="ios-install-title">
+  <div class="sheet">
+    <h3 id="ios-install-title">Install FAIR PW on your iPhone</h3>
+    <ol>
+      <li>Open this page in <strong>Safari</strong>.</li>
+      <li>Tap the <strong>Share</strong> button (square with an arrow).</li>
+      <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+      <li>Tap <strong>Add</strong>.</li>
+    </ol>
+    <button id="ios-install-ok" type="button">Got it</button>
+  </div>
+</div>
+<!-- ===== END TEMPORARY INSTALL BUTTON ===== -->
+</body>
 </html>
