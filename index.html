@@ -44,13 +44,6 @@
   }
   .golden-rule span { display: block; font-size: 13px; color: var(--muted); font-weight: normal; margin-top: 8px; }
 
-  .user-form {
-    background: #1a1d24; border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin: 20px auto; max-width: 400px; text-align: left;
-  }
-  .user-form label { display: block; font-size: 13px; font-weight: 600; color: #fff; margin: 12px 0 4px; }
-  .user-form input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ffffff; background: #ffffff; color: #000; font-size: 15px; font-weight: 600; }
-  .user-form input:focus { outline: none; border-color: var(--gold); }
-
   .landing-buttons { display: flex; flex-direction: column; gap: 16px; max-width: 300px; margin: 0 auto; }
   .btn-large { font-size: 16px; padding: 16px; border-radius: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; border: none; transition: 0.2s; }
   .btn-primary { background: var(--gold); color: #111; }
@@ -116,6 +109,50 @@
   .btn-add-item { background: transparent; color: var(--gold); border: 1px dashed var(--gold); border-radius: 8px; padding: 12px; width: 100%; cursor: pointer; font-weight: 600; margin-top: 8px; }
   .btn-add-item:hover { background: rgba(201, 162, 39, 0.1); }
 
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 9999;
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal-box {
+    background: var(--card); border: 1px solid var(--gold); border-radius: 16px;
+    padding: 24px; width: 100%; max-width: 400px; text-align: center;
+  }
+  .modal-box h3 { color: var(--gold); margin: 0 0 8px; font-size: 18px; }
+  .modal-box p { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+  .modal-box label { text-align: left; margin: 12px 0 4px; }
+  .modal-box input { margin-bottom: 8px; }
+  .modal-box .btn-modal {
+    width: 100%; padding: 14px; border-radius: 10px; border: none;
+    font-weight: 700; font-size: 15px; cursor: pointer; margin-top: 10px;
+  }
+  .modal-box .btn-modal.primary { background: var(--gold); color: #111; }
+  .modal-box .btn-modal.secondary { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+  .modal-box .btn-modal.ghost { background: transparent; color: var(--muted); border: none; font-weight: 400; font-size: 13px; }
+
+  /* SESSION HEADER */
+  .session-header {
+    background: rgba(201, 162, 39, 0.1);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+  }
+  .session-header .who { color: var(--ink); }
+  .session-header .who strong { color: var(--gold); }
+  .session-header .operator { color: var(--muted); font-size: 11px; display: block; }
+  .session-header button {
+    background: transparent; color: var(--gold); border: 1px solid var(--gold);
+    border-radius: 6px; padding: 6px 10px; font-size: 11px; cursor: pointer;
+    width: auto; margin: 0; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .session-header button:hover { background: var(--gold); color: #111; }
+
   #screenshot-template {
     position: absolute; left: -9999px; top: 0; 
     width: 480px; background: #0d1711; padding: 40px 30px; 
@@ -170,7 +207,8 @@
   .guide-panel.shake { animation: gpShake .35s; }
   @keyframes gpIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
   @keyframes gpShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-  /* ===== TEMPORARY INSTALL BUTTON (remove this block, the #install-bar / #ios-install HTML and the INSTALL script when no longer needed) ===== */
+
+  /* ===== TEMPORARY INSTALL BUTTON ===== */
   #install-bar { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 9999; display: none; align-items: center; gap: 4px; background: #171a21; border: 1px solid var(--gold); border-radius: 999px; padding: 4px 4px 4px 4px; box-shadow: 0 6px 24px rgba(0,0,0,.55); }
   #install-bar.show { display: flex; }
   #install-btn { background: var(--gold); color: #111; border: 0; border-radius: 999px; padding: 11px 20px; font-size: 15px; font-weight: 800; cursor: pointer; }
@@ -216,15 +254,6 @@
       <strong>The FAIR PW app</strong> is a free, offline calculator that protects workers and businesses. It instantly calculates fair wages, fair profits, and shopping basket ratios. With voice-activated results and screenshot tools, it provides undeniable mathematical proof to end wage disproportion.
     </div>
 
-    <div class="user-form">
-      <h3 style="color:var(--gold); margin:0 0 10px; font-size:16px;">Personalize Your Report</h3>
-      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">This will appear on your screenshots as proof.</p>
-      <label>Full Name</label>
-      <input type="text" id="user-name" placeholder="e.g. Princewill Okon">
-      <label>Phone Number</label>
-      <input type="tel" id="user-phone" placeholder="e.g. 08012345678">
-    </div>
-
     <div class="landing-buttons">
       <button class="btn-large btn-primary" onclick="openApp()">Use App</button>
       <button class="btn-large btn-secondary" id="learn-more-btn" onclick="toggleFullDescription()">Learn More</button>
@@ -260,6 +289,15 @@
         <h1 class="brand">FAIR PW</h1>
         <div class="heading-subtitle">The Economic Vessel</div>
       </div>
+    </div>
+
+    <!-- SESSION HEADER -->
+    <div class="session-header" id="session-header">
+      <div class="who">
+        Diagnosing: <strong id="session-subject">—</strong>
+        <span class="operator">Operator: <span id="session-owner">—</span></span>
+      </div>
+      <button onclick="openSubjectSelector()">Change</button>
     </div>
     
     <div class="tabs">
@@ -496,6 +534,37 @@
   </div> <!-- End App View -->
 </div>
 
+<!-- OPERATOR MODAL (First Time Only) -->
+<div class="modal-overlay" id="owner-modal">
+  <div class="modal-box">
+    <h3>Welcome to FAIR PW</h3>
+    <p>I am here to protect your wage. This is your phone. You are the operator.</p>
+    <label>Your Name (required)</label>
+    <input type="text" id="owner-name" placeholder="Your name" autocomplete="off">
+    <label>Phone Number (optional)</label>
+    <input type="tel" id="owner-phone" placeholder="e.g. 08012345678" autocomplete="off">
+    <p style="font-size:11px; color:var(--muted); margin-top:4px;">Stored only on your phone. Never sent anywhere.</p>
+    <button class="btn-modal primary" onclick="saveOwner()">Save & Continue →</button>
+  </div>
+</div>
+
+<!-- SUBJECT SELECTOR MODAL -->
+<div class="modal-overlay" id="subject-modal">
+  <div class="modal-box">
+    <h3>Who are we diagnosing today?</h3>
+    <p>Enter the name of the person whose wage or profit we are about to check.</p>
+    <button class="btn-modal secondary" onclick="useOwnerAsSubject()">Same as me (<span id="subject-owner-name">—</span>)</button>
+    <div style="margin: 10px 0; border-top: 1px dashed var(--line); padding-top: 10px;">
+      <label>Different person</label>
+      <input type="text" id="subject-name" placeholder="Their name" autocomplete="off">
+      <label>Phone Number (optional)</label>
+      <input type="tel" id="subject-phone" placeholder="e.g. 08012345678" autocomplete="off">
+    </div>
+    <button class="btn-modal primary" onclick="saveSubject()">Diagnose This Person →</button>
+    <button class="btn-modal ghost" onclick="closeSubjectModal()">Cancel</button>
+  </div>
+</div>
+
 <!-- HIDDEN TEMPLATE FOR SCREENSHOT GENERATION -->
 <div id="screenshot-template">
   <h2>FAIR PW REPORT</h2>
@@ -512,18 +581,123 @@
   </div>
 </div>
 
+<!-- ===== TEMPORARY INSTALL BUTTON ===== -->
+<div id="install-bar" role="region" aria-label="Install app">
+  <button id="install-btn" type="button">&#128241; Install App</button>
+  <button id="install-close" type="button" aria-label="Hide install button">&times;</button>
+</div>
+<div id="ios-install" role="dialog" aria-modal="true" aria-labelledby="ios-install-title">
+  <div class="sheet">
+    <h3 id="ios-install-title">Install FAIR PW on your iPhone</h3>
+    <ol>
+      <li>Open this page in <strong>Safari</strong>.</li>
+      <li>Tap the <strong>Share</strong> button (square with an arrow).</li>
+      <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+      <li>Tap <strong>Add</strong>.</li>
+    </ol>
+    <button id="ios-install-ok" type="button">Got it</button>
+  </div>
+</div>
+<!-- ===== END TEMPORARY INSTALL BUTTON ===== -->
 <script>
+  /* ================= DUAL-PROFILE STORAGE ================= */
+  const OWNER_KEY = "fair_owner_v1";
+  const SUBJECT_KEY = "fair_subject_v1";
+  let owner = null;
+  let subject = null;
+
+  function loadOwner() { try { owner = JSON.parse(localStorage.getItem(OWNER_KEY) || "null"); } catch(e) { owner = null; } }
+  function saveOwnerData() { try { localStorage.setItem(OWNER_KEY, JSON.stringify(owner)); } catch(e) {} }
+  function loadSubject() { try { subject = JSON.parse(localStorage.getItem(SUBJECT_KEY) || "null"); } catch(e) { subject = null; } }
+  function saveSubjectData() { try { localStorage.setItem(SUBJECT_KEY, JSON.stringify(subject)); } catch(e) {} }
+
+  function subjPrefix() { return subject && subject.name ? subject.name + ", " : ""; }
+  function subjName() { return subject && subject.name ? subject.name : "Not specified"; }
+  function subjPhone() { return subject ? (subject.phone || "Not provided") : "Not provided"; }
+  function ownerName() { return owner && owner.name ? owner.name : "Not specified"; }
+  function ownerPhone() { return owner ? (owner.phone || "Not provided") : "Not provided"; }
+
+  /* ================= SPEECH ================= */
+  function speak(text) {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.9; utterance.pitch = 1; utterance.volume = 1;
+      const voices = window.speechSynthesis.getVoices();
+      const englishVoice = voices.find(voice => voice.lang.includes('en'));
+      if (englishVoice) utterance.voice = englishVoice;
+      window.speechSynthesis.speak(utterance);
+    }
+  }
+
+  /* ================= MODALS ================= */
+  function openOwnerModal() {
+    document.getElementById('owner-modal').classList.add('active');
+    if (owner && owner.name) {
+      document.getElementById('owner-name').value = owner.name;
+      document.getElementById('owner-phone').value = owner.phone || '';
+    }
+  }
+  function closeOwnerModal() { document.getElementById('owner-modal').classList.remove('active'); }
+  function saveOwner() {
+    const name = document.getElementById('owner-name').value.trim();
+    const phone = document.getElementById('owner-phone').value.trim();
+    if (!name) { alert("Please enter your name."); return; }
+    owner = { name, phone };
+    saveOwnerData();
+    closeOwnerModal();
+    updateSessionHeader();
+    speak("Thank you, " + name + ". Now, who are we diagnosing today?");
+    openSubjectSelector();
+  }
+
+  function openSubjectSelector() {
+    document.getElementById('subject-owner-name').innerText = owner ? owner.name : "—";
+    if (subject && subject.name) {
+      document.getElementById('subject-name').value = subject.name;
+      document.getElementById('subject-phone').value = subject.phone || '';
+    }
+    document.getElementById('subject-modal').classList.add('active');
+  }
+  function closeSubjectModal() { document.getElementById('subject-modal').classList.remove('active'); }
+  function useOwnerAsSubject() {
+    if (!owner) { alert("Please set your name first."); return; }
+    subject = { name: owner.name, phone: owner.phone || "" };
+    saveSubjectData();
+    closeSubjectModal();
+    updateSessionHeader();
+    speak("Diagnosing " + subject.name + ". Let us check.");
+  }
+  function saveSubject() {
+    const name = document.getElementById('subject-name').value.trim();
+    const phone = document.getElementById('subject-phone').value.trim();
+    if (!name) { alert("Please enter their name."); return; }
+    subject = { name, phone };
+    saveSubjectData();
+    closeSubjectModal();
+    updateSessionHeader();
+    speak("Diagnosing " + name + ". Let us check.");
+  }
+  function updateSessionHeader() {
+    document.getElementById('session-subject').innerText = subject ? subject.name : "—";
+    document.getElementById('session-owner').innerText = owner ? owner.name : "—";
+  }
+
+  /* ================= LANDING / APP OPEN ================= */
   function openApp() {
-    const name = document.getElementById('user-name').value.trim();
-    const phone = document.getElementById('user-phone').value.trim();
-    
-    if (!name || !phone) {
-      alert("Please enter your name and phone number so we can personalize your reports.");
+    if (!owner || !owner.name) {
+      speak("Welcome to FAIR PW. Government's job is to protect you. If price goes up by X, your wage must go up by X. If cost goes up by X, your profit must go up by X. If not, that is not fair. Let us check your own. What is your name?");
+      openOwnerModal();
       return;
     }
-
+    if (!subject || !subject.name) {
+      speak("Welcome back, " + owner.name + ". Who are we diagnosing today?");
+      openSubjectSelector();
+      return;
+    }
     document.getElementById('landing-page').style.display = 'none';
     document.getElementById('app-view').style.display = 'block';
+    updateSessionHeader();
     window.scrollTo(0, 0);
     enterTab('tab-worker', 'Welcome to FAIR PW. ');
   }
@@ -562,18 +736,7 @@
     return "₦" + Number(val).toLocaleString('en-NG', { maximumFractionDigits: 2 });
   }
 
-  function speak(text) {
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.rate = 0.9; utterance.pitch = 1; utterance.volume = 1;
-      const voices = window.speechSynthesis.getVoices();
-      const englishVoice = voices.find(voice => voice.lang.includes('en'));
-      if (englishVoice) utterance.voice = englishVoice;
-      window.speechSynthesis.speak(utterance);
-    }
-  }
-
+  /* ================= BASKET ================= */
   let basketSeq = 0;
   function addBasketItem() {
     const container = document.getElementById('basket-items-container');
@@ -613,9 +776,12 @@
 
   window.addEventListener('DOMContentLoaded', () => {
     addBasketItem();
+    loadOwner();
+    loadSubject();
     initGuide();
   });
 
+  /* ================= CALCULATIONS ================= */
   function calcWorker() {
     const w1 = parseFloat(document.getElementById('w-wage1').value);
     const p1 = parseFloat(document.getElementById('w-price1').value);
@@ -638,19 +804,19 @@
           diagEl.className = "warn";
           noteEl.innerText = "Your actual wage is below the fair constant. This is wage disproportion. Your employer is underpaying you.";
           noteEl.style.color = "var(--no)";
-          speakResult(`Fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: underpaid. This is disproportion. Your actual wage is below the fair constant by ${gap.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
+          speakResult(`${subjPrefix()}fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: underpaid. This is disproportion. Your actual wage is below the fair constant by ${gap.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
         } else if (gap < 0) {
           diagEl.innerText = "OVERPAID — DISPROPORTION (" + naira(Math.abs(gap)) + ")";
           diagEl.className = "warn";
           noteEl.innerText = "Your actual wage is above the fair constant. This is wage disproportion. Your employer is overpaying you.";
           noteEl.style.color = "var(--no)";
-          speakResult(`Fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: overpaid. This is disproportion. Your actual wage is above the fair constant by ${Math.abs(gap).toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
+          speakResult(`${subjPrefix()}fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: overpaid. This is disproportion. Your actual wage is above the fair constant by ${Math.abs(gap).toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
         } else {
           diagEl.innerText = "PROPORTIONAL (Exact Match)";
           diagEl.className = "val";
           noteEl.innerText = "Your actual wage exactly matches the fair constant. No disproportion.";
           noteEl.style.color = "var(--ok)";
-          speakResult(`Fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: proportional. Your actual wage exactly matches the fair constant.`);
+          speakResult(`${subjPrefix()}fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: proportional. Your actual wage exactly matches the fair constant.`);
         }
       } else {
         diagEl.innerText = "-";
@@ -686,19 +852,19 @@
           diagEl.className = "warn";
           noteEl.innerText = "Your actual profit is above the fair constant. This is profit disproportion. You are taking more than the fair share.";
           noteEl.style.color = "var(--no)";
-          speakResult(`Fair profit is ${fairProfit.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: overprofit. This is disproportion. Your actual profit is above the fair constant by ${gap.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
+          speakResult(`${subjPrefix()}fair profit is ${fairProfit.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: overprofit. This is disproportion. Your actual profit is above the fair constant by ${gap.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
         } else if (gap < 0) {
           diagEl.innerText = "UNDERPROFIT — DISPROPORTION (" + naira(Math.abs(gap)) + ")";
           diagEl.className = "warn";
           noteEl.innerText = "Your actual profit is below the fair constant. This is profit disproportion. You are taking less than the fair share.";
           noteEl.style.color = "var(--no)";
-          speakResult(`Fair profit is ${fairProfit.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: underprofit. This is disproportion. Your actual profit is below the fair constant by ${Math.abs(gap).toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
+          speakResult(`${subjPrefix()}fair profit is ${fairProfit.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: underprofit. This is disproportion. Your actual profit is below the fair constant by ${Math.abs(gap).toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
         } else {
           diagEl.innerText = "PROPORTIONAL (Exact Match)";
           diagEl.className = "val";
           noteEl.innerText = "Your actual profit exactly matches the fair constant. No disproportion.";
           noteEl.style.color = "var(--ok)";
-          speakResult(`Fair profit is ${fairProfit.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: proportional. Your actual profit exactly matches the fair constant.`);
+          speakResult(`${subjPrefix()}fair profit is ${fairProfit.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: proportional. Your actual profit exactly matches the fair constant.`);
         }
       } else {
         diagEl.innerText = "-";
@@ -783,14 +949,14 @@
     }
   }
 
+  /* ================= SCREENSHOT ================= */
   function generateScreenshot(type) {
-    const name = document.getElementById('user-name').value.trim();
-    const phone = document.getElementById('user-phone').value.trim();
     const timestamp = new Date().toLocaleString('en-NG', { dateStyle: 'medium', timeStyle: 'short' });
     
     document.getElementById('ss-meta').innerHTML = `
-      <strong>Name:</strong> ${name}<br>
-      <strong>Phone:</strong> ${phone}<br>
+      <strong>Subject:</strong> ${subjName()}<br>
+      <strong>Operator:</strong> ${ownerName()}<br>
+      <strong>Operator Phone:</strong> ${ownerPhone()}<br>
       <strong>Generated:</strong> ${timestamp}
     `;
 
@@ -809,7 +975,7 @@
     };
 
     if (type === 'worker') {
-      filename = `FAIR_Worker_${name.replace(/\s+/g, '')}`;
+      filename = `FAIR_Worker_${subjName().replace(/\s+/g, '')}`;
       const w1 = document.getElementById('w-wage1').value;
       const p1 = document.getElementById('w-price1').value;
       const p2 = document.getElementById('w-price2').value;
@@ -820,30 +986,12 @@
       const refItem = document.getElementById('w-item1').value.trim() || "Not specified";
       
       dataContainer.innerHTML = `
-        <div class="data-row">
-          <span class="data-label">Wage Type:</span>
-          <span class="data-value">${wageType}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Reference Item:</span>
-          <span class="data-value">${refItem}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Season 1 (${date1}) Wage:</span>
-          <span class="data-value">₦${Number(w1).toLocaleString()}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Season 1 (${date1}) Price:</span>
-          <span class="data-value">₦${Number(p1).toLocaleString()}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Season 2 (${date2}) Price:</span>
-          <span class="data-value">₦${Number(p2).toLocaleString()}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Actual Current Wage:</span>
-          <span class="data-value">₦${Number(actual || 0).toLocaleString()}</span>
-        </div>
+        <div class="data-row"><span class="data-label">Wage Type:</span><span class="data-value">${wageType}</span></div>
+        <div class="data-row"><span class="data-label">Reference Item:</span><span class="data-value">${refItem}</span></div>
+        <div class="data-row"><span class="data-label">Season 1 (${date1}) Wage:</span><span class="data-value">₦${Number(w1).toLocaleString()}</span></div>
+        <div class="data-row"><span class="data-label">Season 1 (${date1}) Price:</span><span class="data-value">₦${Number(p1).toLocaleString()}</span></div>
+        <div class="data-row"><span class="data-label">Season 2 (${date2}) Price:</span><span class="data-value">₦${Number(p2).toLocaleString()}</span></div>
+        <div class="data-row"><span class="data-label">Actual Current Wage:</span><span class="data-value">₦${Number(actual || 0).toLocaleString()}</span></div>
       `;
       
       resultsBox.innerHTML = `
@@ -854,7 +1002,7 @@
       `;
     } 
     else if (type === 'profiteer') {
-      filename = `FAIR_Profiteer_${name.replace(/\s+/g, '')}`;
+      filename = `FAIR_Profiteer_${subjName().replace(/\s+/g, '')}`;
       const pr1 = document.getElementById('p-profit1').value;
       const c1 = document.getElementById('p-cost1').value;
       const c2 = document.getElementById('p-cost2').value;
@@ -865,30 +1013,12 @@
       const refItem = document.getElementById('p-item1').value.trim() || "Not specified";
       
       dataContainer.innerHTML = `
-        <div class="data-row">
-          <span class="data-label">Profit Type:</span>
-          <span class="data-value">${profitType}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Reference Item:</span>
-          <span class="data-value">${refItem}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Season 1 (${date1}) Profit:</span>
-          <span class="data-value">₦${Number(pr1).toLocaleString()}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Season 1 (${date1}) Cost:</span>
-          <span class="data-value">₦${Number(c1).toLocaleString()}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Season 2 (${date2}) Cost:</span>
-          <span class="data-value">₦${Number(c2).toLocaleString()}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Actual Current Profit:</span>
-          <span class="data-value">₦${Number(actual || 0).toLocaleString()}</span>
-        </div>
+        <div class="data-row"><span class="data-label">Profit Type:</span><span class="data-value">${profitType}</span></div>
+        <div class="data-row"><span class="data-label">Reference Item:</span><span class="data-value">${refItem}</span></div>
+        <div class="data-row"><span class="data-label">Season 1 (${date1}) Profit:</span><span class="data-value">₦${Number(pr1).toLocaleString()}</span></div>
+        <div class="data-row"><span class="data-label">Season 1 (${date1}) Cost:</span><span class="data-value">₦${Number(c1).toLocaleString()}</span></div>
+        <div class="data-row"><span class="data-label">Season 2 (${date2}) Cost:</span><span class="data-value">₦${Number(c2).toLocaleString()}</span></div>
+        <div class="data-row"><span class="data-label">Actual Current Profit:</span><span class="data-value">₦${Number(actual || 0).toLocaleString()}</span></div>
       `;
       
       resultsBox.innerHTML = `
@@ -899,27 +1029,15 @@
       `;
     }
     else if (type === 'surplus') {
-      filename = `FAIR_Surplus_${name.replace(/\s+/g, '')}`;
+      filename = `FAIR_Surplus_${subjName().replace(/\s+/g, '')}`;
       const date1 = formatDate(document.getElementById('s-date1').value);
       const date2 = formatDate(document.getElementById('s-date2').value);
       
       dataContainer.innerHTML = `
-        <div class="data-row">
-          <span class="data-label">Season 1 (${date1}) Profit:</span>
-          <span class="data-value">₦${Number(document.getElementById('s-profit1').value).toLocaleString()}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Season 1 (${date1}) Wage:</span>
-          <span class="data-value">₦${Number(document.getElementById('s-wage1').value).toLocaleString()}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Season 2 (${date2}) Profit:</span>
-          <span class="data-value">₦${Number(document.getElementById('s-profit2').value).toLocaleString()}</span>
-        </div>
-        <div class="data-row">
-          <span class="data-label">Season 2 (${date2}) Wage:</span>
-          <span class="data-value">₦${Number(document.getElementById('s-wage2').value).toLocaleString()}</span>
-        </div>
+        <div class="data-row"><span class="data-label">Season 1 (${date1}) Profit:</span><span class="data-value">₦${Number(document.getElementById('s-profit1').value).toLocaleString()}</span></div>
+        <div class="data-row"><span class="data-label">Season 1 (${date1}) Wage:</span><span class="data-value">₦${Number(document.getElementById('s-wage1').value).toLocaleString()}</span></div>
+        <div class="data-row"><span class="data-label">Season 2 (${date2}) Profit:</span><span class="data-value">₦${Number(document.getElementById('s-profit2').value).toLocaleString()}</span></div>
+        <div class="data-row"><span class="data-label">Season 2 (${date2}) Wage:</span><span class="data-value">₦${Number(document.getElementById('s-wage2').value).toLocaleString()}</span></div>
       `;
       
       resultsBox.innerHTML = `
@@ -931,7 +1049,7 @@
       `;
     }
     else if (type === 'basket') {
-      filename = `FAIR_Basket_${name.replace(/\s+/g, '')}`;
+      filename = `FAIR_Basket_${subjName().replace(/\s+/g, '')}`;
       const items = getBasketItems();
       const wage = document.getElementById('b-wage').value || 0;
       const date1 = formatDate(document.getElementById('b-date1').value);
@@ -952,10 +1070,7 @@
     }
 
     const element = document.getElementById('screenshot-template');
-    html2canvas(element, {
-      backgroundColor: "#0d1711",
-      scale: 2
-    }).then(canvas => {
+    html2canvas(element, { backgroundColor: "#0d1711", scale: 2 }).then(canvas => {
       const link = document.createElement('a');
       const date = new Date().toISOString().slice(0,10);
       link.download = `${filename}_${date}.png`;
@@ -966,9 +1081,8 @@
       alert("Screenshot failed. Please try again.");
     });
   }
-  
 
-  /* ================= GUIDED MODE: one active field at a time + spoken instructions ================= */
+  /* ================= GUIDED MODE ================= */
   const $ = id => document.getElementById(id);
   const flows = {};
   let panel = null;
@@ -977,7 +1091,6 @@
 
   const curTab = () => { const t = document.querySelector('.tab-content.active'); return t ? t.id : 'tab-worker'; };
 
-  /* Result speech: wait until the person is finished typing (or has tapped Next on the last box) */
   let resultTimer = null, pendingResult = null;
   function speakResult(text) {
     pendingResult = text;
@@ -991,7 +1104,6 @@
   }
   function clearPendingResult() { clearTimeout(resultTimer); pendingResult = null; }
 
-  /* ---------- What the voice says for each box ---------- */
   const GUIDE_DEFS = {
     'tab-worker': { name: "Worker's Calculator", result: 'w-result', calc: 'calcWorker', steps: [
       { id: 'w-date1', say: "Pick the month and year of your fair season. That is the time when your wage and the prices were fair. Then tap Next." },
@@ -1024,7 +1136,6 @@
     'tab-basket': { name: "Shopping Basket Tracker", result: 'b-result', calc: 'calcBasket', build: basketSteps }
   };
 
-  /* The basket has a changing number of item rows, so its steps are rebuilt from the page */
   function basketSteps() {
     const steps = [{ el: $('b-date1'), say: "Pick the month and year you are checking. Then tap Next." }];
     document.querySelectorAll('#basket-items-container .basket-row').forEach((row, i) => {
@@ -1039,7 +1150,6 @@
     return steps;
   }
 
-  /* ---------- helpers ---------- */
   function boxOf(el) { return el.closest('.bk-cell') || el.closest('.season-header') || el.closest('.step-box'); }
   function anchorOf(el) { return el.closest('.basket-row') || boxOf(el); }
 
@@ -1076,7 +1186,6 @@
     return f.steps[f.idx].say;
   }
 
-  /* ---------- drawing ---------- */
   function updateBar(f) {
     const t = f.bar.querySelector('.gb-step'), fill = f.bar.querySelector('.gb-fill'), tg = f.bar.querySelector('.gb-toggle');
     tg.textContent = guideOn ? '🔊 Guide: ON' : '🔇 Guide: OFF';
@@ -1117,7 +1226,7 @@
     }
     panel.innerHTML =
       '<div class="gp-text">' + s.say + '</div><div class="gp-err"></div>' +
-      '<div class="gp-btns"><button class="gp-btn gp-repeat" data-act="repeat">?? Hear again</button>' +
+      '<div class="gp-btns"><button class="gp-btn gp-repeat" data-act="repeat">🔊 Hear again</button>' +
       '<button class="gp-btn gp-next" data-act="next">Next ➜</button></div>';
     refreshNext();
   }
@@ -1183,7 +1292,6 @@
     if (opts.speak) speak((opts.prefix || '') + currentSay(f));
   }
 
-  /* ---------- moving between boxes ---------- */
   function showError(msg) {
     const err = panel.querySelector('.gp-err');
     if (err) { err.textContent = msg; err.style.display = 'block'; }
@@ -1260,7 +1368,6 @@
     render(tabId, { speak: true, prefix: (welcome || '') + f.def.name + '. ' });
   }
 
-  /* ---------- basket rows ---------- */
   function basketAdd() {
     const f = flows['tab-basket'];
     addBasketItem();
@@ -1287,7 +1394,6 @@
     render('tab-basket', { speak: guideOn });
   }
 
-  /* ---------- events ---------- */
   function onPanelClick(e) {
     const b = e.target.closest('[data-act]');
     if (!b) return;
@@ -1306,7 +1412,6 @@
     panel.id = 'guide-panel';
     panel.className = 'guide-panel';
     panel.addEventListener('click', onPanelClick);
-    // keep the keyboard open when tapping panel buttons
     panel.addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });
 
     Object.keys(GUIDE_DEFS).forEach(tabId => {
@@ -1343,7 +1448,6 @@
       if (s && s.el && e.target === s.el) { e.preventDefault(); advance(tabId); }
     });
 
-    // tap a finished box to go back and change it
     document.addEventListener('click', e => {
       if (!guideOn) return;
       const box = e.target.closest('.step-box.step-done');
@@ -1359,7 +1463,7 @@
     window.speechSynthesis.onvoiceschanged = () => {};
   }
 
-  // ===== INSTALL (temporary install button + service worker) =====
+  /* ================= INSTALL (temporary) ================= */
   (function () {
     const bar = document.getElementById('install-bar');
     const btn = document.getElementById('install-btn');
@@ -1375,59 +1479,29 @@
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
     }
-    if (standalone) return; // already installed: no button
+    if (!bar || !btn) return;
+    if (standalone) return;
 
     const show = () => bar.classList.add('show');
     const hide = () => bar.classList.remove('show');
 
-    // Android / Chrome / Edge: real install prompt
-    window.addEventListener('beforeinstallprompt', e => {
-      e.preventDefault();
-      deferred = e;
-      show();
-    });
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; show(); });
     window.addEventListener('appinstalled', () => { deferred = null; hide(); });
-
-    // iPhone / iPad: no prompt API, so show the Add to Home Screen steps
     if (isIOS) show();
 
     btn.addEventListener('click', async () => {
       if (deferred) {
         deferred.prompt();
         try { await deferred.userChoice; } catch (_) {}
-        deferred = null;
-        hide();
-      } else if (isIOS) {
-        iosSheet.classList.add('show');
-      } else {
-        alert('To install: open your browser menu and choose "Install app" or "Add to Home screen".');
-      }
+        deferred = null; hide();
+      } else if (isIOS) { iosSheet.classList.add('show'); }
+      else { alert('To install: open your browser menu and choose "Install app" or "Add to Home screen".'); }
     });
     closeBtn.addEventListener('click', hide);
     iosOk.addEventListener('click', () => iosSheet.classList.remove('show'));
     iosSheet.addEventListener('click', e => { if (e.target === iosSheet) iosSheet.classList.remove('show'); });
-
-    // Browsers that never fire the event (e.g. Firefox/Samsung variants): offer the manual hint on touch devices
     setTimeout(() => { if (!deferred && !isIOS && navigator.maxTouchPoints > 0) show(); }, 3000);
   })();
 </script>
-<!-- ===== TEMPORARY INSTALL BUTTON ===== -->
-<div id="install-bar" role="region" aria-label="Install app">
-  <button id="install-btn" type="button">&#128241; Install App</button>
-  <button id="install-close" type="button" aria-label="Hide install button">&times;</button>
-</div>
-<div id="ios-install" role="dialog" aria-modal="true" aria-labelledby="ios-install-title">
-  <div class="sheet">
-    <h3 id="ios-install-title">Install FAIR PW on your iPhone</h3>
-    <ol>
-      <li>Open this page in <strong>Safari</strong>.</li>
-      <li>Tap the <strong>Share</strong> button (square with an arrow).</li>
-      <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
-      <li>Tap <strong>Add</strong>.</li>
-    </ol>
-    <button id="ios-install-ok" type="button">Got it</button>
-  </div>
-</div>
-<!-- ===== END TEMPORARY INSTALL BUTTON ===== -->
 </body>
 </html>
