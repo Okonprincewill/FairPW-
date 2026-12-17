@@ -17,6 +17,7 @@
   :root {
     --bg: #0f1115; --card: #171a21; --ink: #e9edf3; --muted: #9aa4b2;
     --gold: #c9a227; --line: #262b35; --ok: #2ecc71; --no: #e74c3c; --blue: #3498db;
+    --purple: #9b59b6;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -24,7 +25,7 @@
     background: var(--bg); color: var(--ink); line-height: 1.6;
   }
   .wrap { max-width: 600px; margin: 0 auto; padding: 24px 18px 80px; }
-  
+
   .app-heading { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0 auto 8px; text-align: left; }
   .app-logo { width: 58px; height: 58px; flex: 0 0 58px; filter: drop-shadow(0 3px 8px rgba(201,162,39,.25)); }
   .heading-copy { min-width: 0; }
@@ -32,11 +33,11 @@
   .heading-subtitle { font-size: clamp(14px, 3.8vw, 18px); line-height: 1.25; font-weight: 650; letter-spacing: .015em; color: var(--gold); margin: 0; text-align: left; }
   p.sub { text-align: center; color: var(--muted); font-size: 14px; margin: 10px 0 24px; }
   @media (max-width: 360px) { .app-heading { gap: 10px; } .app-logo { width: 50px; height: 50px; flex-basis: 50px; } .brand { font-size: 27px; } }
-  
+
   #landing-page { text-align: center; padding-top: 40px; }
   .landing-desc { font-size: 16px; line-height: 1.6; color: var(--ink); margin: 30px auto; max-width: 500px; }
   .landing-motto { font-size: 17px; font-weight: 700; color: var(--gold); margin: 16px auto; max-width: 500px; letter-spacing: .01em; }
-  
+
   .golden-rule {
     background: linear-gradient(135deg, rgba(201, 162, 39, 0.15) 0%, rgba(201, 162, 39, 0.05) 100%);
     border: 1px solid var(--gold); border-radius: 10px; padding: 18px; margin: 24px auto; max-width: 500px;
@@ -50,19 +51,19 @@
   .btn-primary:hover { background: #d4af37; }
   .btn-secondary { background: transparent; color: var(--gold); border: 2px solid var(--gold); }
   .btn-secondary:hover { background: rgba(201, 162, 39, 0.1); }
-  
+
   .full-description { display: none; background: #1a1d24; border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-top: 24px; text-align: left; font-size: 14px; line-height: 1.6; }
   .full-description.open { display: block; }
-  
+
   #app-view { display: none; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin: 16px 0; }
   h2 { font-size: 18px; margin: 0 0 16px; color: var(--gold); border-bottom: 1px solid var(--line); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-  
+
   .btn-manual { background: transparent; color: var(--gold); border: 1px solid var(--gold); font-size: 11px; padding: 6px 10px; border-radius: 6px; margin: 0; width: auto; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; }
   .btn-manual:hover { background: var(--gold); color: #111; }
 
   label { display: block; font-size: 14px; font-weight: 600; color: #ffffff; margin: 16px 0 6px; }
-  input[type="number"], input[type="text"], input[type="tel"], input[type="month"], select { 
+  input[type="number"], input[type="text"], input[type="tel"], input[type="month"], select {
     width: 100%; padding: 14px; border-radius: 8px; border: 2px solid #ffffff; background: #ffffff; color: #000000; font: inherit; font-size: 16px; font-weight: 600;
   }
   input:focus, select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 5px rgba(201, 162, 39, 0.5); }
@@ -76,26 +77,28 @@
 
   .season-header { display: flex; justify-content: space-between; align-items: center; background: rgba(201, 162, 39, 0.1); padding: 10px; border-radius: 8px; margin-top: 20px; border-left: 4px solid var(--gold); }
   .season-header h3 { color: var(--gold); font-size: 15px; margin: 0; }
-  
+
   .result-box { background: #0d1711; border: 1px solid #52634f; border-radius: 10px; padding: 14px; margin-top: 16px; font-family: monospace; font-size: 14px; display: none; }
   .result-box.active { display: block; }
   .result-box strong { color: var(--gold); }
   .result-box .val { color: var(--ok); font-size: 16px; font-weight: bold; }
   .result-box .warn { color: var(--no); font-weight: bold; }
-  
+  .result-box .neutral { color: var(--blue); font-weight: bold; }
+  .result-box .line { margin-top: 8px; border-top: 1px solid #333; padding-top: 8px; }
+
   .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
   .tabs button { margin-top: 0; flex: 1; font-size: 12px; padding: 10px; min-width: 60px; border-radius: 8px; border: 1px solid var(--line); background: #1f242e; color: var(--ink); font-weight: 600; cursor: pointer; transition: .15s; }
   .tabs button:hover { border-color: var(--gold); }
   .tabs button.active { background: var(--gold); color: #111; border-color: var(--gold); }
   .tab-content { display: none; }
   .tab-content.active { display: block; }
-  
+
   .note { font-size: 12px; color: var(--muted); margin-top: 8px; font-style: italic; }
   .divider { border-top: 1px dashed var(--line); margin: 20px 0 8px; }
-  
+
   .btn-screenshot { background: var(--blue); color: #fff; border: none; margin-top: 12px; font-size: 13px; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; border-radius: 8px; cursor: pointer; }
   .btn-screenshot:hover { background: #2980b9; }
-  
+
   .manual-box { background: #1a1d24; border-left: 3px solid var(--gold); padding: 12px 16px; margin: 16px 0; font-size: 13px; display: none; }
   .manual-box.open { display: block; }
   .manual-box h4 { color: var(--gold); margin: 0 0 6px; font-size: 14px; }
@@ -129,6 +132,7 @@
   }
   .modal-box .btn-modal.primary { background: var(--gold); color: #111; }
   .modal-box .btn-modal.secondary { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+  .modal-box .btn-modal.purple { background: var(--purple); color: #fff; }
   .modal-box .btn-modal.ghost { background: transparent; color: var(--muted); border: none; font-weight: 400; font-size: 13px; }
 
   /* SESSION HEADER */
@@ -142,21 +146,26 @@
     justify-content: space-between;
     align-items: center;
     font-size: 13px;
+    gap: 8px;
   }
-  .session-header .who { color: var(--ink); }
+  .session-header .who { color: var(--ink); min-width: 0; }
   .session-header .who strong { color: var(--gold); }
   .session-header .operator { color: var(--muted); font-size: 11px; display: block; }
+  .session-header .cm-badge { display: inline-block; background: var(--purple); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; margin-left: 4px; letter-spacing: .05em; }
+  .session-header .hdr-btns { display: flex; gap: 6px; flex-shrink: 0; }
   .session-header button {
     background: transparent; color: var(--gold); border: 1px solid var(--gold);
     border-radius: 6px; padding: 6px 10px; font-size: 11px; cursor: pointer;
     width: auto; margin: 0; text-transform: uppercase; letter-spacing: 0.05em;
   }
   .session-header button:hover { background: var(--gold); color: #111; }
+  .session-header button.cm { color: var(--purple); border-color: var(--purple); }
+  .session-header button.cm:hover { background: var(--purple); color: #fff; }
 
   #screenshot-template {
-    position: absolute; left: -9999px; top: 0; 
-    width: 480px; background: #0d1711; padding: 40px 30px; 
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+    position: absolute; left: -9999px; top: 0;
+    width: 480px; background: #0d1711; padding: 40px 30px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     color: #e9edf3; border: 4px solid var(--gold); border-radius: 16px;
   }
   #screenshot-template h2 { color: var(--gold); border-bottom: 3px solid var(--gold); text-align: center; font-size: 28px; padding-bottom: 15px; margin-top: 0; letter-spacing: 1px; }
@@ -170,7 +179,10 @@
   #screenshot-template .results div { margin-bottom: 12px; }
   #screenshot-template .results .val { color: var(--ok); font-weight: bold; font-size: 24px; }
   #screenshot-template .results .warn { color: var(--no); font-weight: bold; font-size: 24px; }
+  #screenshot-template .results .neutral { color: var(--blue); font-weight: bold; font-size: 24px; }
   #screenshot-template .results .dispro { font-size: 20px; color: var(--no); font-weight: bold; margin-top: 10px; display: block; }
+  #screenshot-template .cert { margin-top: 16px; padding: 14px; border: 2px dashed var(--purple); border-radius: 10px; text-align: center; color: var(--purple); font-weight: 700; font-size: 15px; }
+  #screenshot-template .cert small { display: block; color: var(--muted); font-weight: normal; font-size: 12px; margin-top: 4px; }
   #screenshot-template .footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 40px; border-top: 2px solid #333; padding-top: 20px; line-height: 1.6; }
   #screenshot-template .footer em { color: var(--gold); display: block; margin-top: 10px; font-size: 15px; }
 
@@ -209,7 +221,7 @@
   @keyframes gpShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 
   /* ===== TEMPORARY INSTALL BUTTON ===== */
-  #install-bar { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 9999; display: none; align-items: center; gap: 4px; background: #171a21; border: 1px solid var(--gold); border-radius: 999px; padding: 4px 4px 4px 4px; box-shadow: 0 6px 24px rgba(0,0,0,.55); }
+  #install-bar { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 9999; display: none; align-items: center; gap: 4px; background: #171a21; border: 1px solid var(--gold); border-radius: 999px; padding: 4px; box-shadow: 0 6px 24px rgba(0,0,0,.55); }
   #install-bar.show { display: flex; }
   #install-btn { background: var(--gold); color: #111; border: 0; border-radius: 999px; padding: 11px 20px; font-size: 15px; font-weight: 800; cursor: pointer; }
   #install-close { background: none; border: 0; color: var(--muted); font-size: 20px; line-height: 1; padding: 8px 12px; cursor: pointer; }
@@ -251,7 +263,7 @@
     </div>
 
     <div class="landing-desc">
-      <strong>The FAIR PW app</strong> is a free, offline calculator that protects workers and businesses. It instantly calculates fair wages, fair profits, and shopping basket ratios. With voice-activated results and screenshot tools, it provides undeniable mathematical proof to end wage disproportion.
+      <strong>The FAIR PW app</strong> is a free, offline calculator that protects workers and businesses. It instantly calculates fair wages, fair profits, the surplus constant, the 20% contribution, the state revenue, and the worker-to-producer dividend. With voice-activated results and screenshot tools, it provides undeniable mathematical proof to end wage disproportion.
     </div>
 
     <div class="landing-buttons">
@@ -264,13 +276,15 @@
       <br><br>
       The FAIR PW app breaks this dilemma. It is a free, offline calculator that protects workers and businesses from economic shocks. It applies Princewill's Law of Profit and Wage Proportionality: profit must follow cost, and wage must follow price, so that neither party is crushed by the change.
       <br><br>
-      The app features four screens. The <strong>Worker's Calculator</strong> helps a worker diagnose their wages—showing the fair wage based on current prices and telling them exactly how much they are underpaid or overpaid. The <strong>Profiteer's Calculator</strong> helps a profiteer diagnose their profits—showing the fair profit based on current costs and telling them exactly how much they are underprofiting or overprofiting. The <strong>Surplus Test</strong> compares two seasons and automatically generates the <strong>Surplus Constant</strong>—the ratio of Season 2 surplus to Season 1 surplus—revealing whether the business captured more of the economic gain than the worker, and whether there is capacity to raise wages further. The <strong>Shopping Basket Tracker</strong> measures a worker's real purchasing power against the cost of basic staples.
+      The app features six screens. The <strong>Worker's Calculator</strong> helps a worker diagnose their wages—showing the fair wage based on current prices, the 20% contribution, the take-home, and the basket constant on take-home, and telling them exactly how much they are underpaid or overpaid. The <strong>Profiteer's Calculator</strong> helps a profiteer diagnose their profits—showing the fair profit based on current costs and telling them exactly how much they are underprofiting or overprofiting. The <strong>Surplus Test</strong> compares two seasons and automatically generates the <strong>Surplus Constant</strong>—the ratio of Season 2 surplus to Season 1 surplus—revealing whether the business captured more of the economic gain than the worker, and whether there is capacity to raise wages further. The <strong>Shopping Basket Tracker</strong> measures a worker's real purchasing power against the cost of basic staples, and can lock a standard reference basket so the Wage Constant becomes a national number. The <strong>State Revenue</strong> screen computes the 20% contribution across the formalized workforce and compares it to the borrowing plan and the debt service. The <strong>Produce</strong> screen turns the worker into a producer—the project, the team, the budget, the offer, the investment, the pool, the seven metrics, and the dividend.
       <br><br>
-      <strong>Disproportion</strong> means the actual wage or profit is above or below the fair constant. <strong>Proportional</strong> means the actual wage or profit exactly matches the fair constant.
+      <strong>Disproportion</strong> means the actual wage or profit is above or below the fair constant. <strong>Proportional</strong> means the actual wage or profit exactly matches the fair constant. An actual wage above the constant may be a fair premium, a seniority differential, or a productivity bonus—the constant is a floor, not a ceiling.
       <br><br>
-      The only solution is to scale profit using the app, scale the wage afterwards to create purchasing power relative to scaled prices, and run the surplus check to determine whether to further increase wages. Fairly paid workers become buyers with purchasing power, while buyers with purchasing power increase sales and profits for business owners.
+      The only solution is to scale profit using the app, scale the wage afterwards to create purchasing power relative to scaled prices, and run the surplus check to determine whether to further increase wages. Fairly paid workers become buyers with purchasing power, while buyers with purchasing power increase sales and profits for business owners. Then the workers invest in the projects that make the basket, and earn the dividend.
       <br><br>
       Built for accessibility, the app requires no login or backend. It speaks the fair wage, fair profit, disproportion, and surplus constant out loud, so anyone can use it regardless of literacy. Every screen includes a built-in manual and a screenshot button to save personalized results as proof for negotiations. It is the world's first economic vessel.
+      <br><br>
+      <strong>The Commercial Mathematician.</strong> The tool is universal and free. The Commercial Mathematician is the premium professional who uses the tool on behalf of an organization—verifying the constants, auditing the surplus, and stamping the certification. Anyone can use the free tool. The CM is the accountant who uses the calculator for the hard parts. In the Produce screen, the CM is the steward.
     </div>
   </div>
 
@@ -294,17 +308,22 @@
     <!-- SESSION HEADER -->
     <div class="session-header" id="session-header">
       <div class="who">
-        Diagnosing: <strong id="session-subject">—</strong>
+        Diagnosing: <strong id="session-subject">—</strong><span id="session-cm-badge"></span>
         <span class="operator">Operator: <span id="session-owner">—</span></span>
       </div>
-      <button onclick="openSubjectSelector()">Change</button>
+      <div class="hdr-btns">
+        <button class="cm" onclick="openCMModal()" title="Commercial Mathematician mode">CM</button>
+        <button onclick="openSubjectSelector()">Change</button>
+      </div>
     </div>
-    
+
     <div class="tabs">
       <button class="active" onclick="switchTab('tab-worker', this)">Worker</button>
       <button onclick="switchTab('tab-profiteer', this)">Profiteer</button>
       <button onclick="switchTab('tab-surplus', this)">Surplus</button>
       <button onclick="switchTab('tab-basket', this)">Basket</button>
+      <button onclick="switchTab('tab-state', this)">State</button>
+      <button onclick="switchTab('tab-wtp', this)">Produce</button>
     </div>
 
     <!-- WORKER CALCULATOR -->
@@ -314,9 +333,9 @@
           Worker's Calculator
           <button class="btn-manual" onclick="toggleManual('w-manual')">📖 Manual</button>
         </h2>
-        
-        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">This tab helps a worker diagnose their wages. Calculate your fair wage, then compare it to your actual wage to measure the disproportion.</p>
-        
+
+        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">This tab helps a worker diagnose their wages. Calculate your fair wage, the 20% contribution, the take-home, and the basket constant on take-home, then compare the fair wage to your actual wage to measure the disproportion.</p>
+
         <div class="season-header">
           <h3>Season 1 (The Fair Season)</h3>
           <div class="date-wrapper">
@@ -345,27 +364,33 @@
         </div>
         <label>Current Price (₦)</label>
         <input type="number" id="w-price2" placeholder="e.g. 8250" oninput="calcWorker()">
-        
+
         <div class="divider"></div>
-        
+
         <label style="color:var(--gold); font-weight:bold;">Actual Current Wage (₦)</label>
         <input type="number" id="w-actual" placeholder="e.g. 45000" oninput="calcWorker()">
+
+        <label style="color:var(--muted); font-size:13px;">Standard Basket Cost (₦) — optional, from Basket tab</label>
+        <input type="number" id="w-basket-cost" placeholder="e.g. 266667" oninput="calcWorker()">
 
         <div class="result-box" id="w-result">
           <div>Wage Constant (K<sub>wp</sub>): <strong id="w-constant">0</strong></div>
           <div>Fair Current Wage: <span class="val" id="w-fair">₦0</span></div>
-          <div style="margin-top:8px; border-top:1px solid #333; padding-top:8px;">Diagnosis: <span id="w-disprop" class="val">-</span></div>
+          <div class="line">20% Contribution: <strong id="w-contrib">₦0</strong></div>
+          <div>Take-home (80%): <strong id="w-takehome">₦0</strong></div>
+          <div>Basket Constant on take-home: <strong id="w-kb">—</strong></div>
+          <div class="line">Diagnosis: <span id="w-disprop" class="val">-</span></div>
           <div class="note" id="w-note" style="margin-top:8px;">Enter your actual wage to see the diagnosis.</div>
           <button class="btn-screenshot" id="w-btn" onclick="generateScreenshot('worker')">📸 Save Screenshot</button>
         </div>
 
         <div class="manual-box" id="w-manual">
           <h4>Worker's Guide</h4>
-          <span class="label">1. What are you looking for?</span><p>Your fair wage and the diagnosis of your actual wage. This tab helps a worker diagnose their wages.</p>
-          <span class="label">2. What should you do?</span><p>Select the wage type (per unit or monthly). Describe the reference item. Select the dates for two time frames and enter the numbers when prices changed.</p>
-          <span class="label">3. What should you expect?</span><p>The app speaks your fair wage and tells you whether your actual wage is underpaid (disproportion), overpaid (disproportion), or exactly proportional.</p>
-          <span class="label">4. What do you see?</span><p>The Wage Constant, the Fair Wage, and the Diagnosis.</p>
-          <span class="label">5. What do you do with it?</span><p>Screenshot it and use it as mathematical proof to demand fairness. <strong>Disproportion</strong> means your actual wage is above or below the fair constant. <strong>Proportional</strong> means your actual wage exactly matches the fair constant. Remember: if workers do well, buyers do well, and businesses do well.</p>
+          <span class="label">1. What are you looking for?</span><p>Your fair wage, your 20% contribution, your take-home, and the diagnosis of your actual wage. This tab helps a worker diagnose their wages.</p>
+          <span class="label">2. What should you do?</span><p>Select the wage type (per unit or monthly). Describe the reference item. Select the dates for two time frames and enter the numbers when prices changed. Optionally enter the standard basket cost from the Basket tab to see the Basket Constant on your take-home.</p>
+          <span class="label">3. What should you expect?</span><p>The app speaks your fair wage, the 20% contribution, the take-home, the basket constant, and tells you whether your actual wage is underpaid, overpaid, or exactly proportional.</p>
+          <span class="label">4. What do you see?</span><p>The Wage Constant, the Fair Wage, the 20% contribution, the take-home, the Basket Constant on take-home, and the Diagnosis.</p>
+          <span class="label">5. What do you do with it?</span><p>Screenshot it and use it as mathematical proof to demand fairness. <strong>Disproportion</strong> means your actual wage is above or below the fair constant. <strong>Proportional</strong> means your actual wage exactly matches the fair constant. An actual wage above the constant may be a fair premium, a seniority differential, or a productivity bonus—the constant is a floor, not a ceiling. Remember: if workers do well, buyers do well, and businesses do well.</p>
         </div>
       </div>
     </div>
@@ -377,9 +402,9 @@
           Profiteer's Calculator
           <button class="btn-manual" onclick="toggleManual('p-manual')">📖 Manual</button>
         </h2>
-        
-        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">This tab helps a profiteer diagnose their profits. Calculate your fair profit, then compare it to your actual profit to measure the disproportion.</p>
-        
+
+        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">This tab helps a profiteer diagnose their profits. Calculate your fair profit, then compare it to your actual profit to measure the disproportion. Remember the Profiteer's Paradox: raising price without raising wage destroys the customer.</p>
+
         <div class="season-header">
           <h3>Season 1 (The Fair Season)</h3>
           <div class="date-wrapper">
@@ -408,27 +433,28 @@
         </div>
         <label>Current Cost (₦)</label>
         <input type="number" id="p-cost2" placeholder="e.g. 160000" oninput="calcProfiteer()">
-        
+
         <div class="divider"></div>
-        
+
         <label style="color:var(--gold); font-weight:bold;">Actual Current Profit (₦)</label>
         <input type="number" id="p-actual" placeholder="e.g. 40000" oninput="calcProfiteer()">
 
         <div class="result-box" id="p-result">
           <div>Profit Constant (K<sub>cp</sub>): <strong id="p-constant">0</strong></div>
           <div>Fair Current Profit: <span class="val" id="p-fair">₦0</span></div>
-          <div style="margin-top:8px; border-top:1px solid #333; padding-top:8px;">Diagnosis: <span id="p-disprop" class="val">-</span></div>
+          <div>Fair Current Price (Cost + Fair Profit): <strong id="p-price">₦0</strong></div>
+          <div class="line">Diagnosis: <span id="p-disprop" class="val">-</span></div>
           <div class="note" id="p-note" style="margin-top:8px;">Enter your actual profit to see the diagnosis.</div>
           <button class="btn-screenshot" id="p-btn" onclick="generateScreenshot('profiteer')">📸 Save Screenshot</button>
         </div>
 
         <div class="manual-box" id="p-manual">
           <h4>Profiteer's Guide</h4>
-          <span class="label">1. What are you looking for?</span><p>Your fair profit and the diagnosis of your actual profit. This tab helps a profiteer diagnose their profits.</p>
+          <span class="label">1. What are you looking for?</span><p>Your fair profit, the fair price (cost plus fair profit), and the diagnosis of your actual profit. This tab helps a profiteer diagnose their profits.</p>
           <span class="label">2. What should you do?</span><p>Select the profit type (per unit or monthly). Describe the reference item. Select the dates for two time frames and enter cost/profit data when your costs changed.</p>
-          <span class="label">3. What should you expect?</span><p>The app speaks your fair profit and tells you whether your actual profit is underprofit (disproportion), overprofit (disproportion), or exactly proportional.</p>
-          <span class="label">4. What do you see?</span><p>The Profit Constant, the Fair Profit, and the Diagnosis.</p>
-          <span class="label">5. What do you do with it?</span><p>Use it to adjust prices fairly. <strong>Disproportion</strong> means your actual profit is above or below the fair constant. <strong>Proportional</strong> means your actual profit exactly matches the fair constant. If overprofiting, increase worker wages. Remember: when workers and buyers do well, businesses do well.</p>
+          <span class="label">3. What should you expect?</span><p>The app speaks your fair profit, the fair price, and tells you whether your actual profit is underprofit, overprofit, or exactly proportional.</p>
+          <span class="label">4. What do you see?</span><p>The Profit Constant, the Fair Profit, the Fair Price, and the Diagnosis.</p>
+          <span class="label">5. What do you do with it?</span><p>Use it to adjust prices fairly. <strong>Disproportion</strong> means your actual profit is above or below the fair constant. <strong>Proportional</strong> means your actual profit exactly matches the fair constant. If overprofiting, increase worker wages. Remember: when workers and buyers do well, businesses do well. The number order is Cost → Profit → Price → Wage → 20%.</p>
         </div>
       </div>
     </div>
@@ -440,9 +466,9 @@
           Two-Season Surplus Test
           <button class="btn-manual" onclick="toggleManual('s-manual')">📖 Manual</button>
         </h2>
-        
-        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">Compare the profit-wage surplus between two seasons. The app generates the Surplus Constant automatically.</p>
-        
+
+        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">Compare the profit-wage surplus between two seasons. The app generates the Surplus Constant automatically. A Surplus Constant greater than 1.0 means the business has capacity to raise wages.</p>
+
         <div class="season-header">
           <h3>Season 1 (The Fair Season)</h3>
           <div class="date-wrapper">
@@ -470,7 +496,7 @@
         <div class="result-box" id="s-result">
           <div>Surplus 1 (Profit - Wage): <strong id="s-surplus1">₦0</strong></div>
           <div>Surplus 2 (Profit - Wage): <strong id="s-surplus2">₦0</strong></div>
-          <div style="margin-top:8px; border-top:1px solid #333; padding-top:8px;">Surplus Constant (S2 / S1): <strong id="s-constant" style="color:var(--blue); font-size:16px;">0</strong></div>
+          <div class="line">Surplus Constant (S2 / S1): <strong id="s-constant" style="color:var(--blue); font-size:16px;">0</strong></div>
           <div style="margin-top:8px;">Diagnosis: <span id="s-diagnosis" class="val">-</span></div>
           <div class="note" id="s-note" style="margin-top:8px;"></div>
           <button class="btn-screenshot" id="s-btn" onclick="generateScreenshot('surplus')">📸 Save Screenshot</button>
@@ -487,16 +513,16 @@
       </div>
     </div>
 
-    <!-- SHOPPING BASKET (FLEXIBLE) -->
+    <!-- SHOPPING BASKET -->
     <div id="tab-basket" class="tab-content">
       <div class="card">
         <h2>
           Shopping Basket Tracker
           <button class="btn-manual" onclick="toggleManual('b-manual')">📖 Manual</button>
         </h2>
-        
-        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">Track the cost of your monthly staples against your wage to measure your real purchasing power. Add as many items as you need.</p>
-        
+
+        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">Track the cost of your monthly staples against your wage to measure your real purchasing power. Add as many items as you need. Lock the basket to make it the standard reference basket for the national Wage Constant.</p>
+
         <div class="season-header">
           <h3>Time Frame</h3>
           <div class="date-wrapper">
@@ -504,11 +530,11 @@
             <span class="date-placeholder">Select Month</span>
           </div>
         </div>
-        
+
         <label>Basket Items (add as many as you need)</label>
         <div id="basket-items-container"></div>
         <button class="btn-add-item" onclick="onAddItemClick()">+ Add Another Item</button>
-        
+
         <h3 style="color:var(--gold); font-size:15px; margin-top:20px;">Your Wage</h3>
         <label>Current Monthly Wage (₦)</label>
         <input type="number" id="b-wage" placeholder="e.g. 70000" oninput="calcBasket()">
@@ -517,16 +543,225 @@
           <div>Total Basket Cost: <strong id="b-total">₦0</strong></div>
           <div>Basket Ratio (Wage / Basket): <span class="val" id="b-ratio">0</span></div>
           <div class="note" id="b-note" style="margin-top:8px;"></div>
+          <div class="line">
+            <button class="btn-screenshot" style="background:var(--purple); margin-top:8px;" onclick="lockStandardBasket()">🔒 Lock as Standard Reference Basket</button>
+            <div class="note" id="b-locked" style="margin-top:6px;"></div>
+          </div>
           <button class="btn-screenshot" id="b-btn" onclick="generateScreenshot('basket')">📸 Save Screenshot</button>
         </div>
 
         <div class="manual-box" id="b-manual">
           <h4>Shopping Basket Guide</h4>
-          <span class="label">1. What are you looking for?</span><p>Your real purchasing power. Can you afford your basic staples?</p>
-          <span class="label">2. What should you do?</span><p>Select the time frame, add every item in your monthly basket with its price, and enter your wage.</p>
+          <span class="label">1. What are you looking for?</span><p>Your real purchasing power. Can you afford your basic staples? And a standard reference basket that the national Wage Constant can use.</p>
+          <span class="label">2. What should you do?</span><p>Select the time frame, add every item in your monthly basket with its price, and enter your wage. Lock the basket if it is the standard national basket.</p>
           <span class="label">3. What should you expect?</span><p>The app sums your basket, divides your wage by the total, and speaks a warning if the ratio is too low.</p>
-          <span class="label">4. What do you see?</span><p>The total basket cost, the ratio, and a color-coded message.</p>
+          <span class="label">4. What do you see?</span><p>The total basket cost, the ratio, and a color-coded message. If locked, the standard basket cost is stored and can be used in the Worker tab.</p>
           <span class="label">5. What do you do with it?</span><p>If the ratio is low, use the Worker Calculator to demand fairness. When buyers do well, businesses do well.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATE REVENUE -->
+    <div id="tab-state" class="tab-content">
+      <div class="card">
+        <h2>
+          State Revenue Calculator
+          <button class="btn-manual" onclick="toggleManual('st-manual')">📖 Manual</button>
+        </h2>
+
+        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">Compute the 20% contribution across the formalized workforce and compare it to the borrowing plan and the debt service. This is the bridge between the FAIR Manual and the Internal Revenue Model.</p>
+
+        <label>Number of Formalized Workers</label>
+        <input type="number" id="st-workers" placeholder="e.g. 25000000" oninput="calcState()">
+        <label>Fair Monthly Wage (₦)</label>
+        <input type="number" id="st-wage" placeholder="e.g. 500000" oninput="calcState()">
+        <label>Contribution Rate (%)</label>
+        <input type="number" id="st-rate" value="20" oninput="calcState()">
+
+        <div class="divider"></div>
+
+        <label>Planned New Borrowing (₦) — 2026 plan</label>
+        <input type="number" id="st-borrow" placeholder="e.g. 29200000000000" oninput="calcState()">
+        <label>Debt Service (₦) — original 2026 budget</label>
+        <input type="number" id="st-service" placeholder="e.g. 15810000000000" oninput="calcState()">
+
+        <div class="result-box" id="st-result">
+          <div>Monthly Revenue: <strong id="st-monthly">₦0</strong></div>
+          <div>Annual Revenue (× 12): <span class="val" id="st-annual">₦0</span></div>
+          <div class="line">Per-worker Contribution: <strong id="st-perworker">₦0</strong></div>
+          <div>Coverage of New Borrowing: <strong id="st-cover-borrow">—</strong></div>
+          <div>Coverage of Debt Service: <strong id="st-cover-service">—</strong></div>
+          <div>Net Fiscal Space (Revenue − Service): <span class="neutral" id="st-net">₦0</span></div>
+          <div class="note" id="st-note" style="margin-top:8px;"></div>
+          <button class="btn-screenshot" id="st-btn" onclick="generateScreenshot('state')">📸 Save Screenshot</button>
+        </div>
+
+        <div class="manual-box" id="st-manual">
+          <h4>State Revenue Guide</h4>
+          <span class="label">1. What are you looking for?</span><p>The annual revenue from the 20% contribution and whether it replaces new borrowing and covers debt service.</p>
+          <span class="label">2. What should you do?</span><p>Enter the number of formalized workers, the fair monthly wage, the contribution rate, the planned new borrowing, and the debt service.</p>
+          <span class="label">3. What should you expect?</span><p>The app multiplies workers × wage × rate × 12, compares it to new borrowing and debt service, and shows the net fiscal space.</p>
+          <span class="label">4. What do you see?</span><p>Monthly revenue, annual revenue, per-worker contribution, coverage of new borrowing, coverage of debt service, and net fiscal space.</p>
+          <span class="label">5. What do you do with it?</span><p>The honest claim is: the equation replaces new borrowing and covers a share of debt service, leaving net fiscal space. Use the screenshot as the fiscal proof. The equation earns more than new borrowing. It does not earn more than the entire debt stock. State the claim precisely.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORKER-TO-PRODUCER -->
+    <div id="tab-wtp" class="tab-content">
+      <div class="card">
+        <h2>
+          Worker-to-Producer Project
+          <button class="btn-manual" onclick="toggleManual('wtp-manual')">📖 Manual</button>
+        </h2>
+
+        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">The worker becomes a producer. See the import. Name the problem. Form the team. Invest in the pool. Buy the shares. Earn the dividend. The worker who owns is the worker who is free.</p>
+
+        <div class="tabs" style="margin-bottom:12px;">
+          <button class="active" onclick="switchWtpTab('wtp-projects', this)">Projects</button>
+          <button onclick="switchWtpTab('wtp-invest', this)">My Investment</button>
+          <button onclick="switchWtpTab('wtp-pool', this)">Pool</button>
+          <button onclick="switchWtpTab('wtp-metrics', this)">Metrics</button>
+        </div>
+
+        <!-- SUB-TAB 1: PROJECTS -->
+        <div id="wtp-projects" class="tab-content active">
+          <label>Project Type</label>
+          <select id="wtp-type">
+            <option value="substitute">Substitute — replaces an imported product</option>
+            <option value="novel">Novel — solves a problem no import solves</option>
+          </select>
+
+          <label>Problem (the import or the unsolved need)</label>
+          <input type="text" id="wtp-problem" placeholder="e.g. Imported rice, 50kg bag">
+
+          <label>Product (the substitute or the novel product)</label>
+          <input type="text" id="wtp-product" placeholder="e.g. Local rice, 50kg bag">
+
+          <div class="season-header"><h3>The Team</h3></div>
+          <label>Originator</label>
+          <input type="text" id="wtp-originator" placeholder="Name of the worker who saw">
+          <label>Builder</label>
+          <input type="text" id="wtp-builder" placeholder="Name or team">
+          <label>Operator</label>
+          <input type="text" id="wtp-operator" placeholder="Name or team">
+          <label>Distributor</label>
+          <input type="text" id="wtp-distributor" placeholder="Name or team">
+          <label>Steward (Commercial Mathematician)</label>
+          <input type="text" id="wtp-steward" placeholder="CM name and license">
+
+          <div class="season-header"><h3>The Budget</h3></div>
+          <label>Total Budget (₦)</label>
+          <input type="number" id="wtp-budget" placeholder="e.g. 50000000" oninput="calcWtp()">
+          <label>Salary Line (₦) — the fair wage for the team</label>
+          <input type="number" id="wtp-salary" placeholder="e.g. 20000000" oninput="calcWtp()">
+          <label>Production Line (₦)</label>
+          <input type="number" id="wtp-production" placeholder="e.g. 20000000" oninput="calcWtp()">
+          <label>Distribution Line (₦)</label>
+          <input type="number" id="wtp-distribution" placeholder="e.g. 5000000" oninput="calcWtp()">
+          <label>Audit Line (₦) — the steward's fee</label>
+          <input type="number" id="wtp-audit" placeholder="e.g. 2000000" oninput="calcWtp()">
+          <label>Reserve Line (₦)</label>
+          <input type="number" id="wtp-reserve" placeholder="e.g. 3000000" oninput="calcWtp()">
+
+          <div class="season-header"><h3>The Offer</h3></div>
+          <label>Offer Period (days)</label>
+          <input type="number" id="wtp-period" placeholder="e.g. 90" oninput="calcWtp()">
+          <label>Projected Distributable Profit (₦)</label>
+          <input type="number" id="wtp-profit" placeholder="e.g. 15000000" oninput="calcWtp()">
+          <label>Projected Total Shares</label>
+          <input type="number" id="wtp-shares" placeholder="e.g. 50000000" oninput="calcWtp()">
+
+          <div class="result-box" id="wtp-result">
+            <div>Project Type: <strong id="wtp-r-type">—</strong></div>
+            <div>Total Budget: <strong id="wtp-r-budget">₦0</strong></div>
+            <div class="line">Budget Check: <span id="wtp-r-check" class="val">-</span></div>
+            <div>Salary % of Budget: <strong id="wtp-r-salarypct">0%</strong></div>
+            <div>Audit Fee % of Budget: <strong id="wtp-r-auditpct">0%</strong></div>
+            <div class="line">Projected Dividend per Share: <strong id="wtp-r-dps">₦0</strong></div>
+            <div>Funding Threshold: <strong id="wtp-r-threshold">₦0</strong></div>
+            <div class="note" id="wtp-r-note" style="margin-top:8px;"></div>
+            <button class="btn-screenshot" id="wtp-btn" onclick="generateScreenshot('wtp')">📸 Save Screenshot</button>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: MY INVESTMENT -->
+        <div id="wtp-invest" class="tab-content">
+          <label>Project Name</label>
+          <input type="text" id="wtp-inv-project" placeholder="e.g. Local Rice Project">
+          <label>My Shares</label>
+          <input type="number" id="wtp-inv-shares" placeholder="e.g. 100000" oninput="calcWtpInvest()">
+          <label>Dividend per Share (₦)</label>
+          <input type="number" id="wtp-inv-dps" placeholder="e.g. 0.30" oninput="calcWtpInvest()">
+          <label>My Take-home Wage (₦)</label>
+          <input type="number" id="wtp-inv-wage" placeholder="e.g. 400000" oninput="calcWtpInvest()">
+          <label>Basket Cost (₦)</label>
+          <input type="number" id="wtp-inv-basket" placeholder="e.g. 266667" oninput="calcWtpInvest()">
+
+          <div class="result-box" id="wtp-inv-result">
+            <div>My Dividend: <span class="val" id="wtp-inv-div">₦0</span></div>
+            <div>Total Income (Take-home + Dividend): <strong id="wtp-inv-total">₦0</strong></div>
+            <div class="line">Basket Constant on Total Income: <strong id="wtp-inv-kb">—</strong></div>
+            <div class="note" id="wtp-inv-note" style="margin-top:8px;"></div>
+            <button class="btn-screenshot" onclick="generateScreenshot('wtpInvest')">📸 Save Screenshot</button>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 3: POOL -->
+        <div id="wtp-pool" class="tab-content">
+          <label>My Monthly Take-home (₦)</label>
+          <input type="number" id="wtp-pool-takehome" placeholder="e.g. 400000" oninput="calcWtpPool()">
+          <label>Pool Contribution Rate (%)</label>
+          <input type="number" id="wtp-pool-rate" value="5" oninput="calcWtpPool()">
+          <label>Current Pool Balance (₦)</label>
+          <input type="number" id="wtp-pool-balance" placeholder="e.g. 250000" oninput="calcWtpPool()">
+
+          <div class="result-box" id="wtp-pool-result">
+            <div>Monthly Contribution: <strong id="wtp-pool-monthly">₦0</strong></div>
+            <div>Annual Contribution: <span class="val" id="wtp-pool-annual">₦0</span></div>
+            <div class="line">Pool Balance: <strong id="wtp-pool-bal">₦0</strong></div>
+            <div class="note" id="wtp-pool-note" style="margin-top:8px;"></div>
+            <button class="btn-screenshot" onclick="generateScreenshot('wtpPool')">📸 Save Screenshot</button>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 4: METRICS -->
+        <div id="wtp-metrics" class="tab-content">
+          <label>Fair Wage Compliance (1 = yes, 0 = no)</label>
+          <input type="number" id="wtp-m1" min="0" max="1" placeholder="1" oninput="calcWtpMetrics()">
+          <label>Profit Constant (K_cp = Profit ÷ Cost)</label>
+          <input type="number" id="wtp-m2" placeholder="e.g. 0.20" oninput="calcWtpMetrics()">
+          <label>Surplus Constant (S2 ÷ S1)</label>
+          <input type="number" id="wtp-m3" placeholder="e.g. 1.25" oninput="calcWtpMetrics()">
+          <label>Basket Effect (change in Basket Constant, e.g. +0.15)</label>
+          <input type="number" id="wtp-m4" placeholder="e.g. 0.15" oninput="calcWtpMetrics()">
+          <label>Dividend per Share (₦)</label>
+          <input type="number" id="wtp-m5" placeholder="e.g. 0.30" oninput="calcWtpMetrics()">
+          <label>Fair-Wage Jobs Created</label>
+          <input type="number" id="wtp-m6" placeholder="e.g. 25" oninput="calcWtpMetrics()">
+          <label>Export Revenue (₦)</label>
+          <input type="number" id="wtp-m7" placeholder="e.g. 10000000" oninput="calcWtpMetrics()">
+
+          <div class="result-box" id="wtp-metrics-result">
+            <div>1. Fair Wage Compliance: <strong id="wtp-rm1">—</strong></div>
+            <div>2. Profit Constant: <strong id="wtp-rm2">—</strong></div>
+            <div>3. Surplus Constant: <strong id="wtp-rm3">—</strong></div>
+            <div>4. Basket Effect: <strong id="wtp-rm4">—</strong></div>
+            <div>5. Dividend per Share: <strong id="wtp-rm5">—</strong></div>
+            <div>6. Fair-Wage Jobs: <strong id="wtp-rm6">—</strong></div>
+            <div>7. Export Revenue: <strong id="wtp-rm7">—</strong></div>
+            <div class="line">Overall: <span id="wtp-rm-all" class="val">—</span></div>
+            <button class="btn-screenshot" onclick="generateScreenshot('wtpMetrics')">📸 Save Screenshot</button>
+          </div>
+        </div>
+
+        <div class="manual-box" id="wtp-manual">
+          <h4>Worker-to-Producer Guide</h4>
+          <span class="label">1. What are you looking for?</span><p>The project, the team, the budget, the offer, your investment, the pool, the seven metrics, and the dividend. This tab turns the worker into a producer.</p>
+          <span class="label">2. What should you do?</span><p>On the Projects tab, state the problem and the product, name the team, set the budget and the offer. On My Investment, enter your shares and the dividend per share to see your total income and the Basket Constant on total income. On Pool, set your contribution rate. On Metrics, enter the seven metrics.</p>
+          <span class="label">3. What should you expect?</span><p>The app checks the budget, computes the dividend per share, computes your total income, and checks the seven metrics.</p>
+          <span class="label">4. What do you see?</span><p>The budget check, the salary and audit percentages, the projected dividend per share, your dividend, your total income, the Basket Constant on total income, and the metrics verdict.</p>
+          <span class="label">5. What do you do with it?</span><p>If the budget check passes and the metrics pass, the project is ready for the steward's audit. The steward is the Commercial Mathematician. The steward certifies. The workers invest. The workers own. The workers earn the dividend. The worker who owns is the worker who is free.</p>
         </div>
       </div>
     </div>
@@ -534,7 +769,7 @@
   </div> <!-- End App View -->
 </div>
 
-<!-- OPERATOR MODAL (First Time Only) -->
+<!-- OPERATOR MODAL -->
 <div class="modal-overlay" id="owner-modal">
   <div class="modal-box">
     <h3>Welcome to FAIR PW</h3>
@@ -565,15 +800,34 @@
   </div>
 </div>
 
+<!-- CM MODAL -->
+<div class="modal-overlay" id="cm-modal">
+  <div class="modal-box">
+    <h3>Commercial Mathematician</h3>
+    <p>The tool is universal and free. The CM is the premium professional who uses it on behalf of an organization—verifying the constants, auditing the surplus, and stamping the certification.</p>
+    <label>CM Name (required)</label>
+    <input type="text" id="cm-name" placeholder="Your name" autocomplete="off">
+    <label>CM License Number (required)</label>
+    <input type="text" id="cm-license" placeholder="e.g. CM-2026-0001" autocomplete="off">
+    <label>Organization (optional)</label>
+    <input type="text" id="cm-org" placeholder="e.g. Lagos Chamber of Commerce" autocomplete="off">
+    <p style="font-size:11px; color:var(--muted); margin-top:4px;">Stored only on your phone. The certification is logged locally.</p>
+    <button class="btn-modal purple" onclick="saveCM()">Activate CM Mode →</button>
+    <button class="btn-modal ghost" onclick="closeCMModal()">Cancel</button>
+  </div>
+</div>
+
 <!-- HIDDEN TEMPLATE FOR SCREENSHOT GENERATION -->
 <div id="screenshot-template">
   <h2>FAIR PW REPORT</h2>
   <div class="meta" id="ss-meta"></div>
-  
+
   <div class="data-section" id="ss-data"></div>
-  
+
   <div class="results" id="ss-results"></div>
-  
+
+  <div id="ss-cert"></div>
+
   <div class="footer">
     Generated securely via FAIR PW (The Economic Vessel).<br>
     This mathematical proof confirms the Proportionality Constant.<br>
@@ -600,22 +854,33 @@
 </div>
 <!-- ===== END TEMPORARY INSTALL BUTTON ===== -->
 <script>
-  /* ================= DUAL-PROFILE STORAGE ================= */
+  /* ================= STORAGE ================= */
   const OWNER_KEY = "fair_owner_v1";
   const SUBJECT_KEY = "fair_subject_v1";
+  const CM_KEY = "fair_cm_v1";
+  const BASKET_KEY = "fair_standard_basket_v1";
   let owner = null;
   let subject = null;
+  let cm = null;
 
   function loadOwner() { try { owner = JSON.parse(localStorage.getItem(OWNER_KEY) || "null"); } catch(e) { owner = null; } }
   function saveOwnerData() { try { localStorage.setItem(OWNER_KEY, JSON.stringify(owner)); } catch(e) {} }
   function loadSubject() { try { subject = JSON.parse(localStorage.getItem(SUBJECT_KEY) || "null"); } catch(e) { subject = null; } }
   function saveSubjectData() { try { localStorage.setItem(SUBJECT_KEY, JSON.stringify(subject)); } catch(e) {} }
+  function loadCM() { try { cm = JSON.parse(localStorage.getItem(CM_KEY) || "null"); } catch(e) { cm = null; } }
+  function saveCMData() { try { localStorage.setItem(CM_KEY, JSON.stringify(cm)); } catch(e) {} }
+  function loadStandardBasket() { try { return JSON.parse(localStorage.getItem(BASKET_KEY) || "null"); } catch(e) { return null; } }
+  function saveStandardBasket(b) { try { localStorage.setItem(BASKET_KEY, JSON.stringify(b)); } catch(e) {} }
 
   function subjPrefix() { return subject && subject.name ? subject.name + ", " : ""; }
   function subjName() { return subject && subject.name ? subject.name : "Not specified"; }
   function subjPhone() { return subject ? (subject.phone || "Not provided") : "Not provided"; }
   function ownerName() { return owner && owner.name ? owner.name : "Not specified"; }
   function ownerPhone() { return owner ? (owner.phone || "Not provided") : "Not provided"; }
+  function cmName() { return cm && cm.name ? cm.name : ""; }
+  function cmLicense() { return cm && cm.license ? cm.license : ""; }
+  function cmOrg() { return cm && cm.org ? cm.org : ""; }
+  function isCM() { return !!(cm && cm.name && cm.license); }
 
   /* ================= SPEECH ================= */
   function speak(text) {
@@ -681,6 +946,34 @@
   function updateSessionHeader() {
     document.getElementById('session-subject').innerText = subject ? subject.name : "—";
     document.getElementById('session-owner').innerText = owner ? owner.name : "—";
+    const badge = document.getElementById('session-cm-badge');
+    if (isCM()) {
+      badge.innerHTML = '<span class="cm-badge">CM · ' + cmLicense() + '</span>';
+    } else {
+      badge.innerHTML = '';
+    }
+  }
+
+  /* ================= CM MODE ================= */
+  function openCMModal() {
+    document.getElementById('cm-modal').classList.add('active');
+    if (cm) {
+      document.getElementById('cm-name').value = cm.name || '';
+      document.getElementById('cm-license').value = cm.license || '';
+      document.getElementById('cm-org').value = cm.org || '';
+    }
+  }
+  function closeCMModal() { document.getElementById('cm-modal').classList.remove('active'); }
+  function saveCM() {
+    const name = document.getElementById('cm-name').value.trim();
+    const license = document.getElementById('cm-license').value.trim();
+    const org = document.getElementById('cm-org').value.trim();
+    if (!name || !license) { alert("CM name and license number are required."); return; }
+    cm = { name, license, org };
+    saveCMData();
+    closeCMModal();
+    updateSessionHeader();
+    speak("Commercial Mathematician mode active. " + name + ", license " + license + ". Your certification stamp will be applied to screenshots.");
   }
 
   /* ================= LANDING / APP OPEN ================= */
@@ -724,8 +1017,11 @@
   }
 
   function switchTab(tabId, btn) {
-    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-    document.querySelectorAll('.tabs button').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('#app-view > .tabs, #app-view > .tab-content').forEach(el => {
+      if (el.classList.contains('tab-content')) el.classList.remove('active');
+    });
+    document.querySelectorAll('#app-view > .tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('#app-view > .tabs button').forEach(el => el.classList.remove('active'));
     document.getElementById(tabId).classList.add('active');
     btn.classList.add('active');
     clearPendingResult();
@@ -735,10 +1031,17 @@
   function naira(val) {
     return "₦" + Number(val).toLocaleString('en-NG', { maximumFractionDigits: 2 });
   }
+  function nairaShort(val) {
+    const n = Number(val);
+    if (Math.abs(n) >= 1e12) return "₦" + (n / 1e12).toFixed(2) + " trillion";
+    if (Math.abs(n) >= 1e9) return "₦" + (n / 1e9).toFixed(2) + " billion";
+    if (Math.abs(n) >= 1e6) return "₦" + (n / 1e6).toFixed(2) + " million";
+    return "₦" + n.toLocaleString('en-NG', { maximumFractionDigits: 0 });
+  }
 
   /* ================= BASKET ================= */
   let basketSeq = 0;
-  function addBasketItem() {
+  function addBasketItem(name, price) {
     const container = document.getElementById('basket-items-container');
     const n = ++basketSeq;
     const row = document.createElement('div');
@@ -749,6 +1052,8 @@
       <button class="btn-remove" onclick="removeBasketItem(this)">✕</button>
     `;
     container.appendChild(row);
+    if (name) row.querySelector('.basket-item-name').value = name;
+    if (price) row.querySelector('.basket-item-price').value = price;
   }
 
   function removeBasketItem(btn) {
@@ -774,10 +1079,28 @@
     return items;
   }
 
+  function lockStandardBasket() {
+    const items = getBasketItems();
+    const total = items.reduce((sum, item) => sum + item.price, 0);
+    if (total <= 0) { alert("Add at least one priced item before locking."); return; }
+    const basket = { items, total, lockedAt: new Date().toISOString() };
+    saveStandardBasket(basket);
+    document.getElementById('b-locked').innerText = "Standard basket locked: " + naira(total) + " (" + items.length + " items). This cost is now available in the Worker tab.";
+    document.getElementById('w-basket-cost').value = total;
+    calcWorker();
+    speak("Standard reference basket locked at " + total.toLocaleString('en-NG', {maximumFractionDigits: 0}) + " Naira. This is now the national reference basket cost.");
+  }
+
   window.addEventListener('DOMContentLoaded', () => {
     addBasketItem();
     loadOwner();
     loadSubject();
+    loadCM();
+    const sb = loadStandardBasket();
+    if (sb) {
+      document.getElementById('b-locked').innerText = "Standard basket loaded: " + naira(sb.total) + " (" + sb.items.length + " items).";
+      document.getElementById('w-basket-cost').value = sb.total;
+    }
     initGuide();
   });
 
@@ -787,16 +1110,31 @@
     const p1 = parseFloat(document.getElementById('w-price1').value);
     const p2 = parseFloat(document.getElementById('w-price2').value);
     const actual = parseFloat(document.getElementById('w-actual').value);
+    const basketCost = parseFloat(document.getElementById('w-basket-cost').value);
 
     if (w1 && p1 && p2) {
       const kwp = w1 / p1;
       const fairWage = kwp * p2;
+      const contrib = fairWage * 0.20;
+      const takehome = fairWage * 0.80;
       document.getElementById('w-constant').innerText = kwp.toFixed(4);
       document.getElementById('w-fair').innerText = naira(fairWage);
-      
+      document.getElementById('w-contrib').innerText = naira(contrib);
+      document.getElementById('w-takehome').innerText = naira(takehome);
+
+      const kbEl = document.getElementById('w-kb');
+      if (basketCost && basketCost > 0) {
+        const kb = takehome / basketCost;
+        kbEl.innerText = kb.toFixed(2);
+        kbEl.className = kb >= 1.5 ? "val" : (kb >= 1.0 ? "neutral" : "warn");
+      } else {
+        kbEl.innerText = "— (enter basket cost)";
+        kbEl.className = "";
+      }
+
       const diagEl = document.getElementById('w-disprop');
       const noteEl = document.getElementById('w-note');
-      
+
       if (!isNaN(actual)) {
         const gap = fairWage - actual;
         if (gap > 0) {
@@ -804,19 +1142,19 @@
           diagEl.className = "warn";
           noteEl.innerText = "Your actual wage is below the fair constant. This is wage disproportion. Your employer is underpaying you.";
           noteEl.style.color = "var(--no)";
-          speakResult(`${subjPrefix()}fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: underpaid. This is disproportion. Your actual wage is below the fair constant by ${gap.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
+          speakResult(`${subjPrefix()}fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. 20 percent contribution is ${contrib.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Take-home is ${takehome.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: underpaid. This is disproportion. Your actual wage is below the fair constant by ${gap.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
         } else if (gap < 0) {
-          diagEl.innerText = "OVERPAID — DISPROPORTION (" + naira(Math.abs(gap)) + ")";
-          diagEl.className = "warn";
-          noteEl.innerText = "Your actual wage is above the fair constant. This is wage disproportion. Your employer is overpaying you.";
-          noteEl.style.color = "var(--no)";
-          speakResult(`${subjPrefix()}fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: overpaid. This is disproportion. Your actual wage is above the fair constant by ${Math.abs(gap).toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
+          diagEl.innerText = "ABOVE CONSTANT (" + naira(Math.abs(gap)) + ")";
+          diagEl.className = "neutral";
+          noteEl.innerText = "Your actual wage is above the fair constant. This may be a fair premium, a seniority differential, or a productivity bonus. The constant is a floor, not a ceiling.";
+          noteEl.style.color = "var(--blue)";
+          speakResult(`${subjPrefix()}fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. 20 percent contribution is ${contrib.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Take-home is ${takehome.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Your actual wage is above the fair constant by ${Math.abs(gap).toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. This may be a fair premium, a seniority differential, or a productivity bonus. The constant is a floor, not a ceiling.`);
         } else {
           diagEl.innerText = "PROPORTIONAL (Exact Match)";
           diagEl.className = "val";
           noteEl.innerText = "Your actual wage exactly matches the fair constant. No disproportion.";
           noteEl.style.color = "var(--ok)";
-          speakResult(`${subjPrefix()}fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: proportional. Your actual wage exactly matches the fair constant.`);
+          speakResult(`${subjPrefix()}fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. 20 percent contribution is ${contrib.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Take-home is ${takehome.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: proportional. Your actual wage exactly matches the fair constant.`);
         }
       } else {
         diagEl.innerText = "-";
@@ -839,32 +1177,34 @@
     if (pr1 && c1 && c2) {
       const kcp = pr1 / c1;
       const fairProfit = kcp * c2;
+      const fairPrice = c2 + fairProfit;
       document.getElementById('p-constant').innerText = kcp.toFixed(4);
       document.getElementById('p-fair').innerText = naira(fairProfit);
-      
+      document.getElementById('p-price').innerText = naira(fairPrice);
+
       const diagEl = document.getElementById('p-disprop');
       const noteEl = document.getElementById('p-note');
-      
+
       if (!isNaN(actual)) {
         const gap = actual - fairProfit;
         if (gap > 0) {
           diagEl.innerText = "OVERPROFIT — DISPROPORTION (" + naira(gap) + ")";
           diagEl.className = "warn";
-          noteEl.innerText = "Your actual profit is above the fair constant. This is profit disproportion. You are taking more than the fair share.";
+          noteEl.innerText = "Your actual profit is above the fair constant. This is profit disproportion. You are taking more than the fair share. Remember: raising price without raising wage destroys the customer.";
           noteEl.style.color = "var(--no)";
-          speakResult(`${subjPrefix()}fair profit is ${fairProfit.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: overprofit. This is disproportion. Your actual profit is above the fair constant by ${gap.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
+          speakResult(`${subjPrefix()}fair profit is ${fairProfit.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Fair price is ${fairPrice.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: overprofit. This is disproportion. Your actual profit is above the fair constant by ${gap.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Remember, raising price without raising wage destroys the customer.`);
         } else if (gap < 0) {
           diagEl.innerText = "UNDERPROFIT — DISPROPORTION (" + naira(Math.abs(gap)) + ")";
           diagEl.className = "warn";
           noteEl.innerText = "Your actual profit is below the fair constant. This is profit disproportion. You are taking less than the fair share.";
           noteEl.style.color = "var(--no)";
-          speakResult(`${subjPrefix()}fair profit is ${fairProfit.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: underprofit. This is disproportion. Your actual profit is below the fair constant by ${Math.abs(gap).toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
+          speakResult(`${subjPrefix()}fair profit is ${fairProfit.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Fair price is ${fairPrice.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: underprofit. This is disproportion. Your actual profit is below the fair constant by ${Math.abs(gap).toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
         } else {
           diagEl.innerText = "PROPORTIONAL (Exact Match)";
           diagEl.className = "val";
           noteEl.innerText = "Your actual profit exactly matches the fair constant. No disproportion.";
           noteEl.style.color = "var(--ok)";
-          speakResult(`${subjPrefix()}fair profit is ${fairProfit.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: proportional. Your actual profit exactly matches the fair constant.`);
+          speakResult(`${subjPrefix()}fair profit is ${fairProfit.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Fair price is ${fairPrice.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: proportional. Your actual profit exactly matches the fair constant.`);
         }
       } else {
         diagEl.innerText = "-";
@@ -887,31 +1227,39 @@
     if (pr1 && w1 && pr2 && w2) {
       const surplus1 = pr1 - w1;
       const surplus2 = pr2 - w2;
-      
+
       document.getElementById('s-surplus1').innerText = naira(surplus1);
       document.getElementById('s-surplus2').innerText = naira(surplus2);
-      
+
+      if (surplus1 === 0) {
+        document.getElementById('s-constant').innerText = "—";
+        document.getElementById('s-diagnosis').innerText = "CANNOT DIVIDE BY ZERO";
+        document.getElementById('s-diagnosis').className = "warn";
+        document.getElementById('s-note').innerText = "Season 1 surplus is zero. Enter a Season 1 surplus greater than zero.";
+        document.getElementById('s-result').classList.add('active');
+        return;
+      }
       const constant = surplus2 / surplus1;
       document.getElementById('s-constant').innerText = constant.toFixed(2);
 
       const diagEl = document.getElementById('s-diagnosis');
       const noteEl = document.getElementById('s-note');
       let speechText = "";
-      
+
       if (surplus2 > surplus1) {
-        diagEl.innerText = "SURPLUS DETECTED (Season 2 > Season 1)"; 
+        diagEl.innerText = "SURPLUS DETECTED (Season 2 > Season 1)";
         diagEl.className = "val";
-        noteEl.innerText = `The Surplus Constant is ${constant.toFixed(2)}. The business captured more. You have the capacity to increase worker wages.`; 
+        noteEl.innerText = `The Surplus Constant is ${constant.toFixed(2)}. The business captured more. You have the capacity to increase worker wages.`;
         noteEl.style.color = "var(--ok)";
         speechText = `Surplus detected. The Surplus Constant is ${constant.toFixed(2)}. The business has the capacity to increase worker wages.`;
       } else {
-        diagEl.innerText = "DEFICIT DETECTED (Season 2 <= Season 1)"; 
+        diagEl.innerText = "DEFICIT DETECTED (Season 2 <= Season 1)";
         diagEl.className = "warn";
-        noteEl.innerText = `The Surplus Constant is ${constant.toFixed(2)}. There is no surplus. Check the wage constant to ensure fairness.`; 
+        noteEl.innerText = `The Surplus Constant is ${constant.toFixed(2)}. There is no surplus. Check the wage constant to ensure fairness.`;
         noteEl.style.color = "var(--no)";
         speechText = `Deficit detected. The Surplus Constant is ${constant.toFixed(2)}. There is no surplus. Check the wage constant.`;
       }
-      
+
       document.getElementById('s-result').classList.add('active');
       speakResult(speechText);
     } else {
@@ -928,10 +1276,10 @@
       const ratio = wage / total;
       document.getElementById('b-total').innerText = naira(total);
       document.getElementById('b-ratio').innerText = ratio.toFixed(2);
-      
+
       const noteEl = document.getElementById('b-note');
       let speechText = "";
-      
+
       if (ratio < 1) {
         noteEl.innerText = "CRITICAL: Your wage cannot cover your basic basket. Take action now. Demand the constant."; noteEl.style.color = "var(--no)";
         speechText = `Basket cost is ${total.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Critical alert. Your wage cannot cover your basic basket. Take action now. Use the Worker Calculator to demand the fair wage constant from your employer.`;
@@ -949,23 +1297,211 @@
     }
   }
 
+  function calcState() {
+    const workers = parseFloat(document.getElementById('st-workers').value);
+    const wage = parseFloat(document.getElementById('st-wage').value);
+    const rate = parseFloat(document.getElementById('st-rate').value) || 20;
+    const borrow = parseFloat(document.getElementById('st-borrow').value);
+    const service = parseFloat(document.getElementById('st-service').value);
+
+    if (workers && wage) {
+      const perWorker = wage * (rate / 100);
+      const monthly = workers * perWorker;
+      const annual = monthly * 12;
+      document.getElementById('st-monthly').innerText = nairaShort(monthly);
+      document.getElementById('st-annual').innerText = nairaShort(annual);
+      document.getElementById('st-perworker').innerText = naira(perWorker);
+
+      const coverBorrowEl = document.getElementById('st-cover-borrow');
+      const coverServiceEl = document.getElementById('st-cover-service');
+      const netEl = document.getElementById('st-net');
+      const noteEl = document.getElementById('st-note');
+
+      if (borrow && borrow > 0) {
+        const cb = (annual / borrow) * 100;
+        coverBorrowEl.innerText = cb.toFixed(1) + "%";
+        coverBorrowEl.className = cb >= 100 ? "val" : "warn";
+      } else {
+        coverBorrowEl.innerText = "—";
+        coverBorrowEl.className = "";
+      }
+
+      if (service && service > 0) {
+        const cs = (annual / service) * 100;
+        coverServiceEl.innerText = cs.toFixed(1) + "%";
+        coverServiceEl.className = cs >= 100 ? "val" : "neutral";
+        const net = annual - service;
+        netEl.innerText = nairaShort(net);
+        netEl.className = net >= 0 ? "neutral" : "warn";
+      } else {
+        coverServiceEl.innerText = "—";
+        coverServiceEl.className = "";
+        netEl.innerText = "—";
+        netEl.className = "";
+      }
+
+      noteEl.innerText = "Honest claim: the equation replaces new borrowing and covers a share of debt service, leaving net fiscal space. The equation earns more than new borrowing. It does not earn more than the entire debt stock. State the claim precisely.";
+      document.getElementById('st-result').classList.add('active');
+
+      let speech = `Annual revenue is ${annual.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. `;
+      if (borrow && borrow > 0) {
+        const cb = (annual / borrow) * 100;
+        speech += `This is ${cb.toFixed(1)} percent of planned new borrowing. `;
+      }
+      if (service && service > 0) {
+        const cs = (annual / service) * 100;
+        const net = annual - service;
+        speech += `This covers ${cs.toFixed(1)} percent of debt service, leaving net fiscal space of ${net.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. `;
+      }
+      speech += "The equation earns more than new borrowing. It does not earn more than the entire debt stock.";
+      speakResult(speech);
+    } else {
+      document.getElementById('st-result').classList.remove('active');
+    }
+  }
+
+  function switchWtpTab(subId, btn) {
+    document.querySelectorAll('#tab-wtp .tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('#tab-wtp .tabs button').forEach(el => el.classList.remove('active'));
+    document.getElementById(subId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function calcWtp() {
+    const budget = parseFloat(document.getElementById('wtp-budget').value) || 0;
+    const salary = parseFloat(document.getElementById('wtp-salary').value) || 0;
+    const production = parseFloat(document.getElementById('wtp-production').value) || 0;
+    const distribution = parseFloat(document.getElementById('wtp-distribution').value) || 0;
+    const audit = parseFloat(document.getElementById('wtp-audit').value) || 0;
+    const reserve = parseFloat(document.getElementById('wtp-reserve').value) || 0;
+    const profit = parseFloat(document.getElementById('wtp-profit').value) || 0;
+    const shares = parseFloat(document.getElementById('wtp-shares').value) || 0;
+    const type = document.getElementById('wtp-type').value;
+
+    if (budget > 0) {
+      const lines = salary + production + distribution + audit + reserve;
+      const checkEl = document.getElementById('wtp-r-check');
+      if (Math.abs(lines - budget) < 1) {
+        checkEl.innerText = "BALANCED ✓";
+        checkEl.className = "val";
+      } else {
+        checkEl.innerText = "UNBALANCED — lines = " + naira(lines);
+        checkEl.className = "warn";
+      }
+      document.getElementById('wtp-r-type').innerText = type === 'substitute' ? 'Substitute' : 'Novel';
+      document.getElementById('wtp-r-budget').innerText = naira(budget);
+      document.getElementById('wtp-r-salarypct').innerText = ((salary / budget) * 100).toFixed(1) + "%";
+      document.getElementById('wtp-r-auditpct').innerText = ((audit / budget) * 100).toFixed(1) + "%";
+      document.getElementById('wtp-r-threshold').innerText = naira(budget);
+
+      if (shares > 0 && profit > 0) {
+        const dps = profit / shares;
+        document.getElementById('wtp-r-dps').innerText = naira(dps);
+        document.getElementById('wtp-r-note').innerText = "Projected dividend per share. The worker who invests ₦10,000 at ₦1 per share holds 10,000 shares and receives " + naira(dps * 10000) + ".";
+      } else {
+        document.getElementById('wtp-r-dps').innerText = "—";
+        document.getElementById('wtp-r-note').innerText = "Enter projected profit and total shares to see the dividend per share.";
+      }
+      document.getElementById('wtp-result').classList.add('active');
+    } else {
+      document.getElementById('wtp-result').classList.remove('active');
+    }
+  }
+
+  function calcWtpInvest() {
+    const shares = parseFloat(document.getElementById('wtp-inv-shares').value) || 0;
+    const dps = parseFloat(document.getElementById('wtp-inv-dps').value) || 0;
+    const wage = parseFloat(document.getElementById('wtp-inv-wage').value) || 0;
+    const basket = parseFloat(document.getElementById('wtp-inv-basket').value) || 0;
+
+    if (shares > 0 && dps >= 0) {
+      const div = shares * dps;
+      const total = wage + div;
+      document.getElementById('wtp-inv-div').innerText = naira(div);
+      document.getElementById('wtp-inv-total').innerText = naira(total);
+      const kbEl = document.getElementById('wtp-inv-kb');
+      if (basket > 0) {
+        const kb = total / basket;
+        kbEl.innerText = kb.toFixed(2);
+        kbEl.className = kb >= 1.5 ? "val" : (kb >= 1.0 ? "neutral" : "warn");
+        document.getElementById('wtp-inv-note').innerText = kb >= 1.5
+          ? "Stable. The take-home plus the dividend covers the basket with a healthy margin."
+          : "Warning. The take-home plus the dividend is below 1.5 times the basket. The dividend must grow or the basket cost must fall.";
+      } else {
+        kbEl.innerText = "— (enter basket cost)";
+        kbEl.className = "";
+      }
+      document.getElementById('wtp-inv-result').classList.add('active');
+    } else {
+      document.getElementById('wtp-inv-result').classList.remove('active');
+    }
+  }
+
+  function calcWtpPool() {
+    const takehome = parseFloat(document.getElementById('wtp-pool-takehome').value) || 0;
+    const rate = parseFloat(document.getElementById('wtp-pool-rate').value) || 0;
+    const balance = parseFloat(document.getElementById('wtp-pool-balance').value) || 0;
+
+    if (takehome > 0) {
+      const monthly = takehome * (rate / 100);
+      document.getElementById('wtp-pool-monthly').innerText = naira(monthly);
+      document.getElementById('wtp-pool-annual').innerText = naira(monthly * 12);
+      document.getElementById('wtp-pool-bal').innerText = naira(balance);
+      document.getElementById('wtp-pool-note').innerText = "The Worker Investment Pool is the workers' reserve. The worker contributes, the pool commits, the project is funded, the worker owns. Joseph's granaries, but the worker owns the grain.";
+      document.getElementById('wtp-pool-result').classList.add('active');
+    } else {
+      document.getElementById('wtp-pool-result').classList.remove('active');
+    }
+  }
+
+  function calcWtpMetrics() {
+    const m1 = parseFloat(document.getElementById('wtp-m1').value);
+    const m2 = parseFloat(document.getElementById('wtp-m2').value);
+    const m3 = parseFloat(document.getElementById('wtp-m3').value);
+    const m4 = parseFloat(document.getElementById('wtp-m4').value);
+    const m5 = parseFloat(document.getElementById('wtp-m5').value);
+    const m6 = parseFloat(document.getElementById('wtp-m6').value);
+    const m7 = parseFloat(document.getElementById('wtp-m7').value);
+
+    if (!isNaN(m1) || !isNaN(m2) || !isNaN(m3)) {
+      document.getElementById('wtp-rm1').innerText = m1 === 1 ? "YES ✓" : (m1 === 0 ? "NO ✗" : "—");
+      document.getElementById('wtp-rm2').innerText = !isNaN(m2) ? m2.toFixed(4) : "—";
+      document.getElementById('wtp-rm3').innerText = !isNaN(m3) ? m3.toFixed(2) : "—";
+      document.getElementById('wtp-rm4').innerText = !isNaN(m4) ? (m4 > 0 ? "+" + m4.toFixed(2) : m4.toFixed(2)) : "—";
+      document.getElementById('wtp-rm5').innerText = !isNaN(m5) ? naira(m5) : "—";
+      document.getElementById('wtp-rm6').innerText = !isNaN(m6) ? m6 + " jobs" : "—";
+      document.getElementById('wtp-rm7').innerText = !isNaN(m7) ? naira(m7) : "—";
+
+      const allEl = document.getElementById('wtp-rm-all');
+      const pass = m1 === 1 && (isNaN(m3) || m3 >= 1);
+      allEl.innerText = pass ? "PROJECT READY ✓" : "REMEDIATION NEEDED";
+      allEl.className = pass ? "val" : "warn";
+      document.getElementById('wtp-metrics-result').classList.add('active');
+    } else {
+      document.getElementById('wtp-metrics-result').classList.remove('active');
+    }
+  }
+
   /* ================= SCREENSHOT ================= */
   function generateScreenshot(type) {
     const timestamp = new Date().toLocaleString('en-NG', { dateStyle: 'medium', timeStyle: 'short' });
-    
+
     document.getElementById('ss-meta').innerHTML = `
       <strong>Subject:</strong> ${subjName()}<br>
       <strong>Operator:</strong> ${ownerName()}<br>
       <strong>Operator Phone:</strong> ${ownerPhone()}<br>
+      ${isCM() ? `<strong>CM:</strong> ${cmName()} (${cmLicense()})<br>` : ''}
       <strong>Generated:</strong> ${timestamp}
     `;
 
     const dataContainer = document.getElementById('ss-data');
     const resultsBox = document.getElementById('ss-results');
+    const certBox = document.getElementById('ss-cert');
     let filename = "FAIR_Report";
 
     dataContainer.innerHTML = "";
     resultsBox.innerHTML = "";
+    certBox.innerHTML = "";
 
     const formatDate = (val) => {
       if (!val) return "Not specified";
@@ -980,11 +1516,12 @@
       const p1 = document.getElementById('w-price1').value;
       const p2 = document.getElementById('w-price2').value;
       const actual = document.getElementById('w-actual').value;
+      const basketCost = document.getElementById('w-basket-cost').value;
       const date1 = formatDate(document.getElementById('w-date1').value);
       const date2 = formatDate(document.getElementById('w-date2').value);
       const wageType = document.getElementById('w-type1').options[document.getElementById('w-type1').selectedIndex].text;
       const refItem = document.getElementById('w-item1').value.trim() || "Not specified";
-      
+
       dataContainer.innerHTML = `
         <div class="data-row"><span class="data-label">Wage Type:</span><span class="data-value">${wageType}</span></div>
         <div class="data-row"><span class="data-label">Reference Item:</span><span class="data-value">${refItem}</span></div>
@@ -992,15 +1529,19 @@
         <div class="data-row"><span class="data-label">Season 1 (${date1}) Price:</span><span class="data-value">₦${Number(p1).toLocaleString()}</span></div>
         <div class="data-row"><span class="data-label">Season 2 (${date2}) Price:</span><span class="data-value">₦${Number(p2).toLocaleString()}</span></div>
         <div class="data-row"><span class="data-label">Actual Current Wage:</span><span class="data-value">₦${Number(actual || 0).toLocaleString()}</span></div>
+        ${basketCost ? `<div class="data-row"><span class="data-label">Standard Basket Cost:</span><span class="data-value">₦${Number(basketCost).toLocaleString()}</span></div>` : ''}
       `;
-      
+
       resultsBox.innerHTML = `
         <div>Wage Constant (K<sub>wp</sub>): ${document.getElementById('w-constant').innerText}</div>
         <div>Fair Current Wage: ${document.getElementById('w-fair').innerText}</div>
+        <div>20% Contribution: ${document.getElementById('w-contrib').innerText}</div>
+        <div>Take-home (80%): ${document.getElementById('w-takehome').innerText}</div>
+        <div>Basket Constant on take-home: ${document.getElementById('w-kb').innerText}</div>
         <div class="dispro">Diagnosis: <span class="${document.getElementById('w-disprop').className}">${document.getElementById('w-disprop').innerText}</span></div>
         <div style="font-size:14px; margin-top:12px; color:#9aa4b2; font-weight:normal;">${document.getElementById('w-note').innerText}</div>
       `;
-    } 
+    }
     else if (type === 'profiteer') {
       filename = `FAIR_Profiteer_${subjName().replace(/\s+/g, '')}`;
       const pr1 = document.getElementById('p-profit1').value;
@@ -1011,7 +1552,7 @@
       const date2 = formatDate(document.getElementById('p-date2').value);
       const profitType = document.getElementById('p-type1').options[document.getElementById('p-type1').selectedIndex].text;
       const refItem = document.getElementById('p-item1').value.trim() || "Not specified";
-      
+
       dataContainer.innerHTML = `
         <div class="data-row"><span class="data-label">Profit Type:</span><span class="data-value">${profitType}</span></div>
         <div class="data-row"><span class="data-label">Reference Item:</span><span class="data-value">${refItem}</span></div>
@@ -1020,10 +1561,11 @@
         <div class="data-row"><span class="data-label">Season 2 (${date2}) Cost:</span><span class="data-value">₦${Number(c2).toLocaleString()}</span></div>
         <div class="data-row"><span class="data-label">Actual Current Profit:</span><span class="data-value">₦${Number(actual || 0).toLocaleString()}</span></div>
       `;
-      
+
       resultsBox.innerHTML = `
         <div>Profit Constant (K<sub>cp</sub>): ${document.getElementById('p-constant').innerText}</div>
         <div>Fair Current Profit: ${document.getElementById('p-fair').innerText}</div>
+        <div>Fair Current Price: ${document.getElementById('p-price').innerText}</div>
         <div class="dispro">Diagnosis: <span class="${document.getElementById('p-disprop').className}">${document.getElementById('p-disprop').innerText}</span></div>
         <div style="font-size:14px; margin-top:12px; color:#9aa4b2; font-weight:normal;">${document.getElementById('p-note').innerText}</div>
       `;
@@ -1032,14 +1574,14 @@
       filename = `FAIR_Surplus_${subjName().replace(/\s+/g, '')}`;
       const date1 = formatDate(document.getElementById('s-date1').value);
       const date2 = formatDate(document.getElementById('s-date2').value);
-      
+
       dataContainer.innerHTML = `
         <div class="data-row"><span class="data-label">Season 1 (${date1}) Profit:</span><span class="data-value">₦${Number(document.getElementById('s-profit1').value).toLocaleString()}</span></div>
         <div class="data-row"><span class="data-label">Season 1 (${date1}) Wage:</span><span class="data-value">₦${Number(document.getElementById('s-wage1').value).toLocaleString()}</span></div>
         <div class="data-row"><span class="data-label">Season 2 (${date2}) Profit:</span><span class="data-value">₦${Number(document.getElementById('s-profit2').value).toLocaleString()}</span></div>
         <div class="data-row"><span class="data-label">Season 2 (${date2}) Wage:</span><span class="data-value">₦${Number(document.getElementById('s-wage2').value).toLocaleString()}</span></div>
       `;
-      
+
       resultsBox.innerHTML = `
         <div>Surplus 1: ${document.getElementById('s-surplus1').innerText}</div>
         <div>Surplus 2: ${document.getElementById('s-surplus2').innerText}</div>
@@ -1053,20 +1595,116 @@
       const items = getBasketItems();
       const wage = document.getElementById('b-wage').value || 0;
       const date1 = formatDate(document.getElementById('b-date1').value);
-      
+
       let itemsHtml = `<div class="data-row"><span class="data-label">Time Frame:</span><span class="data-value">${date1}</span></div>`;
       items.forEach(item => {
         itemsHtml += `<div class="data-row"><span class="data-label">${item.name}:</span><span class="data-value">₦${Number(item.price).toLocaleString()}</span></div>`;
       });
       itemsHtml += `<div class="data-row"><span class="data-label">Current Wage:</span><span class="data-value">₦${Number(wage).toLocaleString()}</span></div>`;
-      
+
       dataContainer.innerHTML = itemsHtml;
-      
+
       resultsBox.innerHTML = `
         <div>Total Basket Cost: ${document.getElementById('b-total').innerText}</div>
         <div>Basket Ratio: <span class="${document.getElementById('b-ratio').className}">${document.getElementById('b-ratio').innerText}</span></div>
         <div style="font-size:14px; margin-top:12px; color:#9aa4b2; font-weight:normal;">${document.getElementById('b-note').innerText}</div>
       `;
+    }
+    else if (type === 'state') {
+      filename = `FAIR_State_${subjName().replace(/\s+/g, '')}`;
+      const workers = document.getElementById('st-workers').value;
+      const wage = document.getElementById('st-wage').value;
+      const rate = document.getElementById('st-rate').value;
+      const borrow = document.getElementById('st-borrow').value;
+      const service = document.getElementById('st-service').value;
+
+      dataContainer.innerHTML = `
+        <div class="data-row"><span class="data-label">Formalized Workers:</span><span class="data-value">${Number(workers).toLocaleString()}</span></div>
+        <div class="data-row"><span class="data-label">Fair Monthly Wage:</span><span class="data-value">₦${Number(wage).toLocaleString()}</span></div>
+        <div class="data-row"><span class="data-label">Contribution Rate:</span><span class="data-value">${rate}%</span></div>
+        <div class="data-row"><span class="data-label">Planned New Borrowing:</span><span class="data-value">${nairaShort(borrow)}</span></div>
+        <div class="data-row"><span class="data-label">Debt Service:</span><span class="data-value">${nairaShort(service)}</span></div>
+      `;
+
+      resultsBox.innerHTML = `
+        <div>Monthly Revenue: ${document.getElementById('st-monthly').innerText}</div>
+        <div>Annual Revenue: ${document.getElementById('st-annual').innerText}</div>
+        <div>Per-worker Contribution: ${document.getElementById('st-perworker').innerText}</div>
+        <div>Coverage of New Borrowing: ${document.getElementById('st-cover-borrow').innerText}</div>
+        <div>Coverage of Debt Service: ${document.getElementById('st-cover-service').innerText}</div>
+        <div>Net Fiscal Space: ${document.getElementById('st-net').innerText}</div>
+        <div style="font-size:14px; margin-top:12px; color:#9aa4b2; font-weight:normal;">${document.getElementById('st-note').innerText}</div>
+      `;
+    }
+    else if (type === 'wtp') {
+      filename = `FAIR_WTP_${subjName().replace(/\s+/g, '')}`;
+      dataContainer.innerHTML = `
+        <div class="data-row"><span class="data-label">Project Type:</span><span class="data-value">${document.getElementById('wtp-r-type').innerText}</span></div>
+        <div class="data-row"><span class="data-label">Problem:</span><span class="data-value">${document.getElementById('wtp-problem').value || 'Not specified'}</span></div>
+        <div class="data-row"><span class="data-label">Product:</span><span class="data-value">${document.getElementById('wtp-product').value || 'Not specified'}</span></div>
+        <div class="data-row"><span class="data-label">Originator:</span><span class="data-value">${document.getElementById('wtp-originator').value || 'Not specified'}</span></div>
+        <div class="data-row"><span class="data-label">Steward:</span><span class="data-value">${document.getElementById('wtp-steward').value || 'Not specified'}</span></div>
+        <div class="data-row"><span class="data-label">Total Budget:</span><span class="data-value">${document.getElementById('wtp-r-budget').innerText}</span></div>
+        <div class="data-row"><span class="data-label">Salary Line:</span><span class="data-value">₦${Number(document.getElementById('wtp-salary').value || 0).toLocaleString()}</span></div>
+        <div class="data-row"><span class="data-label">Audit Line:</span><span class="data-value">₦${Number(document.getElementById('wtp-audit').value || 0).toLocaleString()}</span></div>
+      `;
+      resultsBox.innerHTML = `
+        <div>Budget Check: <span class="${document.getElementById('wtp-r-check').className}">${document.getElementById('wtp-r-check').innerText}</span></div>
+        <div>Salary % of Budget: ${document.getElementById('wtp-r-salarypct').innerText}</div>
+        <div>Audit Fee % of Budget: ${document.getElementById('wtp-r-auditpct').innerText}</div>
+        <div>Projected Dividend per Share: ${document.getElementById('wtp-r-dps').innerText}</div>
+        <div>Funding Threshold: ${document.getElementById('wtp-r-threshold').innerText}</div>
+        <div style="font-size:14px; margin-top:12px; color:#9aa4b2; font-weight:normal;">${document.getElementById('wtp-r-note').innerText}</div>
+      `;
+    }
+    else if (type === 'wtpInvest') {
+      filename = `FAIR_WTP_Invest_${subjName().replace(/\s+/g, '')}`;
+      dataContainer.innerHTML = `
+        <div class="data-row"><span class="data-label">Project:</span><span class="data-value">${document.getElementById('wtp-inv-project').value || 'Not specified'}</span></div>
+        <div class="data-row"><span class="data-label">My Shares:</span><span class="data-value">${Number(document.getElementById('wtp-inv-shares').value || 0).toLocaleString()}</span></div>
+        <div class="data-row"><span class="data-label">Dividend per Share:</span><span class="data-value">₦${document.getElementById('wtp-inv-dps').value || 0}</span></div>
+        <div class="data-row"><span class="data-label">Take-home Wage:</span><span class="data-value">₦${Number(document.getElementById('wtp-inv-wage').value || 0).toLocaleString()}</span></div>
+        <div class="data-row"><span class="data-label">Basket Cost:</span><span class="data-value">₦${Number(document.getElementById('wtp-inv-basket').value || 0).toLocaleString()}</span></div>
+      `;
+      resultsBox.innerHTML = `
+        <div>My Dividend: ${document.getElementById('wtp-inv-div').innerText}</div>
+        <div>Total Income: ${document.getElementById('wtp-inv-total').innerText}</div>
+        <div>Basket Constant on Total Income: <span class="${document.getElementById('wtp-inv-kb').className}">${document.getElementById('wtp-inv-kb').innerText}</span></div>
+        <div style="font-size:14px; margin-top:12px; color:#9aa4b2; font-weight:normal;">${document.getElementById('wtp-inv-note').innerText}</div>
+      `;
+    }
+    else if (type === 'wtpPool') {
+      filename = `FAIR_WTP_Pool_${subjName().replace(/\s+/g, '')}`;
+      dataContainer.innerHTML = `
+        <div class="data-row"><span class="data-label">Monthly Take-home:</span><span class="data-value">₦${Number(document.getElementById('wtp-pool-takehome').value || 0).toLocaleString()}</span></div>
+        <div class="data-row"><span class="data-label">Pool Contribution Rate:</span><span class="data-value">${document.getElementById('wtp-pool-rate').value || 0}%</span></div>
+        <div class="data-row"><span class="data-label">Pool Balance:</span><span class="data-value">₦${Number(document.getElementById('wtp-pool-balance').value || 0).toLocaleString()}</span></div>
+      `;
+      resultsBox.innerHTML = `
+        <div>Monthly Contribution: ${document.getElementById('wtp-pool-monthly').innerText}</div>
+        <div>Annual Contribution: ${document.getElementById('wtp-pool-annual').innerText}</div>
+        <div>Pool Balance: ${document.getElementById('wtp-pool-bal').innerText}</div>
+        <div style="font-size:14px; margin-top:12px; color:#9aa4b2; font-weight:normal;">${document.getElementById('wtp-pool-note').innerText}</div>
+      `;
+    }
+    else if (type === 'wtpMetrics') {
+      filename = `FAIR_WTP_Metrics_${subjName().replace(/\s+/g, '')}`;
+      dataContainer.innerHTML = `
+        <div class="data-row"><span class="data-label">Fair Wage Compliance:</span><span class="data-value">${document.getElementById('wtp-rm1').innerText}</span></div>
+        <div class="data-row"><span class="data-label">Profit Constant:</span><span class="data-value">${document.getElementById('wtp-rm2').innerText}</span></div>
+        <div class="data-row"><span class="data-label">Surplus Constant:</span><span class="data-value">${document.getElementById('wtp-rm3').innerText}</span></div>
+        <div class="data-row"><span class="data-label">Basket Effect:</span><span class="data-value">${document.getElementById('wtp-rm4').innerText}</span></div>
+        <div class="data-row"><span class="data-label">Dividend per Share:</span><span class="data-value">${document.getElementById('wtp-rm5').innerText}</span></div>
+        <div class="data-row"><span class="data-label">Fair-Wage Jobs:</span><span class="data-value">${document.getElementById('wtp-rm6').innerText}</span></div>
+        <div class="data-row"><span class="data-label">Export Revenue:</span><span class="data-value">${document.getElementById('wtp-rm7').innerText}</span></div>
+      `;
+      resultsBox.innerHTML = `
+        <div>Overall: <span class="${document.getElementById('wtp-rm-all').className}">${document.getElementById('wtp-rm-all').innerText}</span></div>
+      `;
+    }
+
+    if (isCM()) {
+      certBox.innerHTML = `<div class="cert">CERTIFIED BY COMMERCIAL MATHEMATICIAN<br>${cmName()} · ${cmLicense()}${cmOrg() ? '<br><small>' + cmOrg() + '</small>' : ''}<small>Verified via FAIR PW. The tool is universal and free. The CM is the premium professional.</small></div>`;
     }
 
     const element = document.getElementById('screenshot-template');
@@ -1089,7 +1727,10 @@
   let guideOn = true;
   try { if (localStorage.getItem('fairGuide') === 'off') guideOn = false; } catch (e) {}
 
-  const curTab = () => { const t = document.querySelector('.tab-content.active'); return t ? t.id : 'tab-worker'; };
+  const curTab = () => {
+    const t = document.querySelector('#app-view > .tab-content.active');
+    return t ? t.id : 'tab-worker';
+  };
 
   let resultTimer = null, pendingResult = null;
   function speakResult(text) {
@@ -1113,7 +1754,8 @@
       { id: 'w-price1', say: "Type the price of that item in the fair season, in Naira. Then tap Next." },
       { id: 'w-date2', say: "Now pick the month and year of the current season. That is today's season. Then tap Next." },
       { id: 'w-price2', say: "Type the price of that item today, in Naira. Then tap Next." },
-      { id: 'w-actual', zeroOk: true, say: "Type the wage you are being paid now, in Naira. Then tap the green button to see your result." }
+      { id: 'w-actual', zeroOk: true, say: "Type the wage you are being paid now, in Naira. Then tap the green button to see your result." },
+      { id: 'w-basket-cost', optional: true, zeroOk: true, say: "If you have the standard basket cost, type it here. It is optional. Then tap the green button to see your result." }
     ]},
     'tab-profiteer': { name: "Profiteer's Calculator", result: 'p-result', calc: 'calcProfiteer', steps: [
       { id: 'p-date1', say: "Pick the month and year of your fair season. That is the time when your profit and your costs were fair. Then tap Next." },
@@ -1133,7 +1775,33 @@
       { id: 's-profit2', say: "Type the total profit the business made in Season 2, in Naira. Then tap Next." },
       { id: 's-wage2', say: "Type the total money paid to workers in Season 2, in Naira. Then tap the green button to see your result." }
     ]},
-    'tab-basket': { name: "Shopping Basket Tracker", result: 'b-result', calc: 'calcBasket', build: basketSteps }
+    'tab-basket': { name: "Shopping Basket Tracker", result: 'b-result', calc: 'calcBasket', build: basketSteps },
+    'tab-state': { name: "State Revenue Calculator", result: 'st-result', calc: 'calcState', steps: [
+      { id: 'st-workers', say: "Type the number of formalized workers. For example, twenty five million. Then tap Next." },
+      { id: 'st-wage', say: "Type the fair monthly wage, in Naira. For example, five hundred thousand. Then tap Next." },
+      { id: 'st-rate', say: "Type the contribution rate as a percentage. The default is twenty percent. Then tap Next." },
+      { id: 'st-borrow', say: "Type the planned new borrowing, in Naira. For example, twenty nine point two trillion. Then tap Next." },
+      { id: 'st-service', say: "Type the debt service, in Naira. For example, fifteen point eight one trillion. Then tap the green button to see your result." }
+    ]},
+    'tab-wtp': { name: "Worker-to-Producer Project", result: 'wtp-result', calc: 'calcWtp', steps: [
+      { id: 'wtp-type', say: "Choose the project type. Substitute means it replaces an imported product. Novel means it solves a problem no import solves. Then tap Next." },
+      { id: 'wtp-problem', say: "Type the problem. The imported product or the unsolved need. Then tap Next." },
+      { id: 'wtp-product', say: "Type the product. The substitute or the novel product. Then tap Next." },
+      { id: 'wtp-originator', optional: true, say: "Type the name of the worker who saw the problem. You can skip this one." },
+      { id: 'wtp-builder', optional: true, say: "Type the name of the builder. You can skip this one." },
+      { id: 'wtp-operator', optional: true, say: "Type the name of the operator. You can skip this one." },
+      { id: 'wtp-distributor', optional: true, say: "Type the name of the distributor. You can skip this one." },
+      { id: 'wtp-steward', optional: true, say: "Type the name and license of the steward, the Commercial Mathematician. You can skip this one." },
+      { id: 'wtp-budget', say: "Type the total budget, in Naira. Then tap Next." },
+      { id: 'wtp-salary', say: "Type the salary line, in Naira. That is the fair wage for the team. Then tap Next." },
+      { id: 'wtp-production', say: "Type the production line, in Naira. Then tap Next." },
+      { id: 'wtp-distribution', say: "Type the distribution line, in Naira. Then tap Next." },
+      { id: 'wtp-audit', say: "Type the audit line, in Naira. That is the steward's fee. Then tap Next." },
+      { id: 'wtp-reserve', say: "Type the reserve line, in Naira. Then tap Next." },
+      { id: 'wtp-period', say: "Type the offer period in days. Then tap Next." },
+      { id: 'wtp-profit', say: "Type the projected distributable profit, in Naira. Then tap Next." },
+      { id: 'wtp-shares', say: "Type the projected total shares. Then tap the green button to see your result." }
+    ]}
   };
 
   function basketSteps() {
@@ -1344,6 +2012,9 @@
       if (el.tagName === 'SELECT') el.selectedIndex = 0;
       else { el.value = ''; el.classList.remove('has-value'); }
     });
+    if (tabId === 'tab-state') {
+      $('st-rate').value = 20;
+    }
     window[f.def.calc]();
     if (f.def.build) f.steps = f.def.build();
     f.idx = 0; f.done = false; f.resume = null;
