@@ -63,11 +63,13 @@
   .btn-manual:hover { background: var(--gold); color: #111; }
 
   label { display: block; font-size: 14px; font-weight: 600; color: #ffffff; margin: 16px 0 6px; }
-  input[type="number"], input[type="text"], input[type="tel"], input[type="month"], select {
+  input[type="number"], input[type="text"], input[type="tel"], input[type="month"], select, textarea {
     width: 100%; padding: 14px; border-radius: 8px; border: 2px solid #ffffff; background: #ffffff; color: #000000; font: inherit; font-size: 16px; font-weight: 600;
   }
-  input:focus, select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 5px rgba(201, 162, 39, 0.5); }
-  input::placeholder { color: #666666; font-weight: normal; }
+  textarea { min-height: 90px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 5px rgba(201, 162, 39, 0.5); }
+  input::placeholder, textarea::placeholder { color: #666666; font-weight: normal; }
+  input[readonly], textarea[readonly] { background: #e8e8e8; color: #333; border-color: #999; cursor: default; }
 
   .date-wrapper { position: relative; width: 160px; }
   .date-wrapper input[type="month"] { width: 100%; padding: 8px 10px; font-size: 14px; color: transparent; }
@@ -92,6 +94,10 @@
   .tabs button.active { background: var(--gold); color: #111; border-color: var(--gold); }
   .tab-content { display: none; }
   .tab-content.active { display: block; }
+  .cm-tab-btn { display: none !important; }
+  .cm-tab-content { display: none !important; }
+  body.cm-tabs-on .cm-tab-btn { display: block !important; }
+  body.cm-tabs-on .cm-tab-content.active { display: block !important; }
 
   .note { font-size: 12px; color: var(--muted); margin-top: 8px; font-style: italic; }
   .divider { border-top: 1px dashed var(--line); margin: 20px 0 8px; }
@@ -133,6 +139,7 @@
   .modal-box .btn-modal.primary { background: var(--gold); color: #111; }
   .modal-box .btn-modal.secondary { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
   .modal-box .btn-modal.purple { background: var(--purple); color: #fff; }
+  .modal-box .btn-modal.blue { background: var(--blue); color: #fff; }
   .modal-box .btn-modal.ghost { background: transparent; color: var(--muted); border: none; font-weight: 400; font-size: 13px; }
 
   /* SESSION HEADER */
@@ -187,7 +194,7 @@
   #screenshot-template .footer em { color: var(--gold); display: block; margin-top: 10px; font-size: 15px; }
 
   /* ================= GUIDED MODE ================= */
-  input:disabled, select:disabled { opacity: 1; -webkit-text-fill-color: currentColor; cursor: default; }
+  input:disabled, select:disabled, textarea:disabled { opacity: 1; -webkit-text-fill-color: currentColor; cursor: default; }
 
   .step-box { border-radius: 12px; transition: opacity .2s, box-shadow .2s, outline-color .2s; }
   .step-box:not(.season-header):not(.bk-cell) { padding: 1px 10px 10px; margin: 0 -10px; }
@@ -196,7 +203,7 @@
 
   .step-pending { opacity: .3; pointer-events: none; }
   .step-done { opacity: .85; cursor: pointer; outline: 2px solid rgba(46, 204, 113, .55); outline-offset: 2px; }
-  .step-done input, .step-done select { pointer-events: none; }
+  .step-done input, .step-done select, .step-done textarea { pointer-events: none; }
   .step-active { outline: 2px solid var(--gold); outline-offset: 2px; box-shadow: 0 0 18px rgba(201, 162, 39, .4); }
 
   .guide-bar { margin: 0 0 14px; }
@@ -232,6 +239,54 @@
   #ios-install ol { margin: 0 0 16px; padding-left: 20px; font-size: 15px; line-height: 1.7; }
   #ios-install button { width: 100%; background: var(--gold); color: #111; border: 0; border-radius: 10px; padding: 12px; font-size: 15px; font-weight: 800; }
   /* ===== END TEMPORARY INSTALL BUTTON CSS ===== */
+
+  /* ===== CM QUOTE SCREEN (PRE-LOGIN) ===== */
+  #cm-quote-overlay {
+    position: fixed; inset: 0; z-index: 10001; background: rgba(0,0,0,0.85);
+    display: none; align-items: flex-start; justify-content: center; padding: 20px; overflow-y: auto;
+  }
+  #cm-quote-overlay.active { display: flex; }
+  #cm-quote-box {
+    background: var(--card); border: 2px solid var(--gold); border-radius: 16px;
+    padding: 24px; width: 100%; max-width: 500px; margin: 20px 0;
+  }
+  #cm-quote-box h2 { color: var(--gold); text-align: center; border-bottom: 2px solid var(--gold); font-size: 20px; margin: 0 0 8px; }
+  #cm-quote-box .quote-sub { text-align: center; color: var(--muted); font-size: 12px; margin-bottom: 16px; }
+  #cm-quote-box .base-line { background: rgba(201,162,39,0.08); border-left: 3px solid var(--gold); padding: 10px 14px; font-size: 13px; margin-bottom: 14px; line-height: 1.7; }
+  #cm-quote-box .quote-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0; }
+  #cm-quote-box .quote-table th { color: var(--gold); text-align: left; padding: 8px 4px; border-bottom: 1px solid var(--line); font-size: 12px; }
+  #cm-quote-box .quote-table td { padding: 8px 4px; border-bottom: 1px dashed var(--line); }
+  #cm-quote-box .quote-table td.num { text-align: right; font-family: monospace; }
+  #cm-quote-box .quote-table tr.highlight td { color: var(--ok); font-weight: 700; }
+  #cm-quote-box .verdict { padding: 12px; border-radius: 10px; text-align: center; font-weight: 800; font-size: 15px; margin: 14px 0; }
+  #cm-quote-box .verdict.ok { background: rgba(46,204,113,0.15); color: var(--ok); border: 1px solid var(--ok); }
+  #cm-quote-box .verdict.warn { background: rgba(231,76,60,0.15); color: var(--no); border: 1px solid var(--no); }
+  #cm-quote-box .quote-btns { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  #cm-quote-box .quote-btns button {
+    flex: 1; min-width: 140px; padding: 12px; border-radius: 10px; border: none;
+    font-weight: 700; font-size: 14px; cursor: pointer;
+  }
+  #cm-quote-box .qbtn-copy { background: var(--blue); color: #fff; }
+  #cm-quote-box .qbtn-close { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+  #cm-quote-box .qbtn-login { background: var(--purple); color: #fff; }
+  #cm-quote-box .cm-stamp-line { text-align: center; color: var(--muted); font-size: 11px; margin-top: 14px; font-style: italic; }
+  /* ===== END CM QUOTE SCREEN ===== */
+
+  /* ===== CLIENT LIST (CM REVIEW) ===== */
+  .client-row {
+    background: #1a1d24; border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 10px; font-size: 13px;
+  }
+  .client-row .client-name { color: var(--gold); font-weight: 700; font-size: 14px; }
+  .client-row .client-meta { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .client-row .client-status { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; margin-top: 6px; }
+  .client-row .client-status.pending { background: rgba(243,156,18,0.2); color: #f39c12; }
+  .client-row .client-status.certified { background: rgba(46,204,113,0.2); color: var(--ok); }
+  .client-row .client-status.flagged { background: rgba(231,76,60,0.2); color: var(--no); }
+  .client-row .btn-review {
+    background: var(--blue); color: #fff; border: none; border-radius: 6px;
+    padding: 6px 12px; font-size: 11px; font-weight: 700; cursor: pointer; margin-top: 8px;
+  }
 </style>
 </head>
 <body>
@@ -263,7 +318,7 @@
     </div>
 
     <div class="landing-desc">
-      <strong>The FAIR PW app</strong> is a free, offline calculator that protects workers and businesses. It instantly calculates fair wages, fair profits, the surplus constant, the 20% contribution, the state revenue, and the worker-to-producer dividend. With voice-activated results and screenshot tools, it provides undeniable mathematical proof to end wage disproportion.
+      <strong>The FAIR PW app</strong> is a free, offline calculator that protects workers and businesses. It instantly calculates fair wages, fair profits, and the shopping basket. With voice-activated results and screenshot tools, it provides undeniable mathematical proof to end wage disproportion. The Commercial Mathematician tabs are accessed through the CM button.
     </div>
 
     <div class="landing-buttons">
@@ -276,15 +331,17 @@
       <br><br>
       The FAIR PW app breaks this dilemma. It is a free, offline calculator that protects workers and businesses from economic shocks. It applies Princewill's Law of Profit and Wage Proportionality: profit must follow cost, and wage must follow price, so that neither party is crushed by the change.
       <br><br>
-      The app features six screens. The <strong>Worker's Calculator</strong> helps a worker diagnose their wages—showing the fair wage based on current prices, the 20% contribution, the take-home, and the basket constant on take-home, and telling them exactly how much they are underpaid or overpaid. The <strong>Profiteer's Calculator</strong> helps a profiteer diagnose their profits—showing the fair profit based on current costs and telling them exactly how much they are underprofiting or overprofiting. The <strong>Surplus Test</strong> compares two seasons and automatically generates the <strong>Surplus Constant</strong>—the ratio of Season 2 surplus to Season 1 surplus—revealing whether the business captured more of the economic gain than the worker, and whether there is capacity to raise wages further. The <strong>Shopping Basket Tracker</strong> measures a worker's real purchasing power against the cost of basic staples, and can lock a standard reference basket so the Wage Constant becomes a national number. The <strong>State Revenue</strong> screen computes the 20% contribution across the formalized workforce and compares it to the borrowing plan and the debt service. The <strong>Produce</strong> screen turns the worker into a producer—the project, the team, the budget, the offer, the investment, the pool, the seven metrics, and the dividend.
+      <strong>The reference is the fuel pump price per litre.</strong> It is nationally uniform, visible daily, a true input cost, a single published number, and the anchor for the Wage Constant: the number of litres the fair wage buys. When the pump price rises, the fair wage rises by the same factor.
       <br><br>
-      <strong>Disproportion</strong> means the actual wage or profit is above or below the fair constant. <strong>Proportional</strong> means the actual wage or profit exactly matches the fair constant. An actual wage above the constant may be a fair premium, a seniority differential, or a productivity bonus—the constant is a floor, not a ceiling.
+      The dashboard has four tabs: the <strong>Worker's Calculator</strong>, the <strong>Profiteer's Calculator</strong>, the <strong>Surplus Test</strong>, and the <strong>Shopping Basket Tracker</strong>. These are for everyone.
       <br><br>
-      The only solution is to scale profit using the app, scale the wage afterwards to create purchasing power relative to scaled prices, and run the surplus check to determine whether to further increase wages. Fairly paid workers become buyers with purchasing power, while buyers with purchasing power increase sales and profits for business owners. Then the workers invest in the projects that make the basket, and earn the dividend.
+      <strong>The CM button</strong> opens the Commercial Mathematician area: the CM Service Quote, the CM ID field (name, license, organization), and the five CM tabs — State Revenue, Worker-to-Producer, CM Service, Employer Data, CM Review. The CM ID is optional. If the CM enters the ID, every screenshot from any tab carries the CM stamp. If the CM does not enter the ID, the screenshots carry no stamp. The tabs are visible without the ID. The ID is for the stamp.
+      <br><br>
+      <strong>The CM Service Quote.</strong> The Commercial Mathematician's service fee is per employee per month. The business chooses one of two options: the <strong>On-Site Certification</strong> at ₦30,000 per employee per month (the CM travels to the business premises), or the <strong>Office Certification</strong> at ₦10,000 per employee per month (the business travels to the Fair Business Certification Office). The office visit is cheaper than the on-site visit. The business chooses. The quote scales with the fuel pump price.
+      <br><br>
+      <strong>The Fair Business Benefit.</strong> Fair profit, no tax. The business sets the fair profit from the cost by the Profit Constant. The business pays no corporate tax. The business keeps the full fair profit.
       <br><br>
       Built for accessibility, the app requires no login or backend. It speaks the fair wage, fair profit, disproportion, and surplus constant out loud, so anyone can use it regardless of literacy. Every screen includes a built-in manual and a screenshot button to save personalized results as proof for negotiations. It is the world's first economic vessel.
-      <br><br>
-      <strong>The Commercial Mathematician.</strong> The tool is universal and free. The Commercial Mathematician is the premium professional who uses the tool on behalf of an organization—verifying the constants, auditing the surplus, and stamping the certification. Anyone can use the free tool. The CM is the accountant who uses the calculator for the hard parts. In the Produce screen, the CM is the steward.
     </div>
   </div>
 
@@ -312,7 +369,7 @@
         <span class="operator">Operator: <span id="session-owner">—</span></span>
       </div>
       <div class="hdr-btns">
-        <button class="cm" onclick="openCMModal()" title="Commercial Mathematician mode">CM</button>
+        <button class="cm" onclick="openCMModal()" title="Commercial Mathematician area">CM</button>
         <button onclick="openSubjectSelector()">Change</button>
       </div>
     </div>
@@ -322,8 +379,11 @@
       <button onclick="switchTab('tab-profiteer', this)">Profiteer</button>
       <button onclick="switchTab('tab-surplus', this)">Surplus</button>
       <button onclick="switchTab('tab-basket', this)">Basket</button>
-      <button onclick="switchTab('tab-state', this)">State</button>
-      <button onclick="switchTab('tab-wtp', this)">Produce</button>
+      <button class="cm-tab-btn" onclick="switchTab('tab-state', this)">State</button>
+      <button class="cm-tab-btn" onclick="switchTab('tab-wtp', this)">Produce</button>
+      <button class="cm-tab-btn" onclick="switchTab('tab-cms', this)">CM Service</button>
+      <button class="cm-tab-btn" onclick="switchTab('tab-emp', this)">Employer</button>
+      <button class="cm-tab-btn" onclick="switchTab('tab-cmr', this)">CM Review</button>
     </div>
 
     <!-- WORKER CALCULATOR -->
@@ -334,7 +394,7 @@
           <button class="btn-manual" onclick="toggleManual('w-manual')">📖 Manual</button>
         </h2>
 
-        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">This tab helps a worker diagnose their wages. Calculate your fair wage, the 20% contribution, the take-home, and the basket constant on take-home, then compare the fair wage to your actual wage to measure the disproportion.</p>
+        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">The reference is the <strong>fuel pump price per litre</strong> — the one price every worker sees every day. Enter the fair-season pump price and the current pump price. The app computes the Wage Constant (the litres your fair wage buys) and your fair wage.</p>
 
         <div class="season-header">
           <h3>Season 1 (The Fair Season)</h3>
@@ -348,12 +408,10 @@
           <option value="per-unit">Per Unit (piece-rate)</option>
           <option value="monthly">Monthly Salary</option>
         </select>
-        <label>Reference Item Description</label>
-        <input type="text" id="w-item1" placeholder="e.g. 50kg bag of fertilizer">
         <label>Fair Season Wage (₦)</label>
-        <input type="number" id="w-wage1" placeholder="e.g. 30000" oninput="calcWorker()">
-        <label>Fair Season Price (₦)</label>
-        <input type="number" id="w-price1" placeholder="e.g. 5000" oninput="calcWorker()">
+        <input type="number" id="w-wage1" placeholder="e.g. 500000" oninput="calcWorker()">
+        <label>Fair Season Fuel Pump Price (₦ per litre)</label>
+        <input type="number" id="w-price1" placeholder="e.g. 1150" oninput="calcWorker()">
 
         <div class="season-header">
           <h3>Season 2 (Current Season)</h3>
@@ -362,8 +420,8 @@
             <span class="date-placeholder">Select Month</span>
           </div>
         </div>
-        <label>Current Price (₦)</label>
-        <input type="number" id="w-price2" placeholder="e.g. 8250" oninput="calcWorker()">
+        <label>Current Fuel Pump Price (₦ per litre)</label>
+        <input type="number" id="w-price2" placeholder="e.g. 1500" oninput="calcWorker()">
 
         <div class="divider"></div>
 
@@ -374,7 +432,7 @@
         <input type="number" id="w-basket-cost" placeholder="e.g. 266667" oninput="calcWorker()">
 
         <div class="result-box" id="w-result">
-          <div>Wage Constant (K<sub>wp</sub>): <strong id="w-constant">0</strong></div>
+          <div>Wage Constant (litres): <strong id="w-constant">0</strong></div>
           <div>Fair Current Wage: <span class="val" id="w-fair">₦0</span></div>
           <div class="line">20% Contribution: <strong id="w-contrib">₦0</strong></div>
           <div>Take-home (80%): <strong id="w-takehome">₦0</strong></div>
@@ -386,11 +444,11 @@
 
         <div class="manual-box" id="w-manual">
           <h4>Worker's Guide</h4>
-          <span class="label">1. What are you looking for?</span><p>Your fair wage, your 20% contribution, your take-home, and the diagnosis of your actual wage. This tab helps a worker diagnose their wages.</p>
-          <span class="label">2. What should you do?</span><p>Select the wage type (per unit or monthly). Describe the reference item. Select the dates for two time frames and enter the numbers when prices changed. Optionally enter the standard basket cost from the Basket tab to see the Basket Constant on your take-home.</p>
-          <span class="label">3. What should you expect?</span><p>The app speaks your fair wage, the 20% contribution, the take-home, the basket constant, and tells you whether your actual wage is underpaid, overpaid, or exactly proportional.</p>
-          <span class="label">4. What do you see?</span><p>The Wage Constant, the Fair Wage, the 20% contribution, the take-home, the Basket Constant on take-home, and the Diagnosis.</p>
-          <span class="label">5. What do you do with it?</span><p>Screenshot it and use it as mathematical proof to demand fairness. <strong>Disproportion</strong> means your actual wage is above or below the fair constant. <strong>Proportional</strong> means your actual wage exactly matches the fair constant. An actual wage above the constant may be a fair premium, a seniority differential, or a productivity bonus—the constant is a floor, not a ceiling. Remember: if workers do well, buyers do well, and businesses do well.</p>
+          <span class="label">1. What are you looking for?</span><p>Your fair wage, your 20% contribution, your take-home, and the diagnosis of your actual wage. The reference is the fuel pump price per litre.</p>
+          <span class="label">2. What should you do?</span><p>Select the wage type. Enter the fair-season wage, the fair-season fuel pump price, the current fuel pump price, and your actual current wage. Optionally enter the standard basket cost from the Basket tab.</p>
+          <span class="label">3. What should you expect?</span><p>The app speaks your fair wage, the 20% contribution, the take-home, the basket constant, and tells you whether your actual wage is underpaid, above constant, or exactly proportional.</p>
+          <span class="label">4. What do you see?</span><p>The Wage Constant (in litres — the number of litres your fair wage buys), the Fair Wage, the 20% contribution, the take-home, the Basket Constant on take-home, and the Diagnosis.</p>
+          <span class="label">5. What do you do with it?</span><p>Screenshot it and use it as mathematical proof to demand fairness. <strong>Disproportion</strong> means your actual wage is above or below the fair constant. <strong>Proportional</strong> means your actual wage exactly matches the fair constant. An actual wage above the constant may be a fair premium, a seniority differential, or a productivity bonus — the constant is a floor, not a ceiling. Remember: if workers do well, buyers do well, and businesses do well.</p>
         </div>
       </div>
     </div>
@@ -450,11 +508,11 @@
 
         <div class="manual-box" id="p-manual">
           <h4>Profiteer's Guide</h4>
-          <span class="label">1. What are you looking for?</span><p>Your fair profit, the fair price (cost plus fair profit), and the diagnosis of your actual profit. This tab helps a profiteer diagnose their profits.</p>
-          <span class="label">2. What should you do?</span><p>Select the profit type (per unit or monthly). Describe the reference item. Select the dates for two time frames and enter cost/profit data when your costs changed.</p>
+          <span class="label">1. What are you looking for?</span><p>Your fair profit, the fair price (cost plus fair profit), and the diagnosis of your actual profit.</p>
+          <span class="label">2. What should you do?</span><p>Select the profit type. Describe the reference item. Select the dates for two time frames and enter cost/profit data when your costs changed.</p>
           <span class="label">3. What should you expect?</span><p>The app speaks your fair profit, the fair price, and tells you whether your actual profit is underprofit, overprofit, or exactly proportional.</p>
           <span class="label">4. What do you see?</span><p>The Profit Constant, the Fair Profit, the Fair Price, and the Diagnosis.</p>
-          <span class="label">5. What do you do with it?</span><p>Use it to adjust prices fairly. <strong>Disproportion</strong> means your actual profit is above or below the fair constant. <strong>Proportional</strong> means your actual profit exactly matches the fair constant. If overprofiting, increase worker wages. Remember: when workers and buyers do well, businesses do well. The number order is Cost → Profit → Price → Wage → 20%.</p>
+          <span class="label">5. What do you do with it?</span><p>Use it to adjust prices fairly. <strong>Disproportion</strong> means your actual profit is above or below the fair constant. <strong>Proportional</strong> means your actual profit exactly matches the fair constant. If overprofiting, increase worker wages. The number order is Cost → Profit → Price → Wage → 20%.</p>
         </div>
       </div>
     </div>
@@ -521,7 +579,7 @@
           <button class="btn-manual" onclick="toggleManual('b-manual')">📖 Manual</button>
         </h2>
 
-        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">Track the cost of your monthly staples against your wage to measure your real purchasing power. Add as many items as you need. Lock the basket to make it the standard reference basket for the national Wage Constant.</p>
+        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">Track the cost of your monthly staples against your wage to measure your real purchasing power. Add as many items as you need. Lock the basket to make it the standard reference basket for the national Basket Constant.</p>
 
         <div class="season-header">
           <h3>Time Frame</h3>
@@ -552,7 +610,7 @@
 
         <div class="manual-box" id="b-manual">
           <h4>Shopping Basket Guide</h4>
-          <span class="label">1. What are you looking for?</span><p>Your real purchasing power. Can you afford your basic staples? And a standard reference basket that the national Wage Constant can use.</p>
+          <span class="label">1. What are you looking for?</span><p>Your real purchasing power. Can you afford your basic staples? And a standard reference basket that the national Basket Constant can use.</p>
           <span class="label">2. What should you do?</span><p>Select the time frame, add every item in your monthly basket with its price, and enter your wage. Lock the basket if it is the standard national basket.</p>
           <span class="label">3. What should you expect?</span><p>The app sums your basket, divides your wage by the total, and speaks a warning if the ratio is too low.</p>
           <span class="label">4. What do you see?</span><p>The total basket cost, the ratio, and a color-coded message. If locked, the standard basket cost is stored and can be used in the Worker tab.</p>
@@ -561,15 +619,15 @@
       </div>
     </div>
 
-    <!-- STATE REVENUE -->
-    <div id="tab-state" class="tab-content">
+    <!-- STATE REVENUE (CM TAB) -->
+    <div id="tab-state" class="tab-content cm-tab-content">
       <div class="card">
         <h2>
           State Revenue Calculator
           <button class="btn-manual" onclick="toggleManual('st-manual')">📖 Manual</button>
         </h2>
 
-        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">Compute the 20% contribution across the formalized workforce and compare it to the borrowing plan and the debt service. This is the bridge between the FAIR Manual and the Internal Revenue Model.</p>
+        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">Compute the 20% contribution across the formalized workforce and compare it to the borrowing plan and the debt service. The fair wage is the Wage Constant times the fuel pump price.</p>
 
         <label>Number of Formalized Workers</label>
         <input type="number" id="st-workers" placeholder="e.g. 25000000" oninput="calcState()">
@@ -607,8 +665,8 @@
       </div>
     </div>
 
-    <!-- WORKER-TO-PRODUCER -->
-    <div id="tab-wtp" class="tab-content">
+    <!-- WORKER-TO-PRODUCER (CM TAB) -->
+    <div id="tab-wtp" class="tab-content cm-tab-content">
       <div class="card">
         <h2>
           Worker-to-Producer Project
@@ -624,7 +682,6 @@
           <button onclick="switchWtpTab('wtp-metrics', this)">Metrics</button>
         </div>
 
-        <!-- SUB-TAB 1: PROJECTS -->
         <div id="wtp-projects" class="tab-content active">
           <label>Project Type</label>
           <select id="wtp-type">
@@ -685,7 +742,6 @@
           </div>
         </div>
 
-        <!-- SUB-TAB 2: MY INVESTMENT -->
         <div id="wtp-invest" class="tab-content">
           <label>Project Name</label>
           <input type="text" id="wtp-inv-project" placeholder="e.g. Local Rice Project">
@@ -707,7 +763,6 @@
           </div>
         </div>
 
-        <!-- SUB-TAB 3: POOL -->
         <div id="wtp-pool" class="tab-content">
           <label>My Monthly Take-home (₦)</label>
           <input type="number" id="wtp-pool-takehome" placeholder="e.g. 400000" oninput="calcWtpPool()">
@@ -725,7 +780,6 @@
           </div>
         </div>
 
-        <!-- SUB-TAB 4: METRICS -->
         <div id="wtp-metrics" class="tab-content">
           <label>Fair Wage Compliance (1 = yes, 0 = no)</label>
           <input type="number" id="wtp-m1" min="0" max="1" placeholder="1" oninput="calcWtpMetrics()">
@@ -762,6 +816,172 @@
           <span class="label">3. What should you expect?</span><p>The app checks the budget, computes the dividend per share, computes your total income, and checks the seven metrics.</p>
           <span class="label">4. What do you see?</span><p>The budget check, the salary and audit percentages, the projected dividend per share, your dividend, your total income, the Basket Constant on total income, and the metrics verdict.</p>
           <span class="label">5. What do you do with it?</span><p>If the budget check passes and the metrics pass, the project is ready for the steward's audit. The steward is the Commercial Mathematician. The steward certifies. The workers invest. The workers own. The workers earn the dividend. The worker who owns is the worker who is free.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CM SERVICE QUOTE (CM TAB) -->
+    <div id="tab-cms" class="tab-content cm-tab-content">
+      <div class="card">
+        <h2>
+          CM Service Quote
+          <button class="btn-manual" onclick="toggleManual('cms-manual')">📖 Manual</button>
+        </h2>
+
+        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">The Commercial Mathematician's service quote. <strong>This is a quote, not a calculator.</strong> Only the current fuel pump price is an input. Every other value is read-only. The business chooses one of two options: the On-Site Certification (the CM travels to the business premises) or the Office Certification (the business travels to the Fair Business Certification Office).</p>
+
+        <div class="base-line" style="background: rgba(201,162,39,0.08); border-left: 3px solid var(--gold); padding: 10px 14px; font-size: 13px; margin-bottom: 14px; line-height: 1.7;">
+          <strong>Fair Season (December 2026)</strong><br>
+          Fair Season Fuel Pump Price: ₦1,150 per litre<br>
+          Fair Season Fair Wage: ₦500,000 per month<br>
+          CM Wage Constant: 434.78 litres (₦500,000 ÷ ₦1,150)<br>
+          Service Fee — On-Site Certification: ₦30,000 per employee per month<br>
+          Service Fee — Office Certification: ₦10,000 per employee per month<br>
+          CM Monthly Revenue Target (Base): ₦1,666,667<br>
+          <em>The target scales with the fuel pump price: Current Target = ₦1,666,667 × Scale Factor.</em><br>
+          Fair Business Benefit: Fair Profit, No Tax
+        </div>
+
+        <div class="season-header">
+          <h3>Current Economy — The Only Input</h3>
+        </div>
+        <label>Current Fuel Pump Price (₦ per litre)</label>
+        <input type="number" id="cms-price" placeholder="e.g. 1500" value="1150" oninput="calcCMQuote()">
+
+        <label style="color:var(--muted); font-size:13px;">Scale Factor (read-only)</label>
+        <input type="text" id="cms-sf" readonly value="1.00">
+
+        <label style="color:var(--muted); font-size:13px;">Current Fair Wage (read-only)</label>
+        <input type="text" id="cms-fairwage" readonly value="₦500,000">
+
+        <div class="result-box active" id="cms-result">
+          <div>CM Wage Constant: <strong id="cms-constant-ro">434.78 litres</strong></div>
+          <div>Scale Factor: <strong id="cms-sf-ro">1.00</strong></div>
+          <div>Current Fair Wage: <span class="val" id="cms-fairwage-ro">₦500,000</span></div>
+          <div class="line">On-Site Certification: <strong id="cms-onsite">₦30,000</strong> per employee per month</div>
+          <div>Office Certification: <strong id="cms-office">₦10,000</strong> per employee per month</div>
+          <div class="line">CM Monthly Revenue Target: <strong id="cms-target">₦1,666,667</strong></div>
+          <div>Employees per Month at On-Site: <strong id="cms-emp-onsite">55.6</strong></div>
+          <div>Employees per Day at On-Site (20 days): <strong id="cms-emp-onsite-day">2.8</strong></div>
+          <div>Employees per Month at Office: <strong id="cms-emp-office">166.7</strong></div>
+          <div>Employees per Day at Office (20 days): <strong id="cms-emp-office-day">8.3</strong></div>
+          <div class="line">Fair Business Benefit: <span class="val">Fair Profit, No Tax</span></div>
+          <div class="note" id="cms-note" style="margin-top:8px;"></div>
+          <button class="btn-screenshot" id="cms-btn" onclick="generateScreenshot('cms')">📸 Save Screenshot</button>
+        </div>
+
+        <div class="manual-box" id="cms-manual">
+          <h4>CM Service Quote Guide</h4>
+          <span class="label">1. What are you looking for?</span><p>The Commercial Mathematician's service quote at the current fuel pump price. The quote scales with the pump price.</p>
+          <span class="label">2. What should you do?</span><p>Enter the current fuel pump price. The December 2026 values are the fair-season values and are fixed. The app computes the Scale Factor and the current quote.</p>
+          <span class="label">3. What should you expect?</span><p>The app computes the Scale Factor (current pump price ÷ ₦1,150), the current fair wage (CM Wage Constant × current pump price), the On-Site and Office service fees (base × Scale Factor), the CM monthly revenue target (₦1,666,667 × Scale Factor), and the employees per day at each price.</p>
+          <span class="label">4. What do you see?</span><p>The CM Wage Constant (434.78 litres), the Scale Factor, the current fair wage, the On-Site fee (₦30,000 × SF), the Office fee (₦10,000 × SF), the CM monthly revenue target (₦1,666,667 × SF), the employees per month and per day at each price, and the Fair Business Benefit.</p>
+          <span class="label">5. What do you do with it?</span><p>The quote is public. Read it before the CM logs in. The quote is the service fee. The CM is the professional. The quote scales with the pump price. The business chooses the option. The Fair Business Benefit is fair profit, no tax.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMPLOYER DATA (CM TAB) -->
+    <div id="tab-emp" class="tab-content cm-tab-content">
+      <div class="card">
+        <h2>
+          Employer Data Submission
+          <button class="btn-manual" onclick="toggleManual('emp-manual')">📖 Manual</button>
+        </h2>
+
+        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">The employer registers the fair profit and the fair wage. The self-employed registers the fair profit only. The employer chooses the certification option: On-Site Certification or Office Certification.</p>
+
+        <label>Organization Name</label>
+        <input type="text" id="emp-name" placeholder="e.g. Lagos Rice Mill Ltd">
+
+        <label>Organization Type</label>
+        <select id="emp-type">
+          <option value="employer">Employer — registers Fair Profit and Fair Wage</option>
+          <option value="self">Self-Employed — registers Fair Profit only</option>
+        </select>
+
+        <div class="season-header"><h3>The Certification Option</h3></div>
+        <label>Choose the Option</label>
+        <select id="emp-option">
+          <option value="onsite">On-Site Certification — ₦30,000 per employee per month (the CM travels to your business premises)</option>
+          <option value="office">Office Certification — ₦10,000 per employee per month (you travel to the Fair Business Certification Office)</option>
+        </select>
+
+        <label>Number of Employees</label>
+        <input type="number" id="emp-employees" placeholder="e.g. 50" oninput="calcEmployer()">
+
+        <div class="season-header"><h3>The Fair Profit</h3></div>
+        <label>Fair Season Profit (₦)</label>
+        <input type="number" id="emp-profit1" placeholder="e.g. 20000" oninput="calcEmployer()">
+        <label>Fair Season Cost (₦)</label>
+        <input type="number" id="emp-cost1" placeholder="e.g. 100000" oninput="calcEmployer()">
+        <label>Current Cost (₦)</label>
+        <input type="number" id="emp-cost2" placeholder="e.g. 160000" oninput="calcEmployer()">
+
+        <div class="season-header"><h3>The Fair Wage (Employers Only)</h3></div>
+        <label>Fair Season Wage (₦)</label>
+        <input type="number" id="emp-wage1" placeholder="e.g. 500000" oninput="calcEmployer()">
+        <label>Fair Season Fuel Pump Price (₦)</label>
+        <input type="number" id="emp-price1" placeholder="e.g. 1150" oninput="calcEmployer()">
+        <label>Current Fuel Pump Price (₦)</label>
+        <input type="number" id="emp-price2" placeholder="e.g. 1500" oninput="calcEmployer()">
+
+        <div class="result-box" id="emp-result">
+          <div>Profit Constant (K<sub>cp</sub>): <strong id="emp-kcp">0</strong></div>
+          <div>Fair Current Profit: <span class="val" id="emp-fairprofit">₦0</span></div>
+          <div>Fair Current Price: <strong id="emp-fairprice">₦0</strong></div>
+          <div class="line">Wage Constant (litres): <strong id="emp-kwp">0</strong></div>
+          <div>Fair Current Wage: <span class="val" id="emp-fairwage">₦0</span></div>
+          <div class="line">Certification Option: <strong id="emp-option-out">—</strong></div>
+          <div>Service Fee per Employee per Month: <strong id="emp-fee-peremp">₦0</strong></div>
+          <div>Service Fee per Month (× Employees): <span class="val" id="emp-fee-monthly">₦0</span></div>
+          <div>Service Fee per Year: <strong id="emp-fee-yearly">₦0</strong></div>
+          <div class="line">Fair Business Benefit: <span class="val">Fair Profit, No Tax</span></div>
+          <div class="note" id="emp-note" style="margin-top:8px;"></div>
+          <button class="btn-screenshot" id="emp-btn" onclick="generateScreenshot('employer')">📸 Save Screenshot</button>
+        </div>
+
+        <div class="manual-box" id="emp-manual">
+          <h4>Employer Data Guide</h4>
+          <span class="label">1. What are you looking for?</span><p>The employer registers the fair profit and the fair wage. The self-employed registers the fair profit only. The employer chooses the certification option and sees the service fee.</p>
+          <span class="label">2. What should you do?</span><p>Enter the organization name, the organization type, the certification option, the number of employees, the fair season profit and cost, the current cost, the fair season wage and fuel pump price, and the current fuel pump price.</p>
+          <span class="label">3. What should you expect?</span><p>The app computes the Profit Constant, the fair profit, the fair price, the Wage Constant, the fair wage, the service fee per employee per month, the service fee per month, and the service fee per year.</p>
+          <span class="label">4. What do you see?</span><p>The Profit Constant, the fair profit, the fair price, the Wage Constant, the fair wage, the certification option, the service fee per employee, the monthly service fee, the annual service fee, and the Fair Business Benefit.</p>
+          <span class="label">5. What do you do with it?</span><p>Submit the data to the Commercial Mathematician. The CM reviews the data. The CM verifies the constants. The CM certifies. The employer receives the Fair Business Benefit: fair profit, no tax.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CM REVIEW (CM TAB) -->
+    <div id="tab-cmr" class="tab-content cm-tab-content">
+      <div class="card">
+        <h2>
+          CM Review Dashboard
+          <button class="btn-manual" onclick="toggleManual('cmr-manual')">📖 Manual</button>
+        </h2>
+
+        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">The Commercial Mathematician reviews the employer data submissions. The CM sees the certification option, the number of employees, the service fee, and the certification status. The CM verifies the constants, certifies the organization, and stamps the certification through the CM mode.</p>
+
+        <div class="season-header"><h3>Client Organizations</h3></div>
+        <div id="cmr-clients"></div>
+
+        <div class="result-box active" id="cmr-result">
+          <div>Total Client Organizations: <strong id="cmr-total">0</strong></div>
+          <div>Total Employees Served: <strong id="cmr-employees">0</strong></div>
+          <div>Total Monthly Revenue: <span class="val" id="cmr-revenue">₦0</span></div>
+          <div class="line">CM Monthly Revenue Target: <strong id="cmr-target">₦1,666,667</strong></div>
+          <div>Target Coverage: <strong id="cmr-coverage">—</strong></div>
+          <div class="note" id="cmr-note" style="margin-top:8px;"></div>
+          <button class="btn-screenshot" onclick="generateScreenshot('cmReview')">📸 Save Screenshot</button>
+        </div>
+
+        <div class="manual-box" id="cmr-manual">
+          <h4>CM Review Guide</h4>
+          <span class="label">1. What are you looking for?</span><p>The Commercial Mathematician reviews the employer data submissions. The CM verifies the constants, certifies the organization, and stamps the certification.</p>
+          <span class="label">2. What should you do?</span><p>Review the client organizations. For each organization, confirm the certification option, the number of employees, the service fee, and the certification status. Verify the constants. Certify the organization. Stamp the certification through the CM mode.</p>
+          <span class="label">3. What should you expect?</span><p>The CM Review Dashboard shows the total client organizations, the total employees served, the total monthly revenue, and the target coverage.</p>
+          <span class="label">4. What do you see?</span><p>The client organizations, the certification option, the service fee, the certification status, the total client organizations, the total employees served, the total monthly revenue, and the target coverage.</p>
+          <span class="label">5. What do you do with it?</span><p>The CM verifies the constants. The CM certifies the organization. The CM stamps the certification through the CM mode. The CM logs the visit. The CM serves the client organizations. The CM reaches the ₦20,000,000 annual revenue target.</p>
         </div>
       </div>
     </div>
@@ -804,16 +1024,75 @@
 <div class="modal-overlay" id="cm-modal">
   <div class="modal-box">
     <h3>Commercial Mathematician</h3>
-    <p>The tool is universal and free. The CM is the premium professional who uses it on behalf of an organization—verifying the constants, auditing the surplus, and stamping the certification.</p>
-    <label>CM Name (required)</label>
-    <input type="text" id="cm-name" placeholder="Your name" autocomplete="off">
-    <label>CM License Number (required)</label>
-    <input type="text" id="cm-license" placeholder="e.g. CM-2026-0001" autocomplete="off">
-    <label>Organization (optional)</label>
-    <input type="text" id="cm-org" placeholder="e.g. Lagos Chamber of Commerce" autocomplete="off">
-    <p style="font-size:11px; color:var(--muted); margin-top:4px;">Stored only on your phone. The certification is logged locally.</p>
-    <button class="btn-modal purple" onclick="saveCM()">Activate CM Mode →</button>
-    <button class="btn-modal ghost" onclick="closeCMModal()">Cancel</button>
+    <p>The tool is universal and free. The CM ID is for the stamp. The CM tabs are accessed through this button. The CM ID is optional. If you enter it, every screenshot from any tab carries your CM ID. If you do not enter it, the screenshots carry no stamp.</p>
+    <button class="btn-modal blue" onclick="openCMQuote()">📖 Read the CM Service Quote</button>
+    <button class="btn-modal purple" onclick="showCMTabs()">Show CM Tabs</button>
+    <div style="margin: 10px 0; border-top: 1px dashed var(--line); padding-top: 10px;">
+      <label>CM Name (for the stamp)</label>
+      <input type="text" id="cm-name" placeholder="Your name" autocomplete="off">
+      <label>CM License Number (for the stamp)</label>
+      <input type="text" id="cm-license" placeholder="e.g. CM-2026-0001" autocomplete="off">
+      <label>Organization (optional)</label>
+      <input type="text" id="cm-org" placeholder="e.g. Lagos Chamber of Commerce" autocomplete="off">
+    </div>
+    <p style="font-size:11px; color:var(--muted); margin-top:4px;">Stored only on your phone. The stamp is applied to screenshots.</p>
+    <button class="btn-modal primary" onclick="saveCM()">Save CM ID for the Stamp</button>
+    <button class="btn-modal ghost" onclick="closeCMModal()">Close</button>
+  </div>
+</div>
+
+<!-- CM QUOTE SCREEN (PRE-LOGIN, PUBLIC) -->
+<div id="cm-quote-overlay">
+  <div id="cm-quote-box">
+    <h2>CM SERVICE QUOTE</h2>
+    <div class="quote-sub">The Commercial Mathematician's Service Quote — a quote, not a calculator</div>
+
+    <div class="base-line">
+      <strong>Fair Season: December 2026</strong><br>
+      Fair Season Fuel Pump Price: ₦1,150 per litre<br>
+      Fair Season Fair Wage: ₦500,000 per month<br>
+      CM Wage Constant: 434.78 litres (₦500,000 ÷ ₦1,150)<br><br>
+      <strong>The Two Options</strong><br>
+      On-Site Certification: ₦30,000 per employee per month<br>
+      Office Certification: ₦10,000 per employee per month<br><br>
+      <strong>Fair Business Benefit:</strong> Fair Profit, No Tax<br><br>
+      <em>Only the current fuel pump price is an input. Every other value is read-only. The quote scales by the CM Wage Constant. The CM monthly revenue target also scales: Base ₦1,666,667 × Scale Factor.</em>
+    </div>
+
+    <label style="font-size:12px; color:var(--muted); margin-top:4px;">Current Fuel Pump Price (₦ per litre)</label>
+    <input type="number" id="q-price" value="1150" oninput="renderCMQuoteOverlay()" style="padding:10px; font-size:15px; margin-bottom:8px;">
+
+    <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">
+      Scale Factor: <strong id="q-sf-inline">1.00</strong> &nbsp;·&nbsp;
+      Current Fair Wage: <strong id="q-fairwage-inline">₦500,000</strong>
+    </div>
+
+    <table class="quote-table">
+      <thead>
+        <tr><th>Option</th><th style="text-align:right;">Base (Dec 2026)</th><th style="text-align:right;">Current</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>On-Site Certification</td><td class="num">₦30,000</td><td class="num" id="q-onsite-cur">₦30,000</td></tr>
+        <tr><td>Office Certification</td><td class="num">₦10,000</td><td class="num" id="q-office-cur">₦10,000</td></tr>
+        <tr><td>CM Monthly Revenue Target</td><td class="num">₦1,666,667</td><td class="num" id="q-target-cur">₦1,666,667</td></tr>
+        <tr><td>Employees per Day at On-Site</td><td class="num">2.8</td><td class="num" id="q-onsite-day">2.8</td></tr>
+        <tr class="highlight"><td>Employees per Day at Office</td><td class="num">8.3</td><td class="num" id="q-office-day">8.3</td></tr>
+      </tbody>
+    </table>
+
+    <div class="verdict ok" id="q-verdict">FAIR BUSINESS BENEFIT: FAIR PROFIT, NO TAX</div>
+
+    <div style="font-size:12px; color:var(--muted); line-height:1.6;">
+      <strong>How the quote scales:</strong> Scale Factor = Current Fuel Pump Price ÷ ₦1,150. The CM Wage Constant is 434.78 litres. The current fair wage is the CM Wage Constant × the current pump price. Each service fee is the base fee × the Scale Factor. The CM monthly revenue target is ₦1,666,667 × the Scale Factor. The employees per day at the target stay the same: 2.8 at On-Site, 8.3 at Office, because both the target and the fee scale by the same factor.
+    </div>
+
+    <div class="quote-btns">
+      <button class="qbtn-copy" onclick="copyCMQuote()">📋 Copy Quote</button>
+      <button class="qbtn-login" onclick="closeCMQuoteAndLogin()">🔐 CM ID for the Stamp</button>
+      <button class="qbtn-close" onclick="closeCMQuote()">Close</button>
+    </div>
+
+    <div class="cm-stamp-line" id="q-stamp-line">The quote is public. The stamp is the CM's. The tool is universal and free.</div>
   </div>
 </div>
 
@@ -859,6 +1138,8 @@
   const SUBJECT_KEY = "fair_subject_v1";
   const CM_KEY = "fair_cm_v1";
   const BASKET_KEY = "fair_standard_basket_v1";
+  const CMS_PRICE_KEY = "fair_cms_price_v1";
+  const CLIENTS_KEY = "fair_clients_v1";
   let owner = null;
   let subject = null;
   let cm = null;
@@ -871,6 +1152,10 @@
   function saveCMData() { try { localStorage.setItem(CM_KEY, JSON.stringify(cm)); } catch(e) {} }
   function loadStandardBasket() { try { return JSON.parse(localStorage.getItem(BASKET_KEY) || "null"); } catch(e) { return null; } }
   function saveStandardBasket(b) { try { localStorage.setItem(BASKET_KEY, JSON.stringify(b)); } catch(e) {} }
+  function loadCmsPrice() { try { return parseFloat(localStorage.getItem(CMS_PRICE_KEY)) || 1150; } catch(e) { return 1150; } }
+  function saveCmsPrice(v) { try { localStorage.setItem(CMS_PRICE_KEY, String(v)); } catch(e) {} }
+  function loadClients() { try { return JSON.parse(localStorage.getItem(CLIENTS_KEY) || "[]"); } catch(e) { return []; } }
+  function saveClients(c) { try { localStorage.setItem(CLIENTS_KEY, JSON.stringify(c)); } catch(e) {} }
 
   function subjPrefix() { return subject && subject.name ? subject.name + ", " : ""; }
   function subjName() { return subject && subject.name ? subject.name : "Not specified"; }
@@ -881,6 +1166,19 @@
   function cmLicense() { return cm && cm.license ? cm.license : ""; }
   function cmOrg() { return cm && cm.org ? cm.org : ""; }
   function isCM() { return !!(cm && cm.name && cm.license); }
+
+  let cmTabsOn = false;
+  function showCMTabs() {
+    cmTabsOn = true;
+    document.body.classList.add('cm-tabs-on');
+    closeCMModal();
+    // Jump to State tab
+    const stateBtn = document.querySelector('#app-view > .tabs button.cm-tab-btn');
+    if (stateBtn) {
+      switchTab('tab-state', stateBtn);
+    }
+    speak("CM tabs are now visible: State, Produce, CM Service, Employer, CM Review.");
+  }
 
   /* ================= SPEECH ================= */
   function speak(text) {
@@ -968,12 +1266,100 @@
     const name = document.getElementById('cm-name').value.trim();
     const license = document.getElementById('cm-license').value.trim();
     const org = document.getElementById('cm-org').value.trim();
-    if (!name || !license) { alert("CM name and license number are required."); return; }
+    if (!name || !license) { alert("CM name and license number are required for the stamp."); return; }
     cm = { name, license, org };
     saveCMData();
-    closeCMModal();
     updateSessionHeader();
-    speak("Commercial Mathematician mode active. " + name + ", license " + license + ". Your certification stamp will be applied to screenshots.");
+    closeCMModal();
+    speak("CM ID saved. Your name, license, and organization will appear on the stamp of every screenshot.");
+  }
+
+  /* ================= CM SERVICE QUOTE ================= */
+  const CMS_BASE_PRICE = 1150;
+  const CMS_BASE_WAGE = 500000;
+  const CMS_CONSTANT = CMS_BASE_WAGE / CMS_BASE_PRICE;
+  const CMS_ONSITE_BASE = 30000;
+  const CMS_OFFICE_BASE = 10000;
+  const CMS_MONTHLY_TARGET_BASE = 1666667;
+
+  function cmsScaleFactor(price) { return price / CMS_BASE_PRICE; }
+  function cmsFairWage(price) { return CMS_CONSTANT * price; }
+
+  function openCMQuote() {
+    document.getElementById('cm-quote-overlay').classList.add('active');
+    const saved = loadCmsPrice();
+    const qPrice = document.getElementById('q-price');
+    if (qPrice) qPrice.value = saved;
+    renderCMQuoteOverlay();
+  }
+  function closeCMQuote() {
+    document.getElementById('cm-quote-overlay').classList.remove('active');
+  }
+  function closeCMQuoteAndLogin() {
+    closeCMQuote();
+    openCMModal();
+  }
+  function copyCMQuote() {
+    const priceEl = document.getElementById('q-price');
+    const price = priceEl ? (parseFloat(priceEl.value) || CMS_BASE_PRICE) : CMS_BASE_PRICE;
+    const sf = cmsScaleFactor(price);
+    const fairWage = cmsFairWage(price);
+    const onsite = CMS_ONSITE_BASE * sf;
+    const office = CMS_OFFICE_BASE * sf;
+    const monthlyTarget = CMS_MONTHLY_TARGET_BASE * sf;
+    const empOnsite = monthlyTarget / onsite;
+    const empOffice = monthlyTarget / office;
+    const text =
+      "FAIR PW — CM SERVICE QUOTE\n" +
+      "Fair Season: December 2026 (₦1,150/litre, CM Wage Constant 434.78 litres, ₦500,000/month)\n" +
+      "Current Fuel Pump Price: ₦" + price.toLocaleString() + "/litre\n" +
+      "Scale Factor: " + sf.toFixed(2) + "\n" +
+      "Current Fair Wage: ₦" + Math.round(fairWage).toLocaleString() + "/month\n" +
+      "On-Site Certification: ₦" + Math.round(onsite).toLocaleString() + " per employee per month\n" +
+      "Office Certification: ₦" + Math.round(office).toLocaleString() + " per employee per month\n" +
+      "CM Monthly Revenue Target: ₦" + Math.round(monthlyTarget).toLocaleString() + "\n" +
+      "Employees per Day at On-Site: " + (empOnsite / 20).toFixed(1) + "\n" +
+      "Employees per Day at Office: " + (empOffice / 20).toFixed(1) + "\n" +
+      "Fair Business Benefit: Fair Profit, No Tax\n" +
+      "The quote scales by the CM Wage Constant (434.78 litres). The CM monthly revenue target also scales: Base ₦1,666,667 × Scale Factor.";
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(() => {
+        speak("Quote copied to clipboard.");
+        alert("Quote copied to clipboard.");
+      }).catch(() => { alert(text); });
+    } else {
+      alert(text);
+    }
+  }
+
+  function renderCMQuoteOverlay() {
+    const priceEl = document.getElementById('q-price');
+    if (!priceEl) return;
+    const price = parseFloat(priceEl.value) || CMS_BASE_PRICE;
+    saveCmsPrice(price);
+
+    const sf = cmsScaleFactor(price);
+    const fairWage = cmsFairWage(price);
+    const onsite = CMS_ONSITE_BASE * sf;
+    const office = CMS_OFFICE_BASE * sf;
+    const monthlyTarget = CMS_MONTHLY_TARGET_BASE * sf;
+    const empOnsite = monthlyTarget / onsite;
+    const empOffice = monthlyTarget / office;
+
+    document.getElementById('q-sf-inline').innerText = sf.toFixed(2);
+    document.getElementById('q-fairwage-inline').innerText = naira(fairWage);
+    document.getElementById('q-onsite-cur').innerText = "₦" + Math.round(onsite).toLocaleString();
+    document.getElementById('q-office-cur').innerText = "₦" + Math.round(office).toLocaleString();
+    document.getElementById('q-target-cur').innerText = "₦" + Math.round(monthlyTarget).toLocaleString();
+    document.getElementById('q-onsite-day').innerText = (empOnsite / 20).toFixed(1);
+    document.getElementById('q-office-day').innerText = (empOffice / 20).toFixed(1);
+
+    const stampLine = document.getElementById('q-stamp-line');
+    if (isCM()) {
+      stampLine.innerHTML = "Stamped by " + cmName() + " · " + cmLicense() + (cmOrg() ? " · " + cmOrg() : "") + "<br>The quote is public. The stamp is the CM's. The tool is universal and free.";
+    } else {
+      stampLine.innerText = "The quote is public. The stamp is the CM's. The tool is universal and free.";
+    }
   }
 
   /* ================= LANDING / APP OPEN ================= */
@@ -1017,12 +1403,15 @@
   }
 
   function switchTab(tabId, btn) {
-    document.querySelectorAll('#app-view > .tabs, #app-view > .tab-content').forEach(el => {
-      if (el.classList.contains('tab-content')) el.classList.remove('active');
-    });
+    const tab = document.getElementById(tabId);
+    if (!tab) return;
+    if (tab.classList.contains('cm-tab-content') && !cmTabsOn) {
+      showCMTabs();
+      return;
+    }
     document.querySelectorAll('#app-view > .tab-content').forEach(el => el.classList.remove('active'));
     document.querySelectorAll('#app-view > .tabs button').forEach(el => el.classList.remove('active'));
-    document.getElementById(tabId).classList.add('active');
+    tab.classList.add('active');
     btn.classList.add('active');
     clearPendingResult();
     enterTab(tabId);
@@ -1096,11 +1485,17 @@
     loadOwner();
     loadSubject();
     loadCM();
+    updateSessionHeader();
     const sb = loadStandardBasket();
     if (sb) {
       document.getElementById('b-locked').innerText = "Standard basket loaded: " + naira(sb.total) + " (" + sb.items.length + " items).";
       document.getElementById('w-basket-cost').value = sb.total;
     }
+    const cp = loadCmsPrice();
+    const cmsPriceEl = document.getElementById('cms-price');
+    if (cmsPriceEl) cmsPriceEl.value = cp;
+    calcCMQuote();
+    renderCMReview();
     initGuide();
   });
 
@@ -1117,7 +1512,7 @@
       const fairWage = kwp * p2;
       const contrib = fairWage * 0.20;
       const takehome = fairWage * 0.80;
-      document.getElementById('w-constant').innerText = kwp.toFixed(4);
+      document.getElementById('w-constant').innerText = kwp.toFixed(2) + " litres";
       document.getElementById('w-fair').innerText = naira(fairWage);
       document.getElementById('w-contrib').innerText = naira(contrib);
       document.getElementById('w-takehome').innerText = naira(takehome);
@@ -1142,19 +1537,19 @@
           diagEl.className = "warn";
           noteEl.innerText = "Your actual wage is below the fair constant. This is wage disproportion. Your employer is underpaying you.";
           noteEl.style.color = "var(--no)";
-          speakResult(`${subjPrefix()}fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. 20 percent contribution is ${contrib.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Take-home is ${takehome.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: underpaid. This is disproportion. Your actual wage is below the fair constant by ${gap.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
+          speakResult(`${subjPrefix()}the Wage Constant is ${kwp.toFixed(2)} litres. Fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. 20 percent contribution is ${contrib.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Take-home is ${takehome.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: underpaid. This is disproportion. Your actual wage is below the fair constant by ${gap.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
         } else if (gap < 0) {
           diagEl.innerText = "ABOVE CONSTANT (" + naira(Math.abs(gap)) + ")";
           diagEl.className = "neutral";
           noteEl.innerText = "Your actual wage is above the fair constant. This may be a fair premium, a seniority differential, or a productivity bonus. The constant is a floor, not a ceiling.";
           noteEl.style.color = "var(--blue)";
-          speakResult(`${subjPrefix()}fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. 20 percent contribution is ${contrib.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Take-home is ${takehome.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Your actual wage is above the fair constant by ${Math.abs(gap).toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. This may be a fair premium, a seniority differential, or a productivity bonus. The constant is a floor, not a ceiling.`);
+          speakResult(`${subjPrefix()}the Wage Constant is ${kwp.toFixed(2)} litres. Fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Your actual wage is above the fair constant by ${Math.abs(gap).toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. This may be a fair premium, a seniority differential, or a productivity bonus. The constant is a floor, not a ceiling.`);
         } else {
           diagEl.innerText = "PROPORTIONAL (Exact Match)";
           diagEl.className = "val";
           noteEl.innerText = "Your actual wage exactly matches the fair constant. No disproportion.";
           noteEl.style.color = "var(--ok)";
-          speakResult(`${subjPrefix()}fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. 20 percent contribution is ${contrib.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Take-home is ${takehome.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: proportional. Your actual wage exactly matches the fair constant.`);
+          speakResult(`${subjPrefix()}the Wage Constant is ${kwp.toFixed(2)} litres. Fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: proportional. Your actual wage exactly matches the fair constant.`);
         }
       } else {
         diagEl.innerText = "-";
@@ -1482,6 +1877,131 @@
     }
   }
 
+  function calcCMQuote() {
+    const priceEl = document.getElementById('cms-price');
+    if (!priceEl) return;
+    const price = parseFloat(priceEl.value) || CMS_BASE_PRICE;
+    saveCmsPrice(price);
+
+    const sf = cmsScaleFactor(price);
+    const fairWage = cmsFairWage(price);
+    const onsite = CMS_ONSITE_BASE * sf;
+    const office = CMS_OFFICE_BASE * sf;
+    const monthlyTarget = CMS_MONTHLY_TARGET_BASE * sf;
+    const empOnsite = monthlyTarget / onsite;
+    const empOffice = monthlyTarget / office;
+
+    document.getElementById('cms-sf').value = sf.toFixed(2);
+    document.getElementById('cms-fairwage').value = naira(fairWage);
+
+    document.getElementById('cms-constant-ro').innerText = CMS_CONSTANT.toFixed(2) + " litres";
+    document.getElementById('cms-sf-ro').innerText = sf.toFixed(2);
+    document.getElementById('cms-fairwage-ro').innerText = naira(fairWage);
+    document.getElementById('cms-onsite').innerText = naira(Math.round(onsite));
+    document.getElementById('cms-office').innerText = naira(Math.round(office));
+    document.getElementById('cms-target').innerText = naira(Math.round(monthlyTarget));
+    document.getElementById('cms-emp-onsite').innerText = empOnsite.toFixed(1);
+    document.getElementById('cms-emp-onsite-day').innerText = (empOnsite / 20).toFixed(1);
+    document.getElementById('cms-emp-office').innerText = empOffice.toFixed(1);
+    document.getElementById('cms-emp-office-day').innerText = (empOffice / 20).toFixed(1);
+
+    document.getElementById('cms-note').innerText = "The quote scales with the fuel pump price. Base: ₦1,150/litre, CM Wage Constant 434.78 litres, ₦500,000/month. On-Site Certification ₦30,000 per employee per month. Office Certification ₦10,000 per employee per month. The CM monthly revenue target scales: Base ₦1,666,667 × Scale Factor. Fair Business Benefit: Fair Profit, No Tax.";
+    document.getElementById('cms-result').classList.add('active');
+
+    if (document.getElementById('cm-quote-overlay').classList.contains('active')) {
+      renderCMQuoteOverlay();
+    }
+  }
+
+  function calcEmployer() {
+    const employees = parseFloat(document.getElementById('emp-employees').value) || 0;
+    const profit1 = parseFloat(document.getElementById('emp-profit1').value);
+    const cost1 = parseFloat(document.getElementById('emp-cost1').value);
+    const cost2 = parseFloat(document.getElementById('emp-cost2').value);
+    const wage1 = parseFloat(document.getElementById('emp-wage1').value);
+    const price1 = parseFloat(document.getElementById('emp-price1').value);
+    const price2 = parseFloat(document.getElementById('emp-price2').value);
+    const option = document.getElementById('emp-option').value;
+    const type = document.getElementById('emp-type').value;
+
+    if (profit1 && cost1 && cost2) {
+      const kcp = profit1 / cost1;
+      const fairProfit = kcp * cost2;
+      const fairPrice = cost2 + fairProfit;
+      document.getElementById('emp-kcp').innerText = kcp.toFixed(4);
+      document.getElementById('emp-fairprofit').innerText = naira(fairProfit);
+      document.getElementById('emp-fairprice').innerText = naira(fairPrice);
+
+      if (type === 'employer' && wage1 && price1 && price2) {
+        const kwp = wage1 / price1;
+        const fairWage = kwp * price2;
+        document.getElementById('emp-kwp').innerText = kwp.toFixed(2) + " litres";
+        document.getElementById('emp-fairwage').innerText = naira(fairWage);
+      } else {
+        document.getElementById('emp-kwp').innerText = "— (self-employed: fair profit only)";
+        document.getElementById('emp-fairwage').innerText = "—";
+      }
+
+      const base = option === 'onsite' ? CMS_ONSITE_BASE : CMS_OFFICE_BASE;
+      const optionName = option === 'onsite' ? "On-Site Certification" : "Office Certification";
+      document.getElementById('emp-option-out').innerText = optionName;
+      document.getElementById('emp-fee-peremp').innerText = naira(base);
+      const monthly = base * employees;
+      document.getElementById('emp-fee-monthly').innerText = naira(monthly);
+      document.getElementById('emp-fee-yearly').innerText = naira(monthly * 12);
+      document.getElementById('emp-note').innerText = "Fair Business Benefit: Fair Profit, No Tax. The employer registers the fair profit and the fair wage. The self-employed registers the fair profit only. The CM reviews the data, verifies the constants, and certifies.";
+      document.getElementById('emp-result').classList.add('active');
+    } else {
+      document.getElementById('emp-result').classList.remove('active');
+    }
+  }
+
+  function renderCMReview() {
+    const clients = loadClients();
+    const container = document.getElementById('cmr-clients');
+    if (!container) return;
+    container.innerHTML = "";
+    if (clients.length === 0) {
+      container.innerHTML = '<div class="note">No client organizations registered yet. The employer data submissions appear here.</div>';
+    } else {
+      clients.forEach((c, idx) => {
+        const row = document.createElement('div');
+        row.className = 'client-row';
+        row.innerHTML = `
+          <div class="client-name">${c.name || "Unnamed"}</div>
+          <div class="client-meta">${c.type === 'self' ? 'Self-Employed' : 'Employer'} · ${c.employees || 0} employees · ${c.option === 'onsite' ? 'On-Site Certification' : 'Office Certification'}</div>
+          <div class="client-meta">Service Fee: ${naira(c.fee || 0)} per employee per month · Monthly: ${naira((c.fee || 0) * (c.employees || 0))}</div>
+          <span class="client-status ${c.status || 'pending'}">${(c.status || 'pending').toUpperCase()}</span>
+          <button class="btn-review" onclick="reviewClient(${idx})">Review</button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    const total = clients.length;
+    const totalEmployees = clients.reduce((sum, c) => sum + (c.employees || 0), 0);
+    const totalRevenue = clients.reduce((sum, c) => sum + ((c.fee || 0) * (c.employees || 0)), 0);
+
+    document.getElementById('cmr-total').innerText = total;
+    document.getElementById('cmr-employees').innerText = totalEmployees;
+    document.getElementById('cmr-revenue').innerText = naira(totalRevenue);
+    const target = CMS_MONTHLY_TARGET_BASE * cmsScaleFactor(loadCmsPrice());
+    document.getElementById('cmr-target').innerText = naira(Math.round(target));
+    const coverage = totalRevenue > 0 ? ((totalRevenue / target) * 100).toFixed(1) + "%" : "—";
+    document.getElementById('cmr-coverage').innerText = coverage;
+    document.getElementById('cmr-note').innerText = "The CM Review Dashboard shows the client organizations, the total employees served, the total monthly revenue, and the target coverage. The CM verifies the constants, certifies the organization, and stamps the certification through the CM mode.";
+  }
+
+  function reviewClient(idx) {
+    const clients = loadClients();
+    if (!clients[idx]) return;
+    const c = clients[idx];
+    c.status = c.status === 'certified' ? 'pending' : 'certified';
+    saveClients(clients);
+    renderCMReview();
+    speak("Client " + (c.name || "unnamed") + " is now " + c.status + ".");
+  }
+
   /* ================= SCREENSHOT ================= */
   function generateScreenshot(type) {
     const timestamp = new Date().toLocaleString('en-NG', { dateStyle: 'medium', timeStyle: 'short' });
@@ -1520,20 +2040,19 @@
       const date1 = formatDate(document.getElementById('w-date1').value);
       const date2 = formatDate(document.getElementById('w-date2').value);
       const wageType = document.getElementById('w-type1').options[document.getElementById('w-type1').selectedIndex].text;
-      const refItem = document.getElementById('w-item1').value.trim() || "Not specified";
 
       dataContainer.innerHTML = `
         <div class="data-row"><span class="data-label">Wage Type:</span><span class="data-value">${wageType}</span></div>
-        <div class="data-row"><span class="data-label">Reference Item:</span><span class="data-value">${refItem}</span></div>
+        <div class="data-row"><span class="data-label">Reference:</span><span class="data-value">Fuel Pump Price per Litre</span></div>
         <div class="data-row"><span class="data-label">Season 1 (${date1}) Wage:</span><span class="data-value">₦${Number(w1).toLocaleString()}</span></div>
-        <div class="data-row"><span class="data-label">Season 1 (${date1}) Price:</span><span class="data-value">₦${Number(p1).toLocaleString()}</span></div>
-        <div class="data-row"><span class="data-label">Season 2 (${date2}) Price:</span><span class="data-value">₦${Number(p2).toLocaleString()}</span></div>
+        <div class="data-row"><span class="data-label">Season 1 (${date1}) Fuel Price:</span><span class="data-value">₦${Number(p1).toLocaleString()}</span></div>
+        <div class="data-row"><span class="data-label">Season 2 (${date2}) Fuel Price:</span><span class="data-value">₦${Number(p2).toLocaleString()}</span></div>
         <div class="data-row"><span class="data-label">Actual Current Wage:</span><span class="data-value">₦${Number(actual || 0).toLocaleString()}</span></div>
         ${basketCost ? `<div class="data-row"><span class="data-label">Standard Basket Cost:</span><span class="data-value">₦${Number(basketCost).toLocaleString()}</span></div>` : ''}
       `;
 
       resultsBox.innerHTML = `
-        <div>Wage Constant (K<sub>wp</sub>): ${document.getElementById('w-constant').innerText}</div>
+        <div>Wage Constant: ${document.getElementById('w-constant').innerText}</div>
         <div>Fair Current Wage: ${document.getElementById('w-fair').innerText}</div>
         <div>20% Contribution: ${document.getElementById('w-contrib').innerText}</div>
         <div>Take-home (80%): ${document.getElementById('w-takehome').innerText}</div>
@@ -1702,6 +2221,61 @@
         <div>Overall: <span class="${document.getElementById('wtp-rm-all').className}">${document.getElementById('wtp-rm-all').innerText}</span></div>
       `;
     }
+    else if (type === 'cms') {
+      filename = `FAIR_CM_Service_${subjName().replace(/\s+/g, '')}`;
+      const price = document.getElementById('cms-price').value;
+      dataContainer.innerHTML = `
+        <div class="data-row"><span class="data-label">Fair Season:</span><span class="data-value">December 2026 (₦1,150/litre, CM Wage Constant 434.78 litres, ₦500,000/month)</span></div>
+        <div class="data-row"><span class="data-label">Current Fuel Pump Price:</span><span class="data-value">₦${Number(price).toLocaleString()}/litre</span></div>
+        <div class="data-row"><span class="data-label">Scale Factor:</span><span class="data-value">${document.getElementById('cms-sf').value}</span></div>
+        <div class="data-row"><span class="data-label">Current Fair Wage:</span><span class="data-value">${document.getElementById('cms-fairwage').value}</span></div>
+      `;
+      resultsBox.innerHTML = `
+        <div>On-Site Certification: ${document.getElementById('cms-onsite').innerText} per employee per month</div>
+        <div>Office Certification: ${document.getElementById('cms-office').innerText} per employee per month</div>
+        <div>CM Monthly Revenue Target: ${document.getElementById('cms-target').innerText}</div>
+        <div>Employees per Month at On-Site: ${document.getElementById('cms-emp-onsite').innerText}</div>
+        <div>Employees per Day at On-Site: ${document.getElementById('cms-emp-onsite-day').innerText}</div>
+        <div>Employees per Month at Office: ${document.getElementById('cms-emp-office').innerText}</div>
+        <div>Employees per Day at Office: ${document.getElementById('cms-emp-office-day').innerText}</div>
+        <div>Fair Business Benefit: Fair Profit, No Tax</div>
+        <div style="font-size:14px; margin-top:12px; color:#9aa4b2; font-weight:normal;">${document.getElementById('cms-note').innerText}</div>
+      `;
+    }
+    else if (type === 'employer') {
+      filename = `FAIR_Employer_${subjName().replace(/\s+/g, '')}`;
+      dataContainer.innerHTML = `
+        <div class="data-row"><span class="data-label">Organization:</span><span class="data-value">${document.getElementById('emp-name').value || 'Not specified'}</span></div>
+        <div class="data-row"><span class="data-label">Type:</span><span class="data-value">${document.getElementById('emp-type').value === 'self' ? 'Self-Employed' : 'Employer'}</span></div>
+        <div class="data-row"><span class="data-label">Certification Option:</span><span class="data-value">${document.getElementById('emp-option-out').innerText}</span></div>
+        <div class="data-row"><span class="data-label">Employees:</span><span class="data-value">${Number(document.getElementById('emp-employees').value || 0).toLocaleString()}</span></div>
+      `;
+      resultsBox.innerHTML = `
+        <div>Profit Constant (K<sub>cp</sub>): ${document.getElementById('emp-kcp').innerText}</div>
+        <div>Fair Current Profit: ${document.getElementById('emp-fairprofit').innerText}</div>
+        <div>Fair Current Price: ${document.getElementById('emp-fairprice').innerText}</div>
+        <div>Wage Constant: ${document.getElementById('emp-kwp').innerText}</div>
+        <div>Fair Current Wage: ${document.getElementById('emp-fairwage').innerText}</div>
+        <div>Service Fee per Employee per Month: ${document.getElementById('emp-fee-peremp').innerText}</div>
+        <div>Service Fee per Month: ${document.getElementById('emp-fee-monthly').innerText}</div>
+        <div>Service Fee per Year: ${document.getElementById('emp-fee-yearly').innerText}</div>
+        <div>Fair Business Benefit: Fair Profit, No Tax</div>
+        <div style="font-size:14px; margin-top:12px; color:#9aa4b2; font-weight:normal;">${document.getElementById('emp-note').innerText}</div>
+      `;
+    }
+    else if (type === 'cmReview') {
+      filename = `FAIR_CM_Review_${subjName().replace(/\s+/g, '')}`;
+      dataContainer.innerHTML = `
+        <div class="data-row"><span class="data-label">Total Client Organizations:</span><span class="data-value">${document.getElementById('cmr-total').innerText}</span></div>
+        <div class="data-row"><span class="data-label">Total Employees Served:</span><span class="data-value">${document.getElementById('cmr-employees').innerText}</span></div>
+        <div class="data-row"><span class="data-label">Total Monthly Revenue:</span><span class="data-value">${document.getElementById('cmr-revenue').innerText}</span></div>
+        <div class="data-row"><span class="data-label">Target Coverage:</span><span class="data-value">${document.getElementById('cmr-coverage').innerText}</span></div>
+      `;
+      resultsBox.innerHTML = `
+        <div>CM Monthly Revenue Target: ${document.getElementById('cmr-target').innerText}</div>
+        <div style="font-size:14px; margin-top:12px; color:#9aa4b2; font-weight:normal;">${document.getElementById('cmr-note').innerText}</div>
+      `;
+    }
 
     if (isCM()) {
       certBox.innerHTML = `<div class="cert">CERTIFIED BY COMMERCIAL MATHEMATICIAN<br>${cmName()} · ${cmLicense()}${cmOrg() ? '<br><small>' + cmOrg() + '</small>' : ''}<small>Verified via FAIR PW. The tool is universal and free. The CM is the premium professional.</small></div>`;
@@ -1747,13 +2321,12 @@
 
   const GUIDE_DEFS = {
     'tab-worker': { name: "Worker's Calculator", result: 'w-result', calc: 'calcWorker', steps: [
-      { id: 'w-date1', say: "Pick the month and year of your fair season. That is the time when your wage and the prices were fair. Then tap Next." },
+      { id: 'w-date1', say: "Pick the month and year of your fair season. That is the time when your wage and the fuel pump price were fair. Then tap Next." },
       { id: 'w-type1', say: "Choose how you are paid. Per unit means you are paid for each piece of work. Monthly salary means you are paid once a month. Then tap Next." },
-      { id: 'w-item1', optional: true, say: "Type the name of one item you use to measure prices, for example, a fifty kilogram bag of fertilizer. You can skip this one." },
       { id: 'w-wage1', say: "Type the wage you were paid in the fair season, in Naira. Then tap Next." },
-      { id: 'w-price1', say: "Type the price of that item in the fair season, in Naira. Then tap Next." },
+      { id: 'w-price1', say: "Type the fuel pump price per litre in the fair season, in Naira. Then tap Next." },
       { id: 'w-date2', say: "Now pick the month and year of the current season. That is today's season. Then tap Next." },
-      { id: 'w-price2', say: "Type the price of that item today, in Naira. Then tap Next." },
+      { id: 'w-price2', say: "Type the fuel pump price per litre today, in Naira. Then tap Next." },
       { id: 'w-actual', zeroOk: true, say: "Type the wage you are being paid now, in Naira. Then tap the green button to see your result." },
       { id: 'w-basket-cost', optional: true, zeroOk: true, say: "If you have the standard basket cost, type it here. It is optional. Then tap the green button to see your result." }
     ]},
@@ -1801,7 +2374,23 @@
       { id: 'wtp-period', say: "Type the offer period in days. Then tap Next." },
       { id: 'wtp-profit', say: "Type the projected distributable profit, in Naira. Then tap Next." },
       { id: 'wtp-shares', say: "Type the projected total shares. Then tap the green button to see your result." }
-    ]}
+    ]},
+    'tab-cms': { name: "CM Service Quote", result: 'cms-result', calc: 'calcCMQuote', steps: [
+      { id: 'cms-price', say: "Type the current fuel pump price per litre, in Naira. The fair season price was one thousand one hundred and fifty Naira. Then tap the green button to see the current quote." }
+    ]},
+    'tab-emp': { name: "Employer Data Submission", result: 'emp-result', calc: 'calcEmployer', steps: [
+      { id: 'emp-name', say: "Type the organization name. Then tap Next." },
+      { id: 'emp-type', say: "Choose the organization type. Employer registers fair profit and fair wage. Self-employed registers fair profit only. Then tap Next." },
+      { id: 'emp-option', say: "Choose the certification option. On-Site Certification is thirty thousand Naira per employee per month. Office Certification is ten thousand Naira per employee per month. Then tap Next." },
+      { id: 'emp-employees', say: "Type the number of employees. Then tap Next." },
+      { id: 'emp-profit1', say: "Type the fair season profit, in Naira. Then tap Next." },
+      { id: 'emp-cost1', say: "Type the fair season cost, in Naira. Then tap Next." },
+      { id: 'emp-cost2', say: "Type the current cost, in Naira. Then tap Next." },
+      { id: 'emp-wage1', optional: true, say: "Employers only. Type the fair season wage, in Naira. Self-employed can skip this. Then tap Next." },
+      { id: 'emp-price1', optional: true, say: "Employers only. Type the fair season fuel pump price, in Naira. Self-employed can skip this. Then tap Next." },
+      { id: 'emp-price2', optional: true, say: "Employers only. Type the current fuel pump price, in Naira. Self-employed can skip this. Then tap the green button to see your result." }
+    ]},
+    'tab-cmr': { name: "CM Review Dashboard", result: 'cmr-result', calc: 'renderCMReview', steps: [] }
   };
 
   function basketSteps() {
@@ -2010,10 +2599,13 @@
     }
     document.querySelectorAll('#' + tabId + ' input, #' + tabId + ' select').forEach(el => {
       if (el.tagName === 'SELECT') el.selectedIndex = 0;
-      else { el.value = ''; el.classList.remove('has-value'); }
+      else if (!el.readOnly) { el.value = ''; el.classList.remove('has-value'); }
     });
     if (tabId === 'tab-state') {
       $('st-rate').value = 20;
+    }
+    if (tabId === 'tab-cms') {
+      $('cms-price').value = 1150;
     }
     window[f.def.calc]();
     if (f.def.build) f.steps = f.def.build();
