@@ -331,15 +331,17 @@
       <br><br>
       The FAIR PW app breaks this dilemma. It is a free, offline calculator that protects workers and businesses from economic shocks. It applies Princewill's Law of Profit and Wage Proportionality: profit must follow cost, and wage must follow price, so that neither party is crushed by the change.
       <br><br>
-      <strong>The reference is the fuel pump price per litre.</strong> It is nationally uniform, visible daily, a true input cost, a single published number, and the anchor for the Wage Constant: the number of litres the fair wage buys. When the pump price rises, the fair wage rises by the same factor.
+      <strong>The reference is your choice.</strong> You can use the fuel pump price per litre, or any item your company sells, or what you buy at the market. The December 2026 fuel pump rate is ₦1,150 per litre. The Wage Constant is the number of units of your reference item the fair wage buys. When the reference price rises, the fair wage rises by the same factor.
       <br><br>
       The dashboard has four tabs: the <strong>Worker's Calculator</strong>, the <strong>Profiteer's Calculator</strong>, the <strong>Surplus Test</strong>, and the <strong>Shopping Basket Tracker</strong>. These are for everyone.
       <br><br>
-      <strong>The CM button</strong> opens the Commercial Mathematician area: the CM Service Quote, the CM ID field (name, license, organization), and the five CM tabs — State Revenue, Worker-to-Producer, CM Service, Employer Data, CM Review. The CM ID is optional. If the CM enters the ID, every screenshot from any tab carries the CM stamp. If the CM does not enter the ID, the screenshots carry no stamp. The tabs are visible without the ID. The ID is for the stamp.
+      <strong>The CM button</strong> opens the Commercial Mathematician area: the CM Service Quote, the CM ID field (name, license, organization), and the six CM tabs — State Revenue, Worker-to-Producer, CM Service, Employer Data, CM Review, Audit History. The CM ID is optional. If the CM enters the ID, every screenshot from any tab carries the CM stamp. If the CM does not enter the ID, the screenshots carry no stamp. The tabs are visible without the ID. The ID is for the stamp.
       <br><br>
-      <strong>The CM Service Quote.</strong> The Commercial Mathematician's service fee is per employee per month. The business chooses one of two options: the <strong>On-Site Certification</strong> at ₦30,000 per employee per month (the CM travels to the business premises), or the <strong>Office Certification</strong> at ₦10,000 per employee per month (the business travels to the Fair Business Certification Office). The office visit is cheaper than the on-site visit. The business chooses. The quote scales with the fuel pump price.
+      <strong>The CM Service Quote.</strong> The Commercial Mathematician's service fee is per employee per month. The business chooses one of two options: the <strong>On-Site Certification</strong> at ₦30,000 per employee per month (the CM travels to the business premises), or the <strong>Office Certification</strong> at ₦10,000 per employee per month (the business travels to the Fair Business Certification Office). The office visit is cheaper than the on-site visit. The business chooses. The quote scales with the reference price.
       <br><br>
       <strong>The Fair Business Benefit.</strong> Fair profit, no tax. The business sets the fair profit from the cost by the Profit Constant. The business pays no corporate tax. The business keeps the full fair profit.
+      <br><br>
+      <strong>The CM Audit History.</strong> Every audit the CM performs is logged with a timestamp. The audit log is the record of the profession. The log is the proof that the CM has done the work. The log is immutable.
       <br><br>
       Built for accessibility, the app requires no login or backend. It speaks the fair wage, fair profit, disproportion, and surplus constant out loud, so anyone can use it regardless of literacy. Every screen includes a built-in manual and a screenshot button to save personalized results as proof for negotiations. It is the world's first economic vessel.
     </div>
@@ -384,6 +386,7 @@
       <button class="cm-tab-btn" onclick="switchTab('tab-cms', this)">CM Service</button>
       <button class="cm-tab-btn" onclick="switchTab('tab-emp', this)">Employer</button>
       <button class="cm-tab-btn" onclick="switchTab('tab-cmr', this)">CM Review</button>
+      <button class="cm-tab-btn" onclick="switchTab('tab-cma', this)">Audit History</button>
     </div>
 
     <!-- WORKER CALCULATOR -->
@@ -394,7 +397,7 @@
           <button class="btn-manual" onclick="toggleManual('w-manual')">📖 Manual</button>
         </h2>
 
-        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">The reference is the <strong>fuel pump price per litre</strong> — the one price every worker sees every day. Enter the fair-season pump price and the current pump price. The app computes the Wage Constant (the litres your fair wage buys) and your fair wage.</p>
+        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">The reference is <strong>your choice</strong> — the fuel pump price per litre, or any item your company sells, or what you buy at the market. You decide. Enter the fair-season reference price and the current reference price. The app computes the Wage Constant (the units your fair wage buys) and your fair wage.</p>
 
         <div class="season-header">
           <h3>Season 1 (The Fair Season)</h3>
@@ -408,10 +411,12 @@
           <option value="per-unit">Per Unit (piece-rate)</option>
           <option value="monthly">Monthly Salary</option>
         </select>
+        <label>Reference Item Description (your choice)</label>
+        <input type="text" id="w-item1" placeholder="e.g. Fuel pump price per litre (Dec 2026: ₦1,150), or your product, or a market staple">
         <label>Fair Season Wage (₦)</label>
         <input type="number" id="w-wage1" placeholder="e.g. 500000" oninput="calcWorker()">
-        <label>Fair Season Fuel Pump Price (₦ per litre)</label>
-        <input type="number" id="w-price1" placeholder="e.g. 1150" oninput="calcWorker()">
+        <label>Fair Season Reference Price (₦)</label>
+        <input type="number" id="w-price1" placeholder="e.g. 1150 — fuel pump rate Dec 2026" oninput="calcWorker()">
 
         <div class="season-header">
           <h3>Season 2 (Current Season)</h3>
@@ -420,8 +425,8 @@
             <span class="date-placeholder">Select Month</span>
           </div>
         </div>
-        <label>Current Fuel Pump Price (₦ per litre)</label>
-        <input type="number" id="w-price2" placeholder="e.g. 1500" oninput="calcWorker()">
+        <label>Current Reference Price (₦)</label>
+        <input type="number" id="w-price2" placeholder="e.g. 1500 — current pump rate" oninput="calcWorker()">
 
         <div class="divider"></div>
 
@@ -432,7 +437,7 @@
         <input type="number" id="w-basket-cost" placeholder="e.g. 266667" oninput="calcWorker()">
 
         <div class="result-box" id="w-result">
-          <div>Wage Constant (litres): <strong id="w-constant">0</strong></div>
+          <div>Wage Constant (units): <strong id="w-constant">0</strong></div>
           <div>Fair Current Wage: <span class="val" id="w-fair">₦0</span></div>
           <div class="line">20% Contribution: <strong id="w-contrib">₦0</strong></div>
           <div>Take-home (80%): <strong id="w-takehome">₦0</strong></div>
@@ -444,10 +449,10 @@
 
         <div class="manual-box" id="w-manual">
           <h4>Worker's Guide</h4>
-          <span class="label">1. What are you looking for?</span><p>Your fair wage, your 20% contribution, your take-home, and the diagnosis of your actual wage. The reference is the fuel pump price per litre.</p>
-          <span class="label">2. What should you do?</span><p>Select the wage type. Enter the fair-season wage, the fair-season fuel pump price, the current fuel pump price, and your actual current wage. Optionally enter the standard basket cost from the Basket tab.</p>
+          <span class="label">1. What are you looking for?</span><p>Your fair wage, your 20% contribution, your take-home, and the diagnosis of your actual wage. The reference is your choice: the fuel pump price per litre, or any item your company sells, or what you buy at the market.</p>
+          <span class="label">2. What should you do?</span><p>Select the wage type. Describe the reference item. Enter the fair-season wage, the fair-season reference price, the current reference price, and your actual current wage. Optionally enter the standard basket cost from the Basket tab.</p>
           <span class="label">3. What should you expect?</span><p>The app speaks your fair wage, the 20% contribution, the take-home, the basket constant, and tells you whether your actual wage is underpaid, above constant, or exactly proportional.</p>
-          <span class="label">4. What do you see?</span><p>The Wage Constant (in litres — the number of litres your fair wage buys), the Fair Wage, the 20% contribution, the take-home, the Basket Constant on take-home, and the Diagnosis.</p>
+          <span class="label">4. What do you see?</span><p>The Wage Constant (in units of your reference item — the number of units your fair wage buys), the Fair Wage, the 20% contribution, the take-home, the Basket Constant on take-home, and the Diagnosis.</p>
           <span class="label">5. What do you do with it?</span><p>Screenshot it and use it as mathematical proof to demand fairness. <strong>Disproportion</strong> means your actual wage is above or below the fair constant. <strong>Proportional</strong> means your actual wage exactly matches the fair constant. An actual wage above the constant may be a fair premium, a seniority differential, or a productivity bonus — the constant is a floor, not a ceiling. Remember: if workers do well, buyers do well, and businesses do well.</p>
         </div>
       </div>
@@ -627,7 +632,7 @@
           <button class="btn-manual" onclick="toggleManual('st-manual')">📖 Manual</button>
         </h2>
 
-        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">Compute the 20% contribution across the formalized workforce and compare it to the borrowing plan and the debt service. The fair wage is the Wage Constant times the fuel pump price.</p>
+        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">Compute the 20% contribution across the formalized workforce and compare it to the borrowing plan and the debt service. The fair wage is the Wage Constant times the reference price.</p>
 
         <label>Number of Formalized Workers</label>
         <input type="number" id="st-workers" placeholder="e.g. 25000000" oninput="calcState()">
@@ -828,25 +833,25 @@
           <button class="btn-manual" onclick="toggleManual('cms-manual')">📖 Manual</button>
         </h2>
 
-        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">The Commercial Mathematician's service quote. <strong>This is a quote, not a calculator.</strong> Only the current fuel pump price is an input. Every other value is read-only. The business chooses one of two options: the On-Site Certification (the CM travels to the business premises) or the Office Certification (the business travels to the Fair Business Certification Office).</p>
+        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">The Commercial Mathematician's service quote. <strong>This is a quote, not a calculator.</strong> Only the current reference price is an input. Every other value is read-only. The business chooses one of two options: the On-Site Certification (the CM travels to the business premises) or the Office Certification (the business travels to the Fair Business Certification Office).</p>
 
         <div class="base-line" style="background: rgba(201,162,39,0.08); border-left: 3px solid var(--gold); padding: 10px 14px; font-size: 13px; margin-bottom: 14px; line-height: 1.7;">
           <strong>Fair Season (December 2026)</strong><br>
-          Fair Season Fuel Pump Price: ₦1,150 per litre<br>
+          Fair Season Fuel Pump Price (recommended reference): ₦1,150 per litre<br>
           Fair Season Fair Wage: ₦500,000 per month<br>
           CM Wage Constant: 434.78 litres (₦500,000 ÷ ₦1,150)<br>
           Service Fee — On-Site Certification: ₦30,000 per employee per month<br>
           Service Fee — Office Certification: ₦10,000 per employee per month<br>
           CM Monthly Revenue Target (Base): ₦1,666,667<br>
-          <em>The target scales with the fuel pump price: Current Target = ₦1,666,667 × Scale Factor.</em><br>
+          <em>The target scales with the reference price: Current Target = ₦1,666,667 × Scale Factor.</em><br>
           Fair Business Benefit: Fair Profit, No Tax
         </div>
 
         <div class="season-header">
           <h3>Current Economy — The Only Input</h3>
         </div>
-        <label>Current Fuel Pump Price (₦ per litre)</label>
-        <input type="number" id="cms-price" placeholder="e.g. 1500" value="1150" oninput="calcCMQuote()">
+        <label>Current Reference Price (₦)</label>
+        <input type="number" id="cms-price" placeholder="e.g. 1500 — current pump rate" value="1150" oninput="calcCMQuote()">
 
         <label style="color:var(--muted); font-size:13px;">Scale Factor (read-only)</label>
         <input type="text" id="cms-sf" readonly value="1.00">
@@ -872,11 +877,11 @@
 
         <div class="manual-box" id="cms-manual">
           <h4>CM Service Quote Guide</h4>
-          <span class="label">1. What are you looking for?</span><p>The Commercial Mathematician's service quote at the current fuel pump price. The quote scales with the pump price.</p>
-          <span class="label">2. What should you do?</span><p>Enter the current fuel pump price. The December 2026 values are the fair-season values and are fixed. The app computes the Scale Factor and the current quote.</p>
-          <span class="label">3. What should you expect?</span><p>The app computes the Scale Factor (current pump price ÷ ₦1,150), the current fair wage (CM Wage Constant × current pump price), the On-Site and Office service fees (base × Scale Factor), the CM monthly revenue target (₦1,666,667 × Scale Factor), and the employees per day at each price.</p>
+          <span class="label">1. What are you looking for?</span><p>The Commercial Mathematician's service quote at the current reference price. The quote scales with the reference price.</p>
+          <span class="label">2. What should you do?</span><p>Enter the current reference price. The December 2026 values are the fair-season values and are fixed. The app computes the Scale Factor and the current quote.</p>
+          <span class="label">3. What should you expect?</span><p>The app computes the Scale Factor (current reference price ÷ ₦1,150), the current fair wage (CM Wage Constant × current reference price), the On-Site and Office service fees (base × Scale Factor), the CM monthly revenue target (₦1,666,667 × Scale Factor), and the employees per day at each price.</p>
           <span class="label">4. What do you see?</span><p>The CM Wage Constant (434.78 litres), the Scale Factor, the current fair wage, the On-Site fee (₦30,000 × SF), the Office fee (₦10,000 × SF), the CM monthly revenue target (₦1,666,667 × SF), the employees per month and per day at each price, and the Fair Business Benefit.</p>
-          <span class="label">5. What do you do with it?</span><p>The quote is public. Read it before the CM logs in. The quote is the service fee. The CM is the professional. The quote scales with the pump price. The business chooses the option. The Fair Business Benefit is fair profit, no tax.</p>
+          <span class="label">5. What do you do with it?</span><p>The quote is public. Read it before the CM logs in. The quote is the service fee. The CM is the professional. The quote scales with the reference price. The business chooses the option. The Fair Business Benefit is fair profit, no tax.</p>
         </div>
       </div>
     </div>
@@ -921,16 +926,16 @@
         <div class="season-header"><h3>The Fair Wage (Employers Only)</h3></div>
         <label>Fair Season Wage (₦)</label>
         <input type="number" id="emp-wage1" placeholder="e.g. 500000" oninput="calcEmployer()">
-        <label>Fair Season Fuel Pump Price (₦)</label>
-        <input type="number" id="emp-price1" placeholder="e.g. 1150" oninput="calcEmployer()">
-        <label>Current Fuel Pump Price (₦)</label>
-        <input type="number" id="emp-price2" placeholder="e.g. 1500" oninput="calcEmployer()">
+        <label>Fair Season Reference Price (₦)</label>
+        <input type="number" id="emp-price1" placeholder="e.g. 1150 — fuel pump rate Dec 2026" oninput="calcEmployer()">
+        <label>Current Reference Price (₦)</label>
+        <input type="number" id="emp-price2" placeholder="e.g. 1500 — current pump rate" oninput="calcEmployer()">
 
         <div class="result-box" id="emp-result">
           <div>Profit Constant (K<sub>cp</sub>): <strong id="emp-kcp">0</strong></div>
           <div>Fair Current Profit: <span class="val" id="emp-fairprofit">₦0</span></div>
           <div>Fair Current Price: <strong id="emp-fairprice">₦0</strong></div>
-          <div class="line">Wage Constant (litres): <strong id="emp-kwp">0</strong></div>
+          <div class="line">Wage Constant (units): <strong id="emp-kwp">0</strong></div>
           <div>Fair Current Wage: <span class="val" id="emp-fairwage">₦0</span></div>
           <div class="line">Certification Option: <strong id="emp-option-out">—</strong></div>
           <div>Service Fee per Employee per Month: <strong id="emp-fee-peremp">₦0</strong></div>
@@ -944,7 +949,7 @@
         <div class="manual-box" id="emp-manual">
           <h4>Employer Data Guide</h4>
           <span class="label">1. What are you looking for?</span><p>The employer registers the fair profit and the fair wage. The self-employed registers the fair profit only. The employer chooses the certification option and sees the service fee.</p>
-          <span class="label">2. What should you do?</span><p>Enter the organization name, the organization type, the certification option, the number of employees, the fair season profit and cost, the current cost, the fair season wage and fuel pump price, and the current fuel pump price.</p>
+          <span class="label">2. What should you do?</span><p>Enter the organization name, the organization type, the certification option, the number of employees, the fair season profit and cost, the current cost, the fair season wage and reference price, and the current reference price.</p>
           <span class="label">3. What should you expect?</span><p>The app computes the Profit Constant, the fair profit, the fair price, the Wage Constant, the fair wage, the service fee per employee per month, the service fee per month, and the service fee per year.</p>
           <span class="label">4. What do you see?</span><p>The Profit Constant, the fair profit, the fair price, the Wage Constant, the fair wage, the certification option, the service fee per employee, the monthly service fee, the annual service fee, and the Fair Business Benefit.</p>
           <span class="label">5. What do you do with it?</span><p>Submit the data to the Commercial Mathematician. The CM reviews the data. The CM verifies the constants. The CM certifies. The employer receives the Fair Business Benefit: fair profit, no tax.</p>
@@ -982,6 +987,42 @@
           <span class="label">3. What should you expect?</span><p>The CM Review Dashboard shows the total client organizations, the total employees served, the total monthly revenue, and the target coverage.</p>
           <span class="label">4. What do you see?</span><p>The client organizations, the certification option, the service fee, the certification status, the total client organizations, the total employees served, the total monthly revenue, and the target coverage.</p>
           <span class="label">5. What do you do with it?</span><p>The CM verifies the constants. The CM certifies the organization. The CM stamps the certification through the CM mode. The CM logs the visit. The CM serves the client organizations. The CM reaches the ₦20,000,000 annual revenue target.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CM AUDIT HISTORY (CM TAB) -->
+    <div id="tab-cma" class="tab-content cm-tab-content">
+      <div class="card">
+        <h2>
+          CM Audit History
+          <button class="btn-manual" onclick="toggleManual('cma-manual')">📖 Manual</button>
+        </h2>
+
+        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">The time-stamped audit history of the Commercial Mathematician. Every audit the CM performs is logged here. The log is the record of the profession. The log is the proof that the CM has done the work. The log is immutable. The CM can only add a new audit.</p>
+
+        <div class="season-header"><h3>Audit Log</h3></div>
+        <div id="cma-log"></div>
+
+        <div class="result-box active" id="cma-result">
+          <div>Total Audits: <strong id="cma-total">0</strong></div>
+          <div>Organizations Certified: <strong id="cma-certified">0</strong></div>
+          <div>Employees Served: <strong id="cma-employees">0</strong></div>
+          <div class="line">Total Service Revenue: <span class="val" id="cma-revenue">₦0</span></div>
+          <div>Total Visit Revenue: <strong id="cma-visit">₦0</strong></div>
+          <div>CM Monthly Revenue Target: <strong id="cma-target">₦1,666,667</strong></div>
+          <div>Target Coverage: <strong id="cma-coverage">—</strong></div>
+          <div class="note" id="cma-note" style="margin-top:8px;"></div>
+          <button class="btn-screenshot" onclick="generateScreenshot('cmAudit')">📸 Save Screenshot</button>
+        </div>
+
+        <div class="manual-box" id="cma-manual">
+          <h4>CM Audit History Guide</h4>
+          <span class="label">1. What are you looking for?</span><p>The time-stamped audit history of the Commercial Mathematician. Every audit the CM performs is logged here.</p>
+          <span class="label">2. What should you do?</span><p>Review the audit log. Each row shows the timestamp, the organization, the certification option, the number of employees, the constants verified, and the certification status. Click "View" to see the full audit record. Review the audit summary.</p>
+          <span class="label">3. What should you expect?</span><p>The audit log shows every audit the CM has performed. The audit summary shows the total audits, the organizations certified, the employees served, the total service revenue, the total visit revenue, the CM monthly revenue target, and the target coverage.</p>
+          <span class="label">4. What do you see?</span><p>The audit log, the audit record, and the audit summary. The audit log is time-stamped. The audit record is the full record. The audit summary is the CM's progress toward the ₦20,000,000 annual target.</p>
+          <span class="label">5. What do you do with it?</span><p>The audit log is the proof that the CM has done the work. The log is the profession's integrity. The log is the CM's record. The CM can export the log (copy to clipboard or save as a screenshot). The log is immutable. The CM can only add a new audit.</p>
         </div>
       </div>
     </div>
@@ -1049,18 +1090,18 @@
 
     <div class="base-line">
       <strong>Fair Season: December 2026</strong><br>
-      Fair Season Fuel Pump Price: ₦1,150 per litre<br>
+      Fair Season Fuel Pump Price (recommended reference): ₦1,150 per litre<br>
       Fair Season Fair Wage: ₦500,000 per month<br>
       CM Wage Constant: 434.78 litres (₦500,000 ÷ ₦1,150)<br><br>
       <strong>The Two Options</strong><br>
       On-Site Certification: ₦30,000 per employee per month<br>
       Office Certification: ₦10,000 per employee per month<br><br>
       <strong>Fair Business Benefit:</strong> Fair Profit, No Tax<br><br>
-      <em>Only the current fuel pump price is an input. Every other value is read-only. The quote scales by the CM Wage Constant. The CM monthly revenue target also scales: Base ₦1,666,667 × Scale Factor.</em>
+      <em>Only the current reference price is an input. Every other value is read-only. The quote scales by the CM Wage Constant. The CM monthly revenue target also scales: Base ₦1,666,667 × Scale Factor.</em>
     </div>
 
-    <label style="font-size:12px; color:var(--muted); margin-top:4px;">Current Fuel Pump Price (₦ per litre)</label>
-    <input type="number" id="q-price" value="1150" oninput="renderCMQuoteOverlay()" style="padding:10px; font-size:15px; margin-bottom:8px;">
+    <label style="font-size:12px; color:var(--muted); margin-top:4px;">Current Reference Price (₦)</label>
+    <input type="number" id="q-price" placeholder="e.g. 1500 — current pump rate" value="1150" oninput="renderCMQuoteOverlay()" style="padding:10px; font-size:15px; margin-bottom:8px;">
 
     <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">
       Scale Factor: <strong id="q-sf-inline">1.00</strong> &nbsp;·&nbsp;
@@ -1083,7 +1124,7 @@
     <div class="verdict ok" id="q-verdict">FAIR BUSINESS BENEFIT: FAIR PROFIT, NO TAX</div>
 
     <div style="font-size:12px; color:var(--muted); line-height:1.6;">
-      <strong>How the quote scales:</strong> Scale Factor = Current Fuel Pump Price ÷ ₦1,150. The CM Wage Constant is 434.78 litres. The current fair wage is the CM Wage Constant × the current pump price. Each service fee is the base fee × the Scale Factor. The CM monthly revenue target is ₦1,666,667 × the Scale Factor. The employees per day at the target stay the same: 2.8 at On-Site, 8.3 at Office, because both the target and the fee scale by the same factor.
+      <strong>How the quote scales:</strong> Scale Factor = Current Reference Price ÷ ₦1,150. The CM Wage Constant is 434.78 litres. The current fair wage is the CM Wage Constant × the current reference price. Each service fee is the base fee × the Scale Factor. The CM monthly revenue target is ₦1,666,667 × the Scale Factor. The employees per day at the target stay the same: 2.8 at On-Site, 8.3 at Office, because both the target and the fee scale by the same factor.
     </div>
 
     <div class="quote-btns">
@@ -1140,6 +1181,7 @@
   const BASKET_KEY = "fair_standard_basket_v1";
   const CMS_PRICE_KEY = "fair_cms_price_v1";
   const CLIENTS_KEY = "fair_clients_v1";
+  const AUDIT_KEY = "fair_cm_audit_v1";
   let owner = null;
   let subject = null;
   let cm = null;
@@ -1156,6 +1198,8 @@
   function saveCmsPrice(v) { try { localStorage.setItem(CMS_PRICE_KEY, String(v)); } catch(e) {} }
   function loadClients() { try { return JSON.parse(localStorage.getItem(CLIENTS_KEY) || "[]"); } catch(e) { return []; } }
   function saveClients(c) { try { localStorage.setItem(CLIENTS_KEY, JSON.stringify(c)); } catch(e) {} }
+  function loadAuditLog() { try { return JSON.parse(localStorage.getItem(AUDIT_KEY) || "[]"); } catch(e) { return []; } }
+  function saveAuditLog(a) { try { localStorage.setItem(AUDIT_KEY, JSON.stringify(a)); } catch(e) {} }
 
   function subjPrefix() { return subject && subject.name ? subject.name + ", " : ""; }
   function subjName() { return subject && subject.name ? subject.name : "Not specified"; }
@@ -1172,12 +1216,11 @@
     cmTabsOn = true;
     document.body.classList.add('cm-tabs-on');
     closeCMModal();
-    // Jump to State tab
     const stateBtn = document.querySelector('#app-view > .tabs button.cm-tab-btn');
     if (stateBtn) {
       switchTab('tab-state', stateBtn);
     }
-    speak("CM tabs are now visible: State, Produce, CM Service, Employer, CM Review.");
+    speak("CM tabs are now visible: State, Produce, CM Service, Employer, CM Review, Audit History.");
   }
 
   /* ================= SPEECH ================= */
@@ -1312,7 +1355,7 @@
     const text =
       "FAIR PW — CM SERVICE QUOTE\n" +
       "Fair Season: December 2026 (₦1,150/litre, CM Wage Constant 434.78 litres, ₦500,000/month)\n" +
-      "Current Fuel Pump Price: ₦" + price.toLocaleString() + "/litre\n" +
+      "Current Reference Price: ₦" + price.toLocaleString() + "\n" +
       "Scale Factor: " + sf.toFixed(2) + "\n" +
       "Current Fair Wage: ₦" + Math.round(fairWage).toLocaleString() + "/month\n" +
       "On-Site Certification: ₦" + Math.round(onsite).toLocaleString() + " per employee per month\n" +
@@ -1496,6 +1539,7 @@
     if (cmsPriceEl) cmsPriceEl.value = cp;
     calcCMQuote();
     renderCMReview();
+    renderCMAudit();
     initGuide();
   });
 
@@ -1512,7 +1556,7 @@
       const fairWage = kwp * p2;
       const contrib = fairWage * 0.20;
       const takehome = fairWage * 0.80;
-      document.getElementById('w-constant').innerText = kwp.toFixed(2) + " litres";
+      document.getElementById('w-constant').innerText = kwp.toFixed(2) + " units";
       document.getElementById('w-fair').innerText = naira(fairWage);
       document.getElementById('w-contrib').innerText = naira(contrib);
       document.getElementById('w-takehome').innerText = naira(takehome);
@@ -1537,19 +1581,19 @@
           diagEl.className = "warn";
           noteEl.innerText = "Your actual wage is below the fair constant. This is wage disproportion. Your employer is underpaying you.";
           noteEl.style.color = "var(--no)";
-          speakResult(`${subjPrefix()}the Wage Constant is ${kwp.toFixed(2)} litres. Fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. 20 percent contribution is ${contrib.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Take-home is ${takehome.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: underpaid. This is disproportion. Your actual wage is below the fair constant by ${gap.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
+          speakResult(`${subjPrefix()}the Wage Constant is ${kwp.toFixed(2)} units. Fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. 20 percent contribution is ${contrib.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Take-home is ${takehome.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: underpaid. This is disproportion. Your actual wage is below the fair constant by ${gap.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
         } else if (gap < 0) {
           diagEl.innerText = "ABOVE CONSTANT (" + naira(Math.abs(gap)) + ")";
           diagEl.className = "neutral";
           noteEl.innerText = "Your actual wage is above the fair constant. This may be a fair premium, a seniority differential, or a productivity bonus. The constant is a floor, not a ceiling.";
           noteEl.style.color = "var(--blue)";
-          speakResult(`${subjPrefix()}the Wage Constant is ${kwp.toFixed(2)} litres. Fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Your actual wage is above the fair constant by ${Math.abs(gap).toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. This may be a fair premium, a seniority differential, or a productivity bonus. The constant is a floor, not a ceiling.`);
+          speakResult(`${subjPrefix()}the Wage Constant is ${kwp.toFixed(2)} units. Fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Your actual wage is above the fair constant by ${Math.abs(gap).toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. This may be a fair premium, a seniority differential, or a productivity bonus. The constant is a floor, not a ceiling.`);
         } else {
           diagEl.innerText = "PROPORTIONAL (Exact Match)";
           diagEl.className = "val";
           noteEl.innerText = "Your actual wage exactly matches the fair constant. No disproportion.";
           noteEl.style.color = "var(--ok)";
-          speakResult(`${subjPrefix()}the Wage Constant is ${kwp.toFixed(2)} litres. Fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: proportional. Your actual wage exactly matches the fair constant.`);
+          speakResult(`${subjPrefix()}the Wage Constant is ${kwp.toFixed(2)} units. Fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: proportional. Your actual wage exactly matches the fair constant.`);
         }
       } else {
         diagEl.innerText = "-";
@@ -1905,7 +1949,7 @@
     document.getElementById('cms-emp-office').innerText = empOffice.toFixed(1);
     document.getElementById('cms-emp-office-day').innerText = (empOffice / 20).toFixed(1);
 
-    document.getElementById('cms-note').innerText = "The quote scales with the fuel pump price. Base: ₦1,150/litre, CM Wage Constant 434.78 litres, ₦500,000/month. On-Site Certification ₦30,000 per employee per month. Office Certification ₦10,000 per employee per month. The CM monthly revenue target scales: Base ₦1,666,667 × Scale Factor. Fair Business Benefit: Fair Profit, No Tax.";
+    document.getElementById('cms-note').innerText = "The quote scales with the reference price. Base: ₦1,150/litre, CM Wage Constant 434.78 litres, ₦500,000/month. On-Site Certification ₦30,000 per employee per month. Office Certification ₦10,000 per employee per month. The CM monthly revenue target scales: Base ₦1,666,667 × Scale Factor. Fair Business Benefit: Fair Profit, No Tax.";
     document.getElementById('cms-result').classList.add('active');
 
     if (document.getElementById('cm-quote-overlay').classList.contains('active')) {
@@ -1935,7 +1979,7 @@
       if (type === 'employer' && wage1 && price1 && price2) {
         const kwp = wage1 / price1;
         const fairWage = kwp * price2;
-        document.getElementById('emp-kwp').innerText = kwp.toFixed(2) + " litres";
+        document.getElementById('emp-kwp').innerText = kwp.toFixed(2) + " units";
         document.getElementById('emp-fairwage').innerText = naira(fairWage);
       } else {
         document.getElementById('emp-kwp').innerText = "— (self-employed: fair profit only)";
@@ -1999,7 +2043,109 @@
     c.status = c.status === 'certified' ? 'pending' : 'certified';
     saveClients(clients);
     renderCMReview();
-    speak("Client " + (c.name || "unnamed") + " is now " + c.status + ".");
+
+    if (c.status === 'certified') {
+      const timestamp = new Date().toLocaleString('en-NG', { dateStyle: 'medium', timeStyle: 'short' });
+      const entry = {
+        timestamp,
+        org: c.name || "Unnamed",
+        type: c.type || "employer",
+        option: c.option || "office",
+        employees: c.employees || 0,
+        fee: c.fee || 0,
+        kwp: c.kwp || "—",
+        kcp: c.kcp || "—",
+        surplus: c.surplus || "—",
+        status: "certified",
+        cmName: cmName(),
+        cmLicense: cmLicense(),
+        cmOrg: cmOrg()
+      };
+      addAuditEntry(entry);
+      renderCMAudit();
+      speak("Audit logged for " + (c.name || "unnamed") + " at " + timestamp + ".");
+    } else {
+      speak("Client " + (c.name || "unnamed") + " is now pending.");
+    }
+  }
+
+  /* ================= CM AUDIT HISTORY ================= */
+  function addAuditEntry(entry) {
+    const log = loadAuditLog();
+    log.unshift(entry);
+    saveAuditLog(log);
+  }
+
+  function renderCMAudit() {
+    const log = loadAuditLog();
+    const container = document.getElementById('cma-log');
+    if (!container) return;
+    container.innerHTML = "";
+
+    if (log.length === 0) {
+      container.innerHTML = '<div class="note">No audits yet. When the CM certifies an organization in the CM Review tab, the audit is logged here with a timestamp.</div>';
+    } else {
+      log.forEach((entry, idx) => {
+        const row = document.createElement('div');
+        row.className = 'client-row';
+        row.innerHTML = `
+          <div class="client-name">${entry.org || "Unnamed"}</div>
+          <div class="client-meta">${entry.timestamp}</div>
+          <div class="client-meta">${entry.option === 'onsite' ? 'On-Site Certification' : 'Office Certification'} · ${entry.employees || 0} employees</div>
+          <div class="client-meta">Wage Constant: ${entry.kwp || '—'} · Profit Constant: ${entry.kcp || '—'} · Surplus Constant: ${entry.surplus || '—'}</div>
+          <div class="client-meta">Service Fee: ${naira(entry.fee || 0)} per employee per month · Monthly: ${naira((entry.fee || 0) * (entry.employees || 0))}</div>
+          <span class="client-status ${entry.status || 'certified'}">${(entry.status || 'certified').toUpperCase()}</span>
+          <button class="btn-review" onclick="viewAudit(${idx})">View</button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    const total = log.length;
+    const certified = log.filter(e => e.status === 'certified').length;
+    const totalEmployees = log.reduce((sum, e) => sum + (e.employees || 0), 0);
+    const totalRevenue = log.reduce((sum, e) => sum + ((e.fee || 0) * (e.employees || 0)), 0);
+    const totalVisit = totalRevenue * 4;
+
+    document.getElementById('cma-total').innerText = total;
+    document.getElementById('cma-certified').innerText = certified;
+    document.getElementById('cma-employees').innerText = totalEmployees;
+    document.getElementById('cma-revenue').innerText = naira(totalRevenue);
+    document.getElementById('cma-visit').innerText = naira(totalVisit);
+    const target = CMS_MONTHLY_TARGET_BASE * cmsScaleFactor(loadCmsPrice());
+    document.getElementById('cma-target').innerText = naira(Math.round(target));
+    const coverage = totalRevenue > 0 ? ((totalRevenue / target) * 100).toFixed(1) + "%" : "—";
+    document.getElementById('cma-coverage').innerText = coverage;
+    document.getElementById('cma-note').innerText = "The audit log is time-stamped and immutable. The CM can only add a new audit. The log is the record of the profession. The log is the proof that the CM has done the work.";
+  }
+
+  function viewAudit(idx) {
+    const log = loadAuditLog();
+    if (!log[idx]) return;
+    const entry = log[idx];
+    const text =
+      "FAIR PW — CM AUDIT RECORD\n" +
+      "Timestamp: " + entry.timestamp + "\n" +
+      "Organization: " + (entry.org || "Unnamed") + "\n" +
+      "Type: " + (entry.type === 'self' ? 'Self-Employed' : 'Employer') + "\n" +
+      "Certification Option: " + (entry.option === 'onsite' ? 'On-Site Certification' : 'Office Certification') + "\n" +
+      "Employees: " + (entry.employees || 0) + "\n" +
+      "Wage Constant: " + (entry.kwp || '—') + "\n" +
+      "Profit Constant: " + (entry.kcp || '—') + "\n" +
+      "Surplus Constant: " + (entry.surplus || '—') + "\n" +
+      "Service Fee per Employee per Month: ₦" + Number(entry.fee || 0).toLocaleString() + "\n" +
+      "Monthly Service Fee: ₦" + Number((entry.fee || 0) * (entry.employees || 0)).toLocaleString() + "\n" +
+      "Certification Status: " + (entry.status || 'certified').toUpperCase() + "\n" +
+      "CM: " + (entry.cmName || '—') + " · " + (entry.cmLicense || '—') + (entry.cmOrg ? ' · ' + entry.cmOrg : '') + "\n" +
+      "Fair Business Benefit: Fair Profit, No Tax";
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(() => {
+        speak("Audit record copied to clipboard.");
+        alert(text);
+      }).catch(() => { alert(text); });
+    } else {
+      alert(text);
+    }
   }
 
   /* ================= SCREENSHOT ================= */
@@ -2040,13 +2186,14 @@
       const date1 = formatDate(document.getElementById('w-date1').value);
       const date2 = formatDate(document.getElementById('w-date2').value);
       const wageType = document.getElementById('w-type1').options[document.getElementById('w-type1').selectedIndex].text;
+      const refItem = document.getElementById('w-item1').value.trim() || "Not specified";
 
       dataContainer.innerHTML = `
         <div class="data-row"><span class="data-label">Wage Type:</span><span class="data-value">${wageType}</span></div>
-        <div class="data-row"><span class="data-label">Reference:</span><span class="data-value">Fuel Pump Price per Litre</span></div>
+        <div class="data-row"><span class="data-label">Reference Item:</span><span class="data-value">${refItem}</span></div>
         <div class="data-row"><span class="data-label">Season 1 (${date1}) Wage:</span><span class="data-value">₦${Number(w1).toLocaleString()}</span></div>
-        <div class="data-row"><span class="data-label">Season 1 (${date1}) Fuel Price:</span><span class="data-value">₦${Number(p1).toLocaleString()}</span></div>
-        <div class="data-row"><span class="data-label">Season 2 (${date2}) Fuel Price:</span><span class="data-value">₦${Number(p2).toLocaleString()}</span></div>
+        <div class="data-row"><span class="data-label">Season 1 (${date1}) Reference Price:</span><span class="data-value">₦${Number(p1).toLocaleString()}</span></div>
+        <div class="data-row"><span class="data-label">Season 2 (${date2}) Reference Price:</span><span class="data-value">₦${Number(p2).toLocaleString()}</span></div>
         <div class="data-row"><span class="data-label">Actual Current Wage:</span><span class="data-value">₦${Number(actual || 0).toLocaleString()}</span></div>
         ${basketCost ? `<div class="data-row"><span class="data-label">Standard Basket Cost:</span><span class="data-value">₦${Number(basketCost).toLocaleString()}</span></div>` : ''}
       `;
@@ -2226,7 +2373,7 @@
       const price = document.getElementById('cms-price').value;
       dataContainer.innerHTML = `
         <div class="data-row"><span class="data-label">Fair Season:</span><span class="data-value">December 2026 (₦1,150/litre, CM Wage Constant 434.78 litres, ₦500,000/month)</span></div>
-        <div class="data-row"><span class="data-label">Current Fuel Pump Price:</span><span class="data-value">₦${Number(price).toLocaleString()}/litre</span></div>
+        <div class="data-row"><span class="data-label">Current Reference Price:</span><span class="data-value">₦${Number(price).toLocaleString()}</span></div>
         <div class="data-row"><span class="data-label">Scale Factor:</span><span class="data-value">${document.getElementById('cms-sf').value}</span></div>
         <div class="data-row"><span class="data-label">Current Fair Wage:</span><span class="data-value">${document.getElementById('cms-fairwage').value}</span></div>
       `;
@@ -2276,6 +2423,25 @@
         <div style="font-size:14px; margin-top:12px; color:#9aa4b2; font-weight:normal;">${document.getElementById('cmr-note').innerText}</div>
       `;
     }
+    else if (type === 'cmAudit') {
+      filename = `FAIR_CM_Audit_${subjName().replace(/\s+/g, '')}`;
+      const log = loadAuditLog();
+      let auditHtml = "";
+      log.slice(0, 20).forEach(entry => {
+        auditHtml += `<div class="data-row"><span class="data-label">${entry.timestamp} — ${entry.org || 'Unnamed'}</span><span class="data-value">${entry.option === 'onsite' ? 'On-Site' : 'Office'} · ${entry.employees || 0} employees · ${naira((entry.fee || 0) * (entry.employees || 0))}/mo · ${(entry.status || 'certified').toUpperCase()}</span></div>`;
+      });
+      dataContainer.innerHTML = auditHtml || '<div class="data-row"><span class="data-label">No audits yet.</span></div>';
+      resultsBox.innerHTML = `
+        <div>Total Audits: ${document.getElementById('cma-total').innerText}</div>
+        <div>Organizations Certified: ${document.getElementById('cma-certified').innerText}</div>
+        <div>Employees Served: ${document.getElementById('cma-employees').innerText}</div>
+        <div>Total Service Revenue: ${document.getElementById('cma-revenue').innerText}</div>
+        <div>Total Visit Revenue: ${document.getElementById('cma-visit').innerText}</div>
+        <div>CM Monthly Revenue Target: ${document.getElementById('cma-target').innerText}</div>
+        <div>Target Coverage: ${document.getElementById('cma-coverage').innerText}</div>
+        <div style="font-size:14px; margin-top:12px; color:#9aa4b2; font-weight:normal;">${document.getElementById('cma-note').innerText}</div>
+      `;
+    }
 
     if (isCM()) {
       certBox.innerHTML = `<div class="cert">CERTIFIED BY COMMERCIAL MATHEMATICIAN<br>${cmName()} · ${cmLicense()}${cmOrg() ? '<br><small>' + cmOrg() + '</small>' : ''}<small>Verified via FAIR PW. The tool is universal and free. The CM is the premium professional.</small></div>`;
@@ -2321,12 +2487,13 @@
 
   const GUIDE_DEFS = {
     'tab-worker': { name: "Worker's Calculator", result: 'w-result', calc: 'calcWorker', steps: [
-      { id: 'w-date1', say: "Pick the month and year of your fair season. That is the time when your wage and the fuel pump price were fair. Then tap Next." },
+      { id: 'w-date1', say: "Pick the month and year of your fair season. That is the time when your wage and your reference price were fair. Then tap Next." },
       { id: 'w-type1', say: "Choose how you are paid. Per unit means you are paid for each piece of work. Monthly salary means you are paid once a month. Then tap Next." },
+      { id: 'w-item1', optional: true, say: "Type the name of the reference item. You can use the fuel pump price, or any item your company sells, or what you buy at the market. You decide. You can skip this one." },
       { id: 'w-wage1', say: "Type the wage you were paid in the fair season, in Naira. Then tap Next." },
-      { id: 'w-price1', say: "Type the fuel pump price per litre in the fair season, in Naira. Then tap Next." },
+      { id: 'w-price1', say: "Type the price of that reference item in the fair season, in Naira. For example, the fuel pump rate in December 2026 is one thousand one hundred and fifty Naira. Then tap Next." },
       { id: 'w-date2', say: "Now pick the month and year of the current season. That is today's season. Then tap Next." },
-      { id: 'w-price2', say: "Type the fuel pump price per litre today, in Naira. Then tap Next." },
+      { id: 'w-price2', say: "Type the price of that reference item today, in Naira. For example, the current pump rate. Then tap Next." },
       { id: 'w-actual', zeroOk: true, say: "Type the wage you are being paid now, in Naira. Then tap the green button to see your result." },
       { id: 'w-basket-cost', optional: true, zeroOk: true, say: "If you have the standard basket cost, type it here. It is optional. Then tap the green button to see your result." }
     ]},
@@ -2376,7 +2543,7 @@
       { id: 'wtp-shares', say: "Type the projected total shares. Then tap the green button to see your result." }
     ]},
     'tab-cms': { name: "CM Service Quote", result: 'cms-result', calc: 'calcCMQuote', steps: [
-      { id: 'cms-price', say: "Type the current fuel pump price per litre, in Naira. The fair season price was one thousand one hundred and fifty Naira. Then tap the green button to see the current quote." }
+      { id: 'cms-price', say: "Type the current reference price, in Naira. The fair season price was one thousand one hundred and fifty Naira. For example, the current fuel pump rate. Then tap the green button to see the current quote." }
     ]},
     'tab-emp': { name: "Employer Data Submission", result: 'emp-result', calc: 'calcEmployer', steps: [
       { id: 'emp-name', say: "Type the organization name. Then tap Next." },
@@ -2387,10 +2554,11 @@
       { id: 'emp-cost1', say: "Type the fair season cost, in Naira. Then tap Next." },
       { id: 'emp-cost2', say: "Type the current cost, in Naira. Then tap Next." },
       { id: 'emp-wage1', optional: true, say: "Employers only. Type the fair season wage, in Naira. Self-employed can skip this. Then tap Next." },
-      { id: 'emp-price1', optional: true, say: "Employers only. Type the fair season fuel pump price, in Naira. Self-employed can skip this. Then tap Next." },
-      { id: 'emp-price2', optional: true, say: "Employers only. Type the current fuel pump price, in Naira. Self-employed can skip this. Then tap the green button to see your result." }
+      { id: 'emp-price1', optional: true, say: "Employers only. Type the fair season reference price, in Naira. For example, the fuel pump rate in December 2026 is one thousand one hundred and fifty Naira. Self-employed can skip this. Then tap Next." },
+      { id: 'emp-price2', optional: true, say: "Employers only. Type the current reference price, in Naira. Self-employed can skip this. Then tap the green button to see your result." }
     ]},
-    'tab-cmr': { name: "CM Review Dashboard", result: 'cmr-result', calc: 'renderCMReview', steps: [] }
+    'tab-cmr': { name: "CM Review Dashboard", result: 'cmr-result', calc: 'renderCMReview', steps: [] },
+    'tab-cma': { name: "CM Audit History", result: 'cma-result', calc: 'renderCMAudit', steps: [] }
   };
 
   function basketSteps() {
@@ -2484,19 +2652,24 @@
     panel.innerHTML =
       '<div class="gp-text">' + s.say + '</div><div class="gp-err"></div>' +
       '<div class="gp-btns"><button class="gp-btn gp-repeat" data-act="repeat">🔊 Hear again</button>' +
-      '<button class="gp-btn gp-next" data-act="next">Next ➜</button></div>';
+      '<button class="gp-btn gp-next gp-dim" data-act="next">Next ➜</button></div>';
     refreshNext();
   }
 
   function refreshNext() {
     if (!guideOn || !panel) return;
-    const f = flows[panel.dataset.tab];
+    const tabId = curTab();
+    const f = flows[tabId];
     if (!f || f.done) return;
     const s = f.steps[f.idx];
     const btn = panel.querySelector('[data-act="next"]');
     if (!s || !s.el || !btn) return;
     const ready = validate(s).ok;
-    btn.classList.toggle('gp-dim', !ready);
+    if (ready) {
+      btn.classList.remove('gp-dim');
+    } else {
+      btn.classList.add('gp-dim');
+    }
     if (s.optional && !s.el.value.trim()) btn.textContent = 'Skip ➜';
     else btn.textContent = (f.idx === f.steps.length - 1) ? 'See result ✓' : 'Next ➜';
     const err = panel.querySelector('.gp-err');
