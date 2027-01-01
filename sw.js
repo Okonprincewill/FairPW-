@@ -1,5 +1,5 @@
 // FAIR PW service worker: offline-first app shell
-const CACHE = 'fairpw-v1';
+const CACHE = 'fairpw-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

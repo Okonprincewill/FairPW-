@@ -595,6 +595,8 @@
         </div>
 
         <label>Basket Items (add as many as you need)</label>
+        <label>Fuel price at the time of bargain (₦ per litre)</label>
+        <input type="number" id="b-refprice" placeholder="e.g. 1500 — current pump rate">
         <div id="basket-items-container"></div>
         <button class="btn-add-item" onclick="onAddItemClick()">+ Add Another Item</button>
 
@@ -612,6 +614,12 @@
           </div>
           <button class="btn-screenshot" id="b-btn" onclick="generateScreenshot('basket')">📸 Save Screenshot</button>
         </div>
+
+        <div class="divider"></div>
+        <label>No fair season? Agreed wage (₦)</label>
+        <input type="number" id="b-agreed" placeholder="Wage both parties agree">
+        <button class="btn-screenshot" style="background:var(--ok);color:#06210f" onclick="agreeWage()">Agree this wage</button>
+        <div class="note" id="b-agree-msg"></div>
 
         <div class="manual-box" id="b-manual">
           <h4>Shopping Basket Guide</h4>
@@ -943,6 +951,8 @@
           <div>Service Fee per Year: <strong id="emp-fee-yearly">₦0</strong></div>
           <div class="line">Fair Business Benefit: <span class="val">Fair Profit, No Tax</span></div>
           <div class="note" id="emp-note" style="margin-top:8px;"></div>
+          <button class="btn-screenshot" style="background:var(--purple)" onclick="registerClient()">Register for CM Review</button>
+          <div class="note" id="emp-reg-msg"></div>
           <button class="btn-screenshot" id="emp-btn" onclick="generateScreenshot('employer')">📸 Save Screenshot</button>
         </div>
 
@@ -1463,6 +1473,9 @@
   function naira(val) {
     return "₦" + Number(val).toLocaleString('en-NG', { maximumFractionDigits: 2 });
   }
+  function fmtK(k) {
+    return Number(k).toLocaleString('en-NG', k < 1 ? { maximumSignificantDigits: 4 } : { maximumFractionDigits: 2 });
+  }
   function nairaShort(val) {
     const n = Number(val);
     if (Math.abs(n) >= 1e12) return "₦" + (n / 1e12).toFixed(2) + " trillion";
@@ -1556,7 +1569,7 @@
       const fairWage = kwp * p2;
       const contrib = fairWage * 0.20;
       const takehome = fairWage * 0.80;
-      document.getElementById('w-constant').innerText = kwp.toFixed(2) + " units";
+      document.getElementById('w-constant').innerText = fmtK(kwp) + " units";
       document.getElementById('w-fair').innerText = naira(fairWage);
       document.getElementById('w-contrib').innerText = naira(contrib);
       document.getElementById('w-takehome').innerText = naira(takehome);
@@ -1581,19 +1594,19 @@
           diagEl.className = "warn";
           noteEl.innerText = "Your actual wage is below the fair constant. This is wage disproportion. Your employer is underpaying you.";
           noteEl.style.color = "var(--no)";
-          speakResult(`${subjPrefix()}the Wage Constant is ${kwp.toFixed(2)} units. Fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. 20 percent contribution is ${contrib.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Take-home is ${takehome.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: underpaid. This is disproportion. Your actual wage is below the fair constant by ${gap.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
+          speakResult(`${subjPrefix()}the Wage Constant is ${fmtK(kwp)} units. Fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. 20 percent contribution is ${contrib.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Take-home is ${takehome.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: underpaid. This is disproportion. Your actual wage is below the fair constant by ${gap.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira.`);
         } else if (gap < 0) {
           diagEl.innerText = "ABOVE CONSTANT (" + naira(Math.abs(gap)) + ")";
           diagEl.className = "neutral";
           noteEl.innerText = "Your actual wage is above the fair constant. This may be a fair premium, a seniority differential, or a productivity bonus. The constant is a floor, not a ceiling.";
           noteEl.style.color = "var(--blue)";
-          speakResult(`${subjPrefix()}the Wage Constant is ${kwp.toFixed(2)} units. Fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Your actual wage is above the fair constant by ${Math.abs(gap).toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. This may be a fair premium, a seniority differential, or a productivity bonus. The constant is a floor, not a ceiling.`);
+          speakResult(`${subjPrefix()}the Wage Constant is ${fmtK(kwp)} units. Fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Your actual wage is above the fair constant by ${Math.abs(gap).toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. This may be a fair premium, a seniority differential, or a productivity bonus. The constant is a floor, not a ceiling.`);
         } else {
           diagEl.innerText = "PROPORTIONAL (Exact Match)";
           diagEl.className = "val";
           noteEl.innerText = "Your actual wage exactly matches the fair constant. No disproportion.";
           noteEl.style.color = "var(--ok)";
-          speakResult(`${subjPrefix()}the Wage Constant is ${kwp.toFixed(2)} units. Fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: proportional. Your actual wage exactly matches the fair constant.`);
+          speakResult(`${subjPrefix()}the Wage Constant is ${fmtK(kwp)} units. Fair wage is ${fairWage.toLocaleString('en-NG', {maximumFractionDigits: 0})} Naira. Diagnosis: proportional. Your actual wage exactly matches the fair constant.`);
         }
       } else {
         diagEl.innerText = "-";
@@ -1670,12 +1683,16 @@
       document.getElementById('s-surplus1').innerText = naira(surplus1);
       document.getElementById('s-surplus2').innerText = naira(surplus2);
 
-      if (surplus1 === 0) {
+      if (surplus1 <= 0 || surplus2 <= 0) {
+        const ok = surplus2 > 0;
+        const d = document.getElementById('s-diagnosis'), n = document.getElementById('s-note');
         document.getElementById('s-constant').innerText = "—";
-        document.getElementById('s-diagnosis').innerText = "CANNOT DIVIDE BY ZERO";
-        document.getElementById('s-diagnosis').className = "warn";
-        document.getElementById('s-note').innerText = "Season 1 surplus is zero. Enter a Season 1 surplus greater than zero.";
+        d.innerText = ok ? "SURPLUS IN SEASON 2" : "NO SURPLUS IN SEASON 2";
+        d.className = ok ? "val" : "warn";
+        n.innerText = ok ? "Season 1 had no surplus, so there is no ratio to compare." : "Profit does not exceed wages in Season 2. There is no surplus to raise wages from.";
+        n.style.color = ok ? "var(--ok)" : "var(--no)";
         document.getElementById('s-result').classList.add('active');
+        speakResult(d.innerText + ". " + n.innerText);
         return;
       }
       const constant = surplus2 / surplus1;
@@ -1842,6 +1859,7 @@
         document.getElementById('wtp-r-note').innerText = "Enter projected profit and total shares to see the dividend per share.";
       }
       document.getElementById('wtp-result').classList.add('active');
+      speakResult('Budget: ' + document.getElementById('wtp-r-check').innerText + '. Dividend per share: ' + document.getElementById('wtp-r-dps').innerText + '.');
     } else {
       document.getElementById('wtp-result').classList.remove('active');
     }
@@ -1951,6 +1969,7 @@
 
     document.getElementById('cms-note').innerText = "The quote scales with the reference price. Base: ₦1,150/litre, CM Wage Constant 434.78 litres, ₦500,000/month. On-Site Certification ₦30,000 per employee per month. Office Certification ₦10,000 per employee per month. The CM monthly revenue target scales: Base ₦1,666,667 × Scale Factor. Fair Business Benefit: Fair Profit, No Tax.";
     document.getElementById('cms-result').classList.add('active');
+    speakResult('On-site certification is ' + naira(Math.round(onsite)) + ', and office certification is ' + naira(Math.round(office)) + ', per employee per month.');
 
     if (document.getElementById('cm-quote-overlay').classList.contains('active')) {
       renderCMQuoteOverlay();
@@ -1979,14 +1998,14 @@
       if (type === 'employer' && wage1 && price1 && price2) {
         const kwp = wage1 / price1;
         const fairWage = kwp * price2;
-        document.getElementById('emp-kwp').innerText = kwp.toFixed(2) + " units";
+        document.getElementById('emp-kwp').innerText = fmtK(kwp) + " units";
         document.getElementById('emp-fairwage').innerText = naira(fairWage);
       } else {
         document.getElementById('emp-kwp').innerText = "— (self-employed: fair profit only)";
         document.getElementById('emp-fairwage').innerText = "—";
       }
 
-      const base = option === 'onsite' ? CMS_ONSITE_BASE : CMS_OFFICE_BASE;
+      const base = Math.round((option === 'onsite' ? CMS_ONSITE_BASE : CMS_OFFICE_BASE) * cmsScaleFactor(loadCmsPrice()));
       const optionName = option === 'onsite' ? "On-Site Certification" : "Office Certification";
       document.getElementById('emp-option-out').innerText = optionName;
       document.getElementById('emp-fee-peremp').innerText = naira(base);
@@ -1994,10 +2013,58 @@
       document.getElementById('emp-fee-monthly').innerText = naira(monthly);
       document.getElementById('emp-fee-yearly').innerText = naira(monthly * 12);
       document.getElementById('emp-note').innerText = "Fair Business Benefit: Fair Profit, No Tax. The employer registers the fair profit and the fair wage. The self-employed registers the fair profit only. The CM reviews the data, verifies the constants, and certifies.";
+      speakResult('Fair profit is ' + naira(fairProfit) + '. Fair price is ' + naira(fairPrice) + '. Fair wage: ' + document.getElementById('emp-fairwage').innerText + '. Service fee per month is ' + naira(monthly) + '.');
       document.getElementById('emp-result').classList.add('active');
     } else {
       document.getElementById('emp-result').classList.remove('active');
     }
+  }
+
+  function esc(t) { return String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'); }
+
+  function registerClient() {
+    calcEmployer();
+    const val = id => document.getElementById(id).value.trim();
+    const msg = document.getElementById('emp-reg-msg');
+    const name = val('emp-name'), type = val('emp-type'), option = val('emp-option');
+    const employees = type === 'self' ? 1 : (parseInt(val('emp-employees'), 10) || 0);
+    const w = parseFloat(val('emp-wage1')), p = parseFloat(val('emp-price1'));
+    if (!name || employees < 1 || (type === 'employer' && !(w > 0 && p > 0 && parseFloat(val('emp-price2')) > 0))) {
+      msg.innerText = 'Fill the organization name, employees and (for employers) the wage and both prices first.';
+      speak(msg.innerText);
+      return;
+    }
+    const fee = Math.round((option === 'onsite' ? CMS_ONSITE_BASE : CMS_OFFICE_BASE) * cmsScaleFactor(loadCmsPrice()));
+    const client = { name, type, option, employees, fee, status: 'pending',
+      kcp: (parseFloat(val('emp-profit1')) / parseFloat(val('emp-cost1'))).toFixed(4),
+      kwp: type === 'employer' ? fmtK(w / p) : '—' };
+    const clients = loadClients();
+    const i = clients.findIndex(c => c.name.toLowerCase() === name.toLowerCase());
+    if (i >= 0) clients[i] = client; else clients.push(client);
+    saveClients(clients);
+    renderCMReview();
+    msg.innerText = name + ' is registered and waiting for CM Review.';
+    speak(msg.innerText);
+  }
+
+  function agreeWage() {
+    const val = id => document.getElementById(id).value;
+    const wage = parseFloat(val('b-agreed')), price = parseFloat(val('b-refprice'));
+    const total = getBasketItems().reduce((sum, item) => sum + item.price, 0);
+    const msg = document.getElementById('b-agree-msg');
+    if (!(total > 0 && wage > 0 && price > 0)) {
+      msg.innerText = 'Add the basket, the agreed wage and the reference price first.';
+      speak(msg.innerText);
+      return;
+    }
+    msg.innerText = 'Founding wage constant: ' + fmtK(wage / price) + ' units.';
+    const set = (id, v) => { const el = document.getElementById(id); el.value = v; el.classList.toggle('has-value', !!v); };
+    set('w-date1', val('b-date1')); set('w-wage1', wage); set('w-price1', price);
+    set('w-date2', ''); set('w-price2', ''); set('w-actual', ''); set('w-basket-cost', '');
+    calcWorker();
+    resync(flows['tab-worker']);
+    switchTab('tab-worker', document.querySelector('#app-view > .tabs button'));
+    speak(msg.innerText + ' It is now your fair season in the Worker tab.');
   }
 
   function renderCMReview() {
@@ -2012,7 +2079,7 @@
         const row = document.createElement('div');
         row.className = 'client-row';
         row.innerHTML = `
-          <div class="client-name">${c.name || "Unnamed"}</div>
+          <div class="client-name">${esc(c.name || "Unnamed")}</div>
           <div class="client-meta">${c.type === 'self' ? 'Self-Employed' : 'Employer'} · ${c.employees || 0} employees · ${c.option === 'onsite' ? 'On-Site Certification' : 'Office Certification'}</div>
           <div class="client-meta">Service Fee: ${naira(c.fee || 0)} per employee per month · Monthly: ${naira((c.fee || 0) * (c.employees || 0))}</div>
           <span class="client-status ${c.status || 'pending'}">${(c.status || 'pending').toUpperCase()}</span>
@@ -2089,7 +2156,7 @@
         const row = document.createElement('div');
         row.className = 'client-row';
         row.innerHTML = `
-          <div class="client-name">${entry.org || "Unnamed"}</div>
+          <div class="client-name">${esc(entry.org || "Unnamed")}</div>
           <div class="client-meta">${entry.timestamp}</div>
           <div class="client-meta">${entry.option === 'onsite' ? 'On-Site Certification' : 'Office Certification'} · ${entry.employees || 0} employees</div>
           <div class="client-meta">Wage Constant: ${entry.kwp || '—'} · Profit Constant: ${entry.kcp || '—'} · Surplus Constant: ${entry.surplus || '—'}</div>
@@ -2444,7 +2511,7 @@
     }
 
     if (isCM()) {
-      certBox.innerHTML = `<div class="cert">CERTIFIED BY COMMERCIAL MATHEMATICIAN<br>${cmName()} · ${cmLicense()}${cmOrg() ? '<br><small>' + cmOrg() + '</small>' : ''}<small>Verified via FAIR PW. The tool is universal and free. The CM is the premium professional.</small></div>`;
+      certBox.innerHTML = `<div class="cert">STAMPED BY COMMERCIAL MATHEMATICIAN<br>${cmName()} · ${cmLicense()}${cmOrg() ? '<br><small>' + cmOrg() + '</small>' : ''}<small>Verified via FAIR PW. The tool is universal and free. The CM is the premium professional.</small></div>`;
     }
 
     const element = document.getElementById('screenshot-template');
@@ -2474,6 +2541,7 @@
 
   let resultTimer = null, pendingResult = null;
   function speakResult(text) {
+    if (document.getElementById('app-view').style.display !== 'block') return;
     pendingResult = text;
     clearTimeout(resultTimer);
     const f = flows[curTab()];
@@ -2562,7 +2630,8 @@
   };
 
   function basketSteps() {
-    const steps = [{ el: $('b-date1'), say: "Pick the month and year you are checking. Then tap Next." }];
+    const steps = [{ el: $('b-date1'), say: "Pick the month and year you are checking. Then tap Next." },
+      { el: $('b-refprice'), say: "First, type the fuel price at the time of this bargain, in Naira. You may use another reference price. Then tap Next." }];
     document.querySelectorAll('#basket-items-container .basket-row').forEach((row, i) => {
       steps.push({ el: row.querySelector('.basket-item-name'), optional: true,
         say: i === 0 ? "Type the name of one food or item you buy every month, for example, rice. You can skip this one."
@@ -2680,6 +2749,12 @@
     opts = opts || {};
     const f = flows[tabId];
     if (!f) return;
+    if (!f.steps.length) {
+      f.bar.style.display = 'none';
+      if (panel) panel.style.display = 'none';
+      if (opts.speak) speak((opts.prefix || ''));
+      return;
+    }
     f.steps.forEach((s, i) => {
       if (!s.el) return;
       const box = boxOf(s.el);
@@ -2744,6 +2819,7 @@
     const f = flows[tabId];
     f.done = true; f.idx = f.steps.length; f.resume = null;
     render(tabId);
+    window[f.def.calc]();
     flushResult();
   }
 
